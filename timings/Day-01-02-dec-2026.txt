@@ -1,0 +1,37 @@
+1 Hour - Git Commands
+
+Practised Git basic commands.
+git init, git add, git commit.
+git push, git pull, git clone.
+Created and switched Git branches.
+Practised GitHub repository.
+
+2 Hours - GitHub to AWS EC2 Tutorial
+
+Connected to AWS EC2 using SSH.
+Learned PEM key permissions.
+Installed Git on Amazon Linux.
+Configured Git username and email.
+Connected local Git repository to GitHub.
+
+1 Hour - GitHub to EC2 Implementation
+
+Created Pathnex project repository.
+Created README.md.
+Created timings and coding practice folders.
+Pushed code to GitHub.
+Practised branch creation and pushing.
+
+1 Hour - Linux Commands
+
+Practised ls, pwd, cd, mkdir.
+Learned rm and mv commands.
+Practised head, tail, grep.
+Learned inode, hard link and soft link.
+Compared Linux and Windows commands.
+
+30 Minutes - English Learning
+
+Watched English videos.
+Practised listening and understanding.
+Learned new English vocabulary.
