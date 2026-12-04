@@ -1,0 +1,67 @@
+# Day 03 - 04 December 2026
+
+## 1 Hours - AWS EC2 Practice
+1. Logged in to AWS Management Console.
+2. Opened EC2 service.
+3. Launched a new EC2 instance.
+4. Selected AMI and instance type.
+5. Created key pair.
+6. Configured security group.
+7. Started and verified EC2 instance.
+
+## 30min Hour - EC2 SSH Connection
+1. Connected to EC2 using SSH.
+2. Used PEM key for authentication.
+3. Connected using public IP address.
+4. Verified remote server access.
+
+Commands Practised:
+1. ssh -i key.pem ec2-user@Public-IP
+
+## 30min Hour - Linux User Management
+1. Created new Linux users.
+2. Set user passwords.
+3. Learned sudo privileges.
+4. Understood root and normal user access.
+
+Commands Practised:
+1. sudo useradd username
+2. sudo passwd username
+3. sudo su
+
+## 1 Hour - Process Management
+1. Learned about running processes.
+2. Checked active processes using ps.
+3. Understood Process ID (PID).
+4. Terminated processes using kill command.
+
+Commands Practised:
+1. ps -ef
+2. kill PID
+
+## 30min - Archiving and Compression
+1. Learned tar command.
+2. Created archive files.
+3. Extracted archive files.
+4. Learned gzip compression.
+5. Created compressed tar archives.
+
+Commands Practised:
+1. tar -cvf backup.tar folder/
+2. tar -xvf backup.tar
+3. tar -czvf backup.tar.gz folder/
+4. gzip filename
+
+## Key Learning
+1. EC2 virtual machine creation.
+2. SSH connectivity using PEM key.
+3. Linux user administration.
+4. sudo command usage.
+5. Process monitoring and management.
+6. File archiving and compression.
+
+## Tomorrow's Tasks
+1. Practise EC2 user management.
+2. Learn Linux networking commands.
+3. Practise Git and GitHub workflow.
+4. Solve Python coding questions.
