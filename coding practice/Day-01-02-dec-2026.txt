@@ -1,0 +1,35 @@
+# Day 01 - 02 December 2026
+
+## Git Commands Practice
+1. git init
+2. git status
+3. git add .
+4. git commit
+5. git push
+6. git pull
+7. git branch
+8. git checkout
+
+## GitHub to EC2
+1. Created GitHub repository.
+2. Connected EC2 using SSH.
+3. Installed Git on EC2.
+4. Configured Git username and email.
+5. Pushed code from EC2 to GitHub.
+
+## Linux Commands Practice
+1. pwd
+2. ls
+3. cd
+4. mkdir
+5. rm
+6. mv
+7. cat
+8. head
+9. tail
+10. grep
+
+## Tomorrow's Tasks
+1. Practise Git branching.
+2. Learn more Linux commands.
+3. Practise Python coding.
