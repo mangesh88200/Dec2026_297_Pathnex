@@ -1,0 +1,176 @@
+# Day 05 - 06 December 2026
+
+
+==================================================
+1hr 
+Git Fundamentals
+==================================================
+
+Topics Covered:
+- What is Version Control?
+- Git vs GitHub
+- Local Repository
+- Remote Repository
+- Working Directory
+- Staging Area
+- Repository Concept
+
+Understanding:
+Git is a distributed version control system used
+to track changes in source code and collaborate
+with multiple developers.
+
+--------------------------------------------------
+
+30 Minutes
+Git Configuration
+--------------------------------------------------
+
+Topics Covered:
+- git --version
+- git config --global user.name
+- git config --global user.email
+- git config --list
+
+Understanding:
+Configured Git user information and verified
+global configuration settings.
+
+--------------------------------------------------
+
+1 hr 
+Repository Management
+--------------------------------------------------
+
+Topics Covered:
+- git init
+- git status
+- git add
+- git commit
+- git log
+
+Understanding:
+Created repositories, tracked files,
+moved files to staging area and committed changes.
+
+Key Concepts:
+Working Directory
+↓
+Staging Area
+↓
+Repository
+
+--------------------------------------------------
+1 hr
+Branching Concepts
+--------------------------------------------------
+
+Topics Covered:
+- git branch
+- git checkout
+- git checkout -b
+- git switch
+
+Understanding:
+Created separate branches for daily practice.
+Learned branch isolation and independent development.
+
+Example Branches:
+- main
+- Day04
+- Day05
+
+--------------------------------------------------
+1 hr
+GitHub Integration
+--------------------------------------------------
+
+Topics Covered:
+- git remote add origin
+- git push
+- git pull
+- git clone
+
+Understanding:
+Connected local repository with GitHub.
+Uploaded code to remote repository.
+
+--------------------------------------------------
+
+04:40 AM - 05:00 AM (20 Minutes)
+Pull Request and Merge Process
+--------------------------------------------------
+
+Topics Covered:
+- Create Pull Request
+- Compare Branches
+- Review Changes
+- Merge Pull Request
+- Delete Branch
+
+Understanding:
+Created PR from Day05 branch to main branch.
+Merged changes after review.
+
+Workflow Learned:
+
+main
+ |
+ +---- Day05 Branch
+         |
+         +---- Commit Changes
+                  |
+                  +---- Push Branch
+                           |
+                           +---- Create PR
+                                    |
+                                    +---- Merge into Main
+
+--------------------------------------------------
+Advanced Git Concepts Overview
+--------------------------------------------------
+
+Topics Learned:
+
+1. git merge
+   - Combine changes from one branch into another.
+
+2. Merge Conflict
+   - Happens when same file is modified in different branches.
+
+3. git fetch
+   - Downloads changes without merging.
+
+4. git pull
+   - Downloads and merges changes.
+
+5. git reset
+   - Undo commits or staging changes.
+
+6. git revert
+   - Create reverse commit safely.
+
+7. git stash
+   - Temporarily save uncommitted work.
+
+8. git rebase
+   - Create cleaner commit history.
+
+9. git tag
+   - Mark releases and milestones.
+
+10. git remote
+    - Manage remote repositories.
+
+--------------------------------------------------
+Interview Questions Practiced
+--------------------------------------------------
+
+✓ Difference between Git and GitHub
+✓ Difference between git fetch and git pull
+✓ Difference between git merge and git rebase
+✓ Difference between git reset and git revert
+✓ How Pull Request works
+✓ What is Branching Strategy
+✓ What is Merge Conflict
+✓ How Git Staging Area works
