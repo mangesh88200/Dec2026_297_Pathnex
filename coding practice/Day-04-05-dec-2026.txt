@@ -1,0 +1,181 @@
+# Day 04 - 05 December 2026
+
+Linux Commands Practiced
+
+--------------------------------------------------
+1. System Information Commands
+--------------------------------------------------
+
+uname
+# Display kernel name
+
+uname -a
+# Display complete system information
+
+whoami
+# Display current logged-in user
+
+df -h
+# Show disk usage in human readable format
+
+du -sh .
+# Show current directory size
+
+free -h
+# Show memory utilization
+
+uptime
+# Show system uptime and load
+
+lscpu
+# CPU details
+
+lspci
+# PCI device details
+
+lsusb
+# USB device details
+
+--------------------------------------------------
+2. Networking Commands
+--------------------------------------------------
+
+ifconfig
+# Display network interface information
+
+ip a
+# Show IP configuration
+
+ping google.com
+# Test internet connectivity
+
+netstat -tuln
+# Show listening ports
+
+ss -tuln
+# Modern alternative to netstat
+
+ss -tulnp
+# Show ports with process information
+
+--------------------------------------------------
+3. SSH Commands
+--------------------------------------------------
+
+ssh user@hostname
+
+ssh -i Pathnex.pem ec2-user@65.2.5.77
+
+whoami
+
+--------------------------------------------------
+4. SCP Commands
+--------------------------------------------------
+
+scp -i Pathnex.pem tata ec2-user@65.2.5.77:~
+
+scp -i Pathnex.pem ec2-user@65.2.5.77:/home/ec2-user/file.txt .
+
+Issue Faced:
+
+scp -i Pathnex.pem tata ec2-user@65.2.5.77:/home/pathnex/
+
+Error:
+Permission denied
+
+Reason:
+ec2-user cannot write into /home/pathnex/
+
+Solution:
+Upload to ec2-user home directory.
+
+--------------------------------------------------
+5. Wget Commands
+--------------------------------------------------
+
+wget https://raw.githubusercontent.com/github/gitignore/main/README.md
+
+wget -O data.txt https://example.com/file.txt
+
+Observed:
+HTTP 200 OK
+README.md downloaded successfully
+
+--------------------------------------------------
+6. Curl Commands
+--------------------------------------------------
+
+curl https://example.com
+
+curl -O https://example.com/file.zip
+
+curl ifconfig.me
+
+--------------------------------------------------
+7. Reboot Commands
+--------------------------------------------------
+
+init 6
+
+sudo init 6
+
+sudo reboot
+
+systemctl reboot
+
+Observation:
+Normal user cannot reboot system.
+Root/sudo access required.
+
+--------------------------------------------------
+8. Cron Commands
+--------------------------------------------------
+
+crontab -e
+# Edit cron entries
+
+crontab -l
+# View cron entries
+
+crontab -r
+# Remove cron entries
+
+systemctl status cron
+
+systemctl status crond
+
+--------------------------------------------------
+9. Cron Scheduling Examples
+--------------------------------------------------
+
+* * * * * /home/pathnex/script.sh
+# Every minute
+
+*/5 * * * * /home/pathnex/script.sh
+# Every 5 minutes
+
+0 10 * * * /home/pathnex/script.sh
+# Daily at 10 AM
+
+0 0 * * 0 /home/pathnex/script.sh
+# Every Sunday
+
+--------------------------------------------------
+Interview Questions Practiced
+--------------------------------------------------
+
+1. Difference between df and du?
+
+2. Difference between netstat and ss?
+
+3. Difference between wget and curl?
+
+4. Difference between ping and ssh?
+
+5. What is Cron?
+
+6. What is SCP?
+
+7. What is SSH?
+
+Day 04 Practice Completed Successfully.
