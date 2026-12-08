@@ -1,0 +1,66 @@
+# Day 04 - 05 December 2026
+
+
+--------------------------------------------------
+Topic-wise Time Tracking
+--------------------------------------------------
+30 Minutes
+Linux System Information Commands
+- uname
+- uname -a
+- whoami
+- df -h
+- du -sh
+- free -h
+- uptime
+- lscpu
+- lspci
+- lsusb
+
+--------------------------------------------------
+30 Minutes
+Linux Networking Commands
+- ifconfig
+- ip a
+- ping
+- netstat
+- ss
+
+--------------------------------------------------
+
+1hr
+SSH and SCP Practice
+- SSH Login
+- SCP Upload
+- SCP Download
+- Permission Denied Troubleshooting
+
+--------------------------------------------------
+
+15 Minutes
+Wget and Curl Commands
+- File Download using wget
+- URL Testing using curl
+- HTTP Status Codes
+
+--------------------------------------------------
+
+30 Minutes
+Linux Administration
+- init 6
+- sudo init 6
+- reboot concepts
+- sudo permissions
+
+--------------------------------------------------
+
+1hr 
+Cron Job Scheduling
+- crontab -e
+- crontab -l
+- crontab -r
+- Cron Syntax
+- Scheduling Examples
+
+--------------------------------------------------
+
