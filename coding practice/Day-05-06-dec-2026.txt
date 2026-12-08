@@ -1,0 +1,160 @@
+# Day 05 - 06 December 2026
+
+## Git Commands Practice
+
+# Check Git version
+git --version
+
+# Configure username
+git config --global user.name "Mangesh Jadhav"
+
+# Configure email
+git config --global user.email "your-email@example.com"
+
+# Verify configuration
+git config --list
+
+--------------------------------------------------
+
+## Repository Commands
+
+# Initialize repository
+git init
+
+# Check repository status
+git status
+
+# View commit history
+git log
+
+# One line commit history
+git log --oneline
+
+--------------------------------------------------
+
+## Branch Commands
+
+# View branches
+git branch
+
+# Create branch
+git branch Day05
+
+# Switch branch
+git checkout Day05
+
+# Create and switch branch
+git checkout -b Day06
+
+# Modern command
+git switch Day06
+
+# Switch to main
+git switch main
+
+--------------------------------------------------
+
+## Staging Commands
+
+# Add single file
+git add filename.txt
+
+# Add all files
+git add .
+
+# Check status
+git status
+
+--------------------------------------------------
+
+## Commit Commands
+
+# Commit changes
+git commit -m "Added Day 05 practice files"
+
+# Commit all tracked files
+git commit -am "Updated notes"
+
+--------------------------------------------------
+
+## Remote Repository Commands
+
+# Add remote repository
+git remote add origin <repo-url>
+
+# View remote
+git remote -v
+
+# Push branch
+git push origin Day05
+
+# Push main branch
+git push origin main
+
+# Pull latest changes
+git pull origin main
+
+--------------------------------------------------
+
+## Merge Commands
+
+# Switch to main
+git checkout main
+
+# Merge Day05 branch
+git merge Day05
+
+# Delete merged branch
+git branch -d Day05
+
+--------------------------------------------------
+
+## Pull Request Workflow
+
+1. Create Day05 branch
+2. Add files
+3. Commit files
+4. Push branch
+5. Create Pull Request
+6. Review changes
+7. Merge into main
+8. Delete branch
+
+--------------------------------------------------
+
+## Commands Practiced Today
+
+git status
+git add .
+git commit -m "day 05 practice"
+git branch
+git checkout
+git push origin 05_Dec_2026
+git pull origin main
+git merge
+git log --oneline
+
+--------------------------------------------------
+
+## Interview Questions
+
+Q. Difference between git fetch and git pull?
+A. fetch downloads changes, pull downloads and merges.
+
+Q. Difference between git merge and git rebase?
+A. merge preserves history, rebase creates linear history.
+
+Q. How to check current branch?
+A.
+git branch
+
+Q. How to create a new branch?
+A.
+git checkout -b branch_name
+
+Q. How to see commit history?
+A.
+git log
+git log --oneline
+
+Day 05 Git Practice Completed.
