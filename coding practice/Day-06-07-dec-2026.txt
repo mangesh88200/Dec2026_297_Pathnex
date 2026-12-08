@@ -1,0 +1,187 @@
+# Day 06 - 07 December 2026
+
+## Cloud Computing & AWS Fundamentals Notes
+
+### 1. On-Premise vs Cloud
+
+On-Premise:
+- Infrastructure managed by organization.
+- Physical servers located in company data center.
+- High maintenance and hardware costs.
+
+Cloud:
+- Infrastructure managed by cloud provider.
+- Pay-as-you-go pricing.
+- Easy scalability and high availability.
+
+----------------------------------------------------
+
+### 2. Private IP Ranges
+
+Class A:
+10.0.0.0/8
+Range:
+10.0.0.0 - 10.255.255.255
+
+Class B:
+172.16.0.0/12
+Range:
+172.16.0.0 - 172.31.255.255
+
+Class C:
+192.168.0.0/16
+Range:
+192.168.0.0 - 192.168.255.255
+
+----------------------------------------------------
+
+### 3. VPC (Virtual Private Cloud)
+
+- Logically isolated network in AWS.
+- Provides control over networking.
+- Supports subnets, route tables, NACLs and security groups.
+
+Example:
+10.0.0.0/16
+
+----------------------------------------------------
+
+### 4. VPN (Virtual Private Network)
+
+- Secure encrypted tunnel over public internet.
+- Connects On-Premise network with Cloud.
+- Commonly used for Hybrid Cloud setup.
+
+Example:
+On-Premise ---> VPN ---> AWS VPC
+
+----------------------------------------------------
+
+### 5. Cloud Service Models
+
+#### IAAS
+Infrastructure as a Service
+
+Examples:
+- AWS EC2
+- Azure VM
+
+Customer manages:
+- OS
+- Applications
+- Database
+
+#### PAAS
+Platform as a Service
+
+Examples:
+- AWS Elastic Beanstalk
+- Azure App Service
+
+Customer manages:
+- Application Code
+- Data
+
+#### SAAS
+Software as a Service
+
+Examples:
+- Office 365
+- Gmail
+- Salesforce
+
+Customer manages:
+- Application Usage
+
+----------------------------------------------------
+
+### 6. AWS Landing Zone
+
+- Secure AWS foundation.
+- Follows AWS best practices.
+- Provides account structure, networking and governance.
+
+Benefits:
+- Security
+- Compliance
+- Account Management
+- Centralized Logging
+
+----------------------------------------------------
+
+### 7. AWS Control Tower
+
+- Automates Landing Zone deployment.
+- Manages AWS accounts.
+- Implements guardrails.
+- Provides governance and monitoring.
+
+Key Point:
+Landing Zone = Foundation
+Control Tower = Management Service
+
+----------------------------------------------------
+
+### 8. Azure vs GCP Mapping
+
+Azure Tenant = GCP Organization
+Management Group = Folder
+Subscription = Project
+Azure Policy = Organization Policy
+Entra ID = Cloud IAM
+
+----------------------------------------------------
+
+### 9. AWS Cost Distribution
+
+Typical AWS Cost Areas:
+
+- EC2 Compute
+- RDS Database
+- Storage (EBS/S3)
+- Networking
+- Monitoring/Security
+- Other AWS Services
+
+Important:
+Networking and Data Transfer can significantly increase AWS costs.
+
+----------------------------------------------------
+
+### 10. Self-Hosted vs Managed Services
+
+Self-Hosted:
+- MySQL on EC2
+- Prometheus on EC2
+- Grafana on EC2
+- Jenkins on EC2
+
+Managed:
+- Amazon RDS
+- Amazon Managed Grafana
+- Amazon Managed Prometheus
+
+Advantages of Managed Services:
+- Reduced Operational Overhead
+- Automated Backups
+- Automatic Updates
+- High Availability
+
+----------------------------------------------------
+
+## Interview Questions Practiced
+
+1. What is VPC?
+2. What is VPN?
+3. Difference between On-Premise and Cloud?
+4. Explain IAAS, PAAS and SAAS.
+5. What is AWS Landing Zone?
+6. What is AWS Control Tower?
+7. Difference between Landing Zone and Control Tower?
+8. What are Private IP Ranges?
+9. What is CIDR Notation?
+10. Which AWS services contribute most to cloud cost?
+11. Why use RDS instead of MySQL on EC2?
+12. Difference between Self-Hosted and Managed Services?
+
+

@@ -1,0 +1,83 @@
+# Day 06 - 07 December 2026
+
+## Cloud & AWS Learning Timings
+
+- On-Premise vs Cloud Architecture
+- Hybrid Cloud Connectivity
+- VPN Concepts
+- Private IP Ranges
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+  - 192.168.0.0/16
+
+Time Spent: 30 Minutes
+- IPv4 Address Range
+- Public vs Private IP
+- CIDR Notation
+- Subnetting Basics
+
+Time Spent: 30 Minutes
+
+- VPC (Virtual Private Cloud)
+- VPN (Virtual Private Network)
+- Site-to-Site VPN
+- Hybrid Networking Architecture
+
+Time Spent: 1 Hour
+- IAAS (Infrastructure as a Service)
+- PAAS (Platform as a Service)
+- SAAS (Software as a Service)
+- Hall Analogy for Cloud Models
+
+Time Spent: 1 Hour
+
+07:00 PM - 08:00 PM
+- AWS Landing Zone
+- AWS Control Tower
+- Multi-Account Strategy
+- Governance & Security
+
+Time Spent: 1 Hour
+
+08:00 PM - 09:00 PM
+- Azure Landing Zone
+- GCP Landing Zone
+- Azure vs GCP Comparison
+- Shared VPC
+- Hub & Spoke Architecture
+- IAM Concepts
+
+Time Spent: 1 Hour
+
+09:00 PM - 10:00 PM
+- AWS Cost Optimization
+- EC2 Cost Analysis
+- RDS Cost Analysis
+- Networking Cost Analysis
+- Data Transfer Charges
+- Storage Cost Analysis
+
+Time Spent: 1 Hour
+
+- Self-Hosted vs Managed Services
+- Prometheus on EC2
+- Grafana on EC2
+- Database on EC2
+- Cost Breakdown Discussion
+
+Time Spent: 30 Minutes
+
+----------------------------------------------------
+Total Study Time : 6 Hours 30 Minutes
+Topics Covered :
+1. Hybrid Cloud
+2. VPN
+3. VPC
+4. Private IP Ranges
+5. IAAS / PAAS / SAAS
+6. AWS Landing Zone
+7. AWS Control Tower
+8. Azure vs GCP
+9. AWS Cost Management
+10. EC2 Cost Breakdown
+
