@@ -1,0 +1,171 @@
+# Day 07 - 08 December 2026
+
+
+
+Total Duration: 2 Hours
+
+==================================================
+(20 Minutes)
+IAM Fundamentals
+==================================================
+
+Topics Covered:
+- What is IAM?
+- IAM Users
+- IAM Groups
+- IAM Roles
+- IAM Policies
+
+Understanding:
+IAM (Identity and Access Management) is used
+to securely manage access to AWS resources.
+
+Learned:
+- User authentication
+- Role-based access
+- Least privilege principle
+- Policy attachment methods
+
+--------------------------------------------------
+
+(20 Minutes)
+IAM Users, Groups and Permissions
+--------------------------------------------------
+
+Topics Covered:
+- Creating IAM Users
+- Creating IAM Groups
+- Assigning Users to Groups
+- Permission Inheritance
+
+Understanding:
+Users inherit permissions from groups.
+Groups simplify permission management.
+
+Example:
+Developers Group
+    |
+    +--- User1
+    +--- User2
+    +--- User3
+
+--------------------------------------------------
+ (25 Minutes)
+IAM Roles and EC2 Access
+--------------------------------------------------
+
+Topics Covered:
+- IAM Roles
+- EC2 Instance Roles
+- Temporary Security Credentials
+- Role-based Access
+
+Understanding:
+EC2 instances can securely access AWS services
+without storing Access Keys.
+
+Example:
+EC2
+ |
+ +---- IAM Role
+         |
+         +---- S3 Access
+
+Benefits:
+- More secure
+- No hardcoded keys
+- Temporary credentials
+
+--------------------------------------------------
+
+(20 Minutes)
+VPC Fundamentals
+--------------------------------------------------
+
+Topics Covered:
+- Virtual Private Cloud (VPC)
+- CIDR Block
+- Public Subnet
+- Private Subnet
+- Route Tables
+
+Understanding:
+VPC provides network isolation for AWS resources.
+
+Architecture:
+
+VPC
+ |
+ +---- Public Subnet
+ |
+ +---- Private Subnet
+
+--------------------------------------------------
+ (20 Minutes)
+Internet Gateway and NAT Gateway
+--------------------------------------------------
+
+Topics Covered:
+- Internet Gateway (IGW)
+- NAT Gateway
+
+Understanding:
+
+Internet Gateway:
+- Allows internet access for public resources.
+
+NAT Gateway:
+- Allows private subnet instances
+  to access internet outbound only.
+
+Traffic Flow:
+
+Internet
+    |
+Internet Gateway
+    |
+Public Subnet
+    |
+NAT Gateway
+    |
+Private Subnet
+
+--------------------------------------------------
+
+(15 Minutes)
+Security Groups and NACL
+--------------------------------------------------
+
+Topics Covered:
+- Security Groups
+- Network ACLs
+- Inbound Rules
+- Outbound Rules
+
+Understanding:
+
+Security Group:
+- Instance level firewall
+- Stateful
+
+Network ACL:
+- Subnet level firewall
+- Stateless
+
+Interview Concepts:
+- SG = Stateful
+- NACL = Stateless
+
+--------------------------------------------------
+Interview Questions Practiced
+--------------------------------------------------
+
+✓ What is IAM?
+✓ Difference between IAM User and Role?
+✓ What is VPC?
+✓ Difference between Public and Private Subnet?
+✓ What is Internet Gateway?
+✓ What is NAT Gateway?
+✓ Difference between Security Group and NACL?
+✓ Why use IAM Roles on EC2?
+

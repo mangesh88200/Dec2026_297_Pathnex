@@ -1,0 +1,200 @@
+# Day 07 - 08 December 2026
+
+AWS Practice Notes
+
+==================================================
+1. IAM Commands
+==================================================
+
+# List current identity
+aws sts get-caller-identity
+
+# List IAM users
+aws iam list-users
+
+# List IAM groups
+aws iam list-groups
+
+# List IAM roles
+aws iam list-roles
+
+# List attached policies
+aws iam list-policies
+
+==================================================
+2. AWS CLI Configuration
+==================================================
+
+# Configure AWS CLI
+aws configure
+
+# Configure SSO
+aws configure sso
+
+# Login using SSO
+aws sso login
+
+# Check current profile
+aws configure list
+
+# Verify authentication
+aws sts get-caller-identity
+
+==================================================
+3. EC2 Commands
+==================================================
+
+# List EC2 Instances
+aws ec2 describe-instances
+
+# Describe specific instance
+aws ec2 describe-instances --instance-ids i-xxxxxxxx
+
+# Start Instance
+aws ec2 start-instances --instance-ids i-xxxxxxxx
+
+# Stop Instance
+aws ec2 stop-instances --instance-ids i-xxxxxxxx
+
+==================================================
+4. IAM Role for EC2
+==================================================
+
+Concept Practiced:
+
+EC2
+ |
+ +---- IAM Role
+         |
+         +---- S3
+         +---- CloudWatch
+         +---- DynamoDB
+
+Advantages:
+- No Access Keys
+- Secure Authentication
+- Temporary Credentials
+
+==================================================
+5. VPC Concepts
+==================================================
+
+Components:
+
+VPC
+ |
+ +---- Public Subnet
+ |
+ +---- Private Subnet
+ |
+ +---- Route Table
+ |
+ +---- Internet Gateway
+ |
+ +---- NAT Gateway
+
+CIDR Example:
+
+10.0.0.0/16
+
+Public Subnet:
+10.0.1.0/24
+
+Private Subnet:
+10.0.2.0/24
+
+==================================================
+6. Route Tables
+==================================================
+
+Public Route:
+
+Destination      Target
+0.0.0.0/0      -> IGW
+
+Private Route:
+
+Destination      Target
+0.0.0.0/0      -> NAT Gateway
+
+==================================================
+7. Internet Gateway
+==================================================
+
+Purpose:
+Allow inbound and outbound
+internet communication.
+
+Used With:
+Public Subnets
+
+==================================================
+8. NAT Gateway
+==================================================
+
+Purpose:
+Allow private instances to access internet
+without exposing them to inbound traffic.
+
+Used With:
+Private Subnets
+
+==================================================
+9. Security Groups
+==================================================
+
+Example Rules
+
+Inbound:
+
+SSH     22      MyIP
+HTTP    80      0.0.0.0/0
+HTTPS   443     0.0.0.0/0
+
+Characteristics:
+- Stateful
+- Instance Level Firewall
+
+==================================================
+10. Network ACL
+==================================================
+
+Characteristics:
+- Stateless
+- Subnet Level Firewall
+
+Example:
+
+Allow SSH
+Allow HTTP
+Deny Specific IP
+
+==================================================
+Interview Questions
+==================================================
+
+1. What is IAM?
+2. Difference between IAM User and Role?
+3. What is IAM Policy?
+4. What is VPC?
+5. Difference between Public and Private Subnet?
+6. What is Route Table?
+7. What is Internet Gateway?
+8. What is NAT Gateway?
+9. Difference between Security Group and NACL?
+10. Why use IAM Role instead of Access Keys?
+
+==================================================
+Commands Practiced
+==================================================
+
+aws configure
+aws configure sso
+aws sso login
+aws sts get-caller-identity
+aws iam list-users
+aws iam list-groups
+aws iam list-roles
+aws ec2 describe-instances
+
+
