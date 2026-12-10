@@ -1,0 +1,179 @@
+# Day 08 - 09 December 2026
+
+
+
+==================================================
+20 Minutes
+CloudWatch Monitoring
+==================================================
+
+Topics Covered:
+- CloudWatch Metrics
+- CloudWatch Logs
+- CloudWatch Events
+- CloudWatch Alarms
+- Monitoring and Observability
+
+Understanding:
+CloudWatch helps monitor AWS resources,
+collect logs, generate metrics, and trigger alarms.
+
+--------------------------------------------------
+
+15min
+Amazon EKS
+--------------------------------------------------
+
+Topics Covered:
+- Managed Kubernetes
+- Container Orchestration
+- EKS Architecture
+- Integration with IAM and VPC
+
+Understanding:
+Amazon EKS simplifies Kubernetes cluster
+deployment and management on AWS.
+
+--------------------------------------------------
+15min
+Auto Scaling
+--------------------------------------------------
+
+Topics Covered:
+- Auto Scaling Groups
+- Dynamic Scaling
+- High Availability
+- Cost Optimization
+
+Understanding:
+Auto Scaling automatically adds or removes
+resources based on demand.
+
+--------------------------------------------------
+30min
+AWS Lambda
+--------------------------------------------------
+
+Topics Covered:
+- Serverless Computing
+- Event Driven Architecture
+- Lambda Functions
+- Triggers and Events
+
+Understanding:
+Lambda executes code without managing servers.
+
+--------------------------------------------------
+30min
+AWS Shield
+--------------------------------------------------
+
+Topics Covered:
+- Shield Standard
+- Shield Advanced
+- DDoS Protection
+
+Understanding:
+AWS Shield protects applications and AWS
+resources from DDoS attacks.
+
+--------------------------------------------------
+30min
+AWS WAF
+--------------------------------------------------
+
+Topics Covered:
+- Web Application Firewall
+- SQL Injection Protection
+- XSS Protection
+- Web Traffic Filtering
+
+Understanding:
+WAF protects applications from common web attacks.
+
+--------------------------------------------------
+
+20min
+Amazon GuardDuty
+--------------------------------------------------
+
+Topics Covered:
+- Threat Detection
+- Anomaly Detection
+- Security Findings
+
+Understanding:
+GuardDuty continuously monitors AWS accounts
+for suspicious and malicious activities.
+
+--------------------------------------------------
+30min
+Amazon Inspector
+--------------------------------------------------
+
+Topics Covered:
+- Vulnerability Assessment
+- Security Best Practices
+- CVE Scanning
+
+Understanding:
+Inspector identifies security vulnerabilities
+in EC2, Containers and Lambda.
+
+--------------------------------------------------
+15min
+AWS KMS
+--------------------------------------------------
+
+Topics Covered:
+- Encryption Keys
+- Key Rotation
+- Data Protection
+
+Understanding:
+KMS manages encryption keys used by AWS services.
+
+--------------------------------------------------
+
+20min
+AWS Systems Manager
+--------------------------------------------------
+
+Topics Covered:
+- Session Manager
+- Patch Management
+- Automation
+
+Understanding:
+SSM helps manage and automate AWS resources.
+
+--------------------------------------------------
+10min
+Amazon RDS
+--------------------------------------------------
+
+Topics Covered:
+- Managed Databases
+- Multi-AZ Deployment
+- Read Replicas
+
+Understanding:
+RDS simplifies database administration tasks.
+
+--------------------------------------------------
+Interview Questions Practiced
+--------------------------------------------------
+
+✓ What is CloudWatch?
+✓ What is EKS?
+✓ What is Auto Scaling?
+✓ What is Lambda?
+✓ What is AWS Shield?
+✓ What is AWS WAF?
+✓ What is GuardDuty?
+✓ What is Amazon Inspector?
+✓ What is AWS KMS?
+✓ What is AWS Systems Manager?
+✓ What is RDS?
+
+Status: Completed Successfully

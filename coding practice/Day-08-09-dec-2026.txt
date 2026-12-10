@@ -1,0 +1,237 @@
+# Day 08 - 09 December 2026
+
+AWS Practice Notes
+
+==================================================
+1. CloudWatch
+==================================================
+
+Purpose:
+Monitoring and observability service.
+
+Features:
+- Metrics Collection
+- Log Monitoring
+- CloudWatch Alarms
+- Event Monitoring
+- Dashboard Creation
+
+Use Cases:
+- Monitor EC2 performance
+- Monitor application logs
+- Trigger alarms and notifications
+
+CLI Commands:
+
+aws cloudwatch list-metrics
+
+aws cloudwatch describe-alarms
+
+==================================================
+2. Amazon EKS
+==================================================
+
+Purpose:
+Managed Kubernetes Service.
+
+Features:
+- Managed Control Plane
+- High Availability
+- IAM Integration
+- CloudWatch Integration
+
+CLI Example:
+
+aws eks list-clusters
+
+aws eks describe-cluster --name cluster-name
+
+==================================================
+3. Auto Scaling
+==================================================
+
+Purpose:
+Automatically scale resources.
+
+Benefits:
+- High Availability
+- Cost Optimization
+- Fault Tolerance
+
+CLI Example:
+
+aws autoscaling describe-auto-scaling-groups
+
+==================================================
+4. AWS Lambda
+==================================================
+
+Purpose:
+Serverless Compute Service.
+
+Benefits:
+- No Server Management
+- Auto Scaling
+- Pay Per Use
+
+CLI Commands:
+
+aws lambda list-functions
+
+==================================================
+5. AWS Shield
+==================================================
+
+Purpose:
+DDoS Protection Service.
+
+Types:
+- Shield Standard
+- Shield Advanced
+
+Protects:
+- CloudFront
+- Route 53
+- ELB
+
+==================================================
+6. AWS WAF
+==================================================
+
+Purpose:
+Web Application Firewall.
+
+Protects Against:
+- SQL Injection
+- Cross Site Scripting (XSS)
+- Bot Attacks
+
+CLI Commands:
+
+aws wafv2 list-web-acls
+
+==================================================
+7. Amazon GuardDuty
+==================================================
+
+Purpose:
+Threat Detection Service.
+
+Features:
+- Threat Intelligence
+- Machine Learning Detection
+- Security Findings
+
+CLI Commands:
+
+aws guardduty list-detectors
+
+==================================================
+8. Amazon Inspector
+==================================================
+
+Purpose:
+Automated Vulnerability Assessment.
+
+Scans:
+- EC2 Instances
+- Container Images
+- Lambda Functions
+
+CLI Commands:
+
+aws inspector2 list-findings
+
+==================================================
+9. AWS KMS
+==================================================
+
+Purpose:
+Encryption Key Management.
+
+Features:
+- Symmetric Keys
+- Asymmetric Keys
+- Automatic Rotation
+
+CLI Commands:
+
+aws kms list-keys
+
+==================================================
+10. AWS Systems Manager (SSM)
+==================================================
+
+Purpose:
+Infrastructure Management Service.
+
+Features:
+- Session Manager
+- Patch Manager
+- Automation
+
+CLI Commands:
+
+aws ssm describe-instance-information
+
+aws ssm start-session --target instance-id
+
+==================================================
+11. Amazon RDS
+==================================================
+
+Purpose:
+Managed Relational Database Service.
+
+Supported Engines:
+- MySQL
+- PostgreSQL
+- Oracle
+- SQL Server
+- MariaDB
+
+CLI Commands:
+
+aws rds describe-db-instances
+
+==================================================
+Commands Practiced Today
+==================================================
+
+aws cloudwatch list-metrics
+
+aws eks list-clusters
+
+aws autoscaling describe-auto-scaling-groups
+
+aws lambda list-functions
+
+aws wafv2 list-web-acls
+
+aws guardduty list-detectors
+
+aws inspector2 list-findings
+
+aws kms list-keys
+
+aws ssm describe-instance-information
+
+aws rds describe-db-instances
+
+==================================================
+Interview Questions
+==================================================
+
+1. What is CloudWatch?
+2. What is Auto Scaling?
+3. What is EKS?
+4. What is Lambda?
+5. What is AWS Shield?
+6. What is AWS WAF?
+7. What is GuardDuty?
+8. What is Amazon Inspector?
+9. What is KMS?
+10. What is Systems Manager?
+11. What is RDS?
+
+Day 08 AWS Monitoring, Security and Database Services Completed.
