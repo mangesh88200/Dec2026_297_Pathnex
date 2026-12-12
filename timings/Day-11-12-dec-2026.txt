@@ -1,0 +1,181 @@
+Day-11 : 12-Dec-2026
+Topic: Kubernetes (K8s) & Amazon EKS
+
+Total Study Time: 8 Hours
+
+(45 Min)
+Kubernetes Overview
+- What is Kubernetes?
+- Need for Kubernetes
+- Container Orchestration
+- Benefits of Kubernetes
+
+ (45 Min)
+Kubernetes Cluster Architecture
+- Cluster Overview
+- Control Plane
+- Worker Nodes
+- Containerized Applications
+
+ (1 Hour)
+Control Plane Components
+- API Server
+- ETCD
+- Scheduler
+- Controller Manager
+- Cloud Controller Manager
+
+Controllers Covered:
+- Deployment Controller
+- ReplicaSet Controller
+- Job Controller
+- Node Controller
+
+ (45 Min)
+Worker Node Components
+- Kubelet
+- Kube Proxy
+- Container Runtime
+- Pod Lifecycle
+
+ (1 Hour)
+Pods & End-to-End Request Flow
+- Pod Architecture
+- Pod Networking
+- Application Deployment Flow
+
+Flow:
+kubectl
+→ API Server
+→ ETCD
+→ Scheduler
+→ Kubelet
+→ Container Runtime
+→ Pod Running
+
+02:15 PM - 03:00 PM (45 Min)
+Namespaces
+- default
+- kube-system
+- kube-public
+- kube-node-lease
+
+Purpose:
+- Resource Isolation
+- Access Control
+- Environment Separation
+
+(1 Hour 15 Min)
+Kubernetes Services
+
+Service Types:
+1. ClusterIP
+2. NodePort
+3. LoadBalancer
+4. ExternalName
+5. Headless Service
+
+ClusterIP:
+- Internal Service Communication
+
+NodePort:
+- Port Range 30000-32767
+- External Access
+
+LoadBalancer:
+- Cloud Load Balancer
+
+Headless:
+- Direct Pod Communication
+
+ExternalName:
+- External DNS Mapping
+
+04:15 PM - 05:00 PM (45 Min)
+Deployment & ReplicaSet
+
+Topics:
+- Deployment Creation
+- Scaling Pods
+- ReplicaSet Management
+- Rolling Updates
+- Rollback Concepts
+
+05:00 PM - 06:00 PM (1 Hour)
+Amazon EKS Practical
+
+AWS Console Navigation:
+EKS
+→ Cluster
+→ Compute
+→ Networking
+→ Workloads
+→ Add-ons
+
+Commands Practiced:
+- kubectl get nodes
+- kubectl get pods
+- kubectl get svc
+- kubectl get deployments
+- kubectl logs
+- kubectl describe
+
+06:00 PM - 07:00 PM (1 Hour)
+Kubernetes Release Cycle & Upgrade Strategy
+
+Topics Covered:
+- Kubernetes Releases
+- Version Compatibility
+- EKS Upgrade Process
+- Control Plane Upgrade
+- Worker Node Upgrade
+
+Example Upgrade Path:
+
+v1.30
+ ↓
+v1.31
+ ↓
+v1.32
+ ↓
+v1.33
+
+Best Practices:
+- Upgrade one minor version at a time
+- Backup ETCD
+- Verify Deprecated APIs
+- Test Applications
+- Upgrade Control Plane first
+- Upgrade Worker Nodes later
+
+=================================================
+
+Key Topics Learned
+
+1. Kubernetes Overview
+2. Cluster Architecture
+3. API Server
+4. ETCD
+5. Scheduler
+6. Controller Manager
+7. Deployment Controller
+8. ReplicaSet Controller
+9. Job Controller
+10. Node Controller
+11. Cloud Controller Manager
+12. Kubelet
+13. Kube Proxy
+14. Container Runtime
+15. Pods
+16. Namespaces
+17. ClusterIP
+18. NodePort
+19. ExternalName Service
+20. Headless Service
+21. Deployments
+22. Amazon EKS
+23. Kubernetes Upgrade Process
+24. Release Management
+
+Total Study Time: 8 Hours
+Topic Level: Beginner to Intermediate Kubernetes Administration
