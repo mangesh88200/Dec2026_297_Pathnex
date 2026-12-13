@@ -1,0 +1,427 @@
+Day-11 : 12-Dec-2026
+Topic: Kubernetes (K8s) Fundamentals & EKS Overview
+
+=================================================
+KUBERNETES OVERVIEW
+=================================================
+
+Kubernetes (K8s) is an open-source container orchestration platform
+used to deploy, manage, scale, and monitor containerized applications.
+
+Main Benefits:
+- Automated deployment
+- Auto scaling
+- Self-healing
+- Load balancing
+- High availability
+- Rolling updates
+
+=================================================
+KUBERNETES CLUSTER ARCHITECTURE
+=================================================
+
+             Kubernetes Cluster
+                     |
+     --------------------------------
+     |                              |
+ Control Plane                Worker Nodes
+(Master Components)          (Application Workload)
+
+=================================================
+CONTROL PLANE COMPONENTS
+=================================================
+
+1. API Server
+-------------
+- Entry point of Kubernetes cluster.
+- Receives kubectl requests.
+- Communicates with all components.
+
+2. ETCD
+-------
+- Key-value database.
+- Stores cluster state.
+- Source of truth for Kubernetes.
+
+3. Scheduler
+------------
+- Decides which node will run a pod.
+- Checks CPU, Memory and resources.
+
+4. Controller Manager
+---------------------
+Runs multiple controllers:
+
+A. Deployment Controller
+   - Maintains deployments.
+
+B. ReplicaSet Controller
+   - Maintains desired pod count.
+
+C. Node Controller
+   - Monitors worker nodes.
+
+D. Job Controller
+   - Runs batch jobs.
+
+5. Cloud Controller Manager
+---------------------------
+- Integrates Kubernetes with Cloud Providers.
+- AWS
+- Azure
+- GCP
+
+=================================================
+WORKER NODE COMPONENTS
+=================================================
+
+1. Kubelet
+----------
+- Agent running on each node.
+- Communicates with API Server.
+- Creates and monitors pods.
+
+2. Kube-Proxy
+-------------
+- Handles networking.
+- Enables service communication.
+
+3. Container Runtime
+--------------------
+Examples:
+- containerd
+- CRI-O
+- Docker (old)
+
+Responsible for:
+- Pulling images
+- Creating containers
+- Running containers
+
+=================================================
+POD
+=================================================
+
+Pod = Smallest deployable unit in Kubernetes.
+
+A Pod contains:
+- One or more containers
+- Shared Network
+- Shared Storage
+
+=================================================
+COMPLETE REQUEST FLOW
+=================================================
+
+Developer
+    |
+kubectl apply
+    |
+API Server
+    |
+ETCD
+    |
+Deployment Controller
+    |
+ReplicaSet
+    |
+Scheduler
+    |
+Worker Node
+    |
+Kubelet
+    |
+Container Runtime
+    |
+Pod Running
+
+=================================================
+NAMESPACES
+=================================================
+
+1. default
+-----------
+User workloads.
+
+2. kube-system
+--------------
+System components.
+Example:
+- CoreDNS
+- kube-proxy
+
+3. kube-public
+--------------
+Publicly readable resources.
+
+4. kube-node-lease
+------------------
+Node heartbeat information.
+
+=================================================
+SERVICE TYPES
+=================================================
+
+1. ClusterIP (Default)
+----------------------
+Scope:
+Internal Cluster Access
+
+Use Case:
+Microservices communication
+
+Example:
+
+kubectl expose deployment nginx \
+--port=80 \
+--target-port=80
+
+=================================================
+2. NodePort
+=================================================
+
+Scope:
+External Access
+
+Port Range:
+30000-32767
+
+Access:
+
+<NodeIP>:<NodePort>
+
+Example:
+
+kubectl expose deployment nginx \
+--type=NodePort \
+--port=80
+
+Use Case:
+Development & Testing
+
+=================================================
+3. LoadBalancer
+=================================================
+
+Provides cloud load balancer.
+
+AWS Example:
+Creates ELB automatically.
+
+Example:
+
+kubectl expose deployment nginx \
+--type=LoadBalancer \
+--port=80
+
+=================================================
+4. ExternalName
+=================================================
+
+Maps service to external DNS.
+
+Example:
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-ext
+spec:
+  type: ExternalName
+  externalName: db.company.com
+
+=================================================
+5. Headless Service
+=================================================
+
+clusterIP: None
+
+Purpose:
+Direct Pod Communication
+
+Common Usage:
+- StatefulSet
+- Databases
+
+=================================================
+DEPLOYMENT
+=================================================
+
+Deployment manages:
+- Pods
+- ReplicaSets
+- Updates
+- Rollbacks
+
+Create Deployment:
+
+kubectl create deployment nginx \
+--image=nginx
+
+Scale Deployment:
+
+kubectl scale deployment nginx \
+--replicas=3
+
+View Deployment:
+
+kubectl get deployments
+
+=================================================
+EKS PRACTICAL COMMANDS
+=================================================
+
+Check Cluster:
+
+kubectl cluster-info
+
+View Nodes:
+
+kubectl get nodes
+
+View Pods:
+
+kubectl get pods -A
+
+View Deployments:
+
+kubectl get deployments
+
+View Services:
+
+kubectl get svc
+
+View Namespaces:
+
+kubectl get ns
+
+Describe Pod:
+
+kubectl describe pod pod-name
+
+View Logs:
+
+kubectl logs pod-name
+
+=================================================
+EKS UI CHECK
+=================================================
+
+AWS Console
+  |
+EKS
+  |
+Clusters
+  |
+Select Cluster
+  |
+Overview
+  |
+Compute
+  |
+Networking
+  |
+Add-ons
+  |
+Workloads
+
+=================================================
+KUBERNETES RELEASE CYCLE
+=================================================
+
+Approximately:
+3 Releases per Year
+
+Example:
+
+v1.31
+v1.32
+v1.33
+
+=================================================
+KUBERNETES VERSION UPGRADE
+=================================================
+
+Cluster Upgrade Flow
+
+v1.30
+   |
+v1.31
+   |
+v1.32
+   |
+v1.33
+
+Best Practice:
+- Upgrade one minor version at a time.
+- Validate applications after upgrade.
+- Check deprecated APIs.
+- Upgrade EKS Control Plane first.
+- Upgrade Node Groups after Control Plane.
+
+=================================================
+IMPORTANT INTERVIEW QUESTIONS
+=================================================
+
+1. What is Kubernetes?
+2. What is a Cluster?
+3. What is a Pod?
+4. What is Kubelet?
+5. What is Kube-Proxy?
+6. What is ETCD?
+7. What is API Server?
+8. What is Scheduler?
+9. What is ReplicaSet?
+10. What is Deployment?
+11. What is Namespace?
+12. Difference between Container and Pod?
+13. ClusterIP vs NodePort?
+14. LoadBalancer vs NodePort?
+15. What is Headless Service?
+16. What is ExternalName Service?
+17. What is EKS?
+18. What is Control Plane?
+19. What is Worker Node?
+20. Kubernetes Upgrade Process?
+
+
+Quick Interview Diagram
+
+                    Kubernetes Cluster
+                           |
+        -----------------------------------------
+        |                                       |
+   Control Plane(Master node)                         Worker Node
+        |                                       |
+  -------------------                 --------------------
+  | API Server      |                 | Kubelet         |
+  | ETCD            |                 | Kube Proxy      |
+  | Scheduler       |                 | Container Runtime|
+  | Controllers     |                 --------------------
+  -------------------                           |
+                                                 |
+                                                Pod
+                                                 |
+                                            Container
+
+
+Service Types Quick Revision
+ClusterIP    -> Internal Access Only
+NodePort     -> NodeIP:30000-32767
+LoadBalancer -> Cloud Load Balancer
+ExternalName -> External DNS Mapping
+Headless     -> Direct Pod Access
+
+
+Most Important kubectl Commands
+kubectl get nodes
+kubectl get pods -A
+kubectl get deployments
+kubectl get svc
+kubectl get ns
+kubectl describe pod <pod-name>
+kubectl logs <pod-name>
+kubectl scale deployment nginx --replicas=3
+kubectl rollout restart deployment nginx
+kubectl rollout history deployment nginx
+kubectl rollout undo deployment nginx
