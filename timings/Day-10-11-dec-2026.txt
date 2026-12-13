@@ -1,0 +1,89 @@
+Day-10 : 11-Dec-2026
+Topic: Docker & Containerization
+
+
+
+(45 Min)
+Introduction to Docker
+- What is Docker
+- Why Docker is used
+- Benefits of Docker
+
+ (45 Min)
+Containers vs Virtual Machines
+- Hypervisor
+- Guest OS
+- Resource utilization
+- Startup time
+- Performance comparison
+
+ (45 Min)
+Docker Architecture
+- Docker Engine
+- Docker CLI
+- Docker Daemon (dockerd)
+- Docker REST API
+
+ (45 Min)
+Docker Images and Containers
+- Base Image
+- Custom Image
+- Docker Hub
+- Nexus
+- Harbor
+- JFrog Artifactory
+
+ (1 Hour)
+Dockerfile Instructions
+- FROM
+- WORKDIR
+- COPY
+- RUN
+- CMD
+- ENTRYPOINT
+- EXPOSE
+
+ (1 Hour)
+Docker Build Process
+- Dockerfile -> Image -> Container
+- Layered Architecture
+- Image Creation
+
+ (1 Hour)
+Docker Networking
+- Network Isolation
+- Default Bridge Network
+- Host Network
+- Overlay Network
+- Macvlan Network
+- None Network
+
+ (1 Hour)
+Docker Volumes
+- Persistent Storage
+- Named Volumes
+- Bind Mounts
+- Volume Management
+
+ (1 Hour)
+Docker Compose
+- Multi-container applications
+- docker-compose.yml
+- Service Communication
+
+ (1 Hour)
+Container Orchestration
+- Docker Swarm
+- Kubernetes Overview
+- Scaling Containers
+- High Availability
+
+Key Concepts Learned:
+1. Docker Architecture
+2. Images and Containers
+3. Dockerfile Instructions
+4. Networking Concepts
+5. Persistent Storage
+6. Docker Compose
+7. Docker Swarm
+8. Kubernetes Basics

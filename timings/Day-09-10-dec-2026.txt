@@ -1,0 +1,75 @@
+# Day 09 - 10 December 2026
+
+## AWS Services Learning Timings
+
+30min
+- AWS Batch
+- Batch Processing Concepts
+- Job Queues and Compute Environments
+
+Time Spent: 30 Minutes
+
+
+- AWS Lambda
+- Serverless Computing
+- Event-Driven Architecture
+- Lambda Use Cases
+
+Time Spent: 45 Minutes
+
+
+- Amazon EC2
+- Virtual Servers
+- Instance Types
+- Compute Services
+
+Time Spent: 45 Minutes
+
+
+- Amazon EKS
+- Kubernetes Concepts
+- Container Orchestration
+- Microservices Deployment
+
+Time Spent: 1 Hour
+
+
+- AWS Glue
+- ETL Process
+- Data Extraction
+- Data Transformation
+- Data Loading
+
+Time Spent: 1 Hour
+
+
+- Amazon EFS
+- Shared File Storage
+- Mount Targets
+- Storage Services
+
+Time Spent: 45 Minutes
+
+
+- Comparison of AWS Services
+- Real-Time Use Cases
+- DevOps Applicability
+- Interview Preparation
+
+Time Spent: 45 Minutes
+
+----------------------------------------------------
+
+
+Topics Covered:
+1. AWS Batch
+2. AWS Lambda
+3. Amazon EC2
+4. Amazon EKS
+5. AWS Glue
+6. Amazon EFS
+7. Serverless Computing
+8. Kubernetes on AWS
+9. ETL Concepts
+10. Shared File Storage
+----------------------------------------------------

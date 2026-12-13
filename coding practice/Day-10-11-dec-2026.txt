@@ -1,0 +1,229 @@
+Day-10 : 11-Dec-2026
+Docker Hands-on Commands Practice
+
+=================================================
+DOCKER VERSION & INFO
+=================================================
+
+docker version
+docker info
+
+=================================================
+DOCKER IMAGE COMMANDS
+=================================================
+
+docker pull nginx
+
+docker images
+
+docker image ls
+
+docker inspect nginx
+
+docker rmi nginx
+
+=================================================
+CONTAINER COMMANDS
+=================================================
+
+docker run nginx
+
+docker run -d nginx
+
+docker run --name webserver nginx
+
+docker ps
+
+docker ps -a
+
+docker stop webserver
+
+docker start webserver
+
+docker restart webserver
+
+docker rm webserver
+
+=================================================
+PORT MAPPING
+=================================================
+
+docker run -d -p 8080:80 nginx
+
+docker run -d -p 5000:5000 myapp
+
+Port Range Example:
+docker run -p 8000-8005:8000-8005 image-name
+
+=================================================
+EXECUTE COMMAND INSIDE CONTAINER
+=================================================
+
+docker exec -it webserver bash
+
+docker exec -it webserver sh
+
+=================================================
+DOCKERFILE PRACTICE
+=================================================
+
+Dockerfile:
+
+FROM python:3.11
+
+WORKDIR /app
+
+COPY . .
+
+RUN pip install -r requirements.txt
+
+EXPOSE 8000
+
+CMD ["python","app.py"]
+
+Build Image:
+
+docker build -t myapp:v1 .
+
+Run Container:
+
+docker run -d -p 8000:8000 myapp:v1
+
+=================================================
+DOCKER NETWORK COMMANDS
+=================================================
+
+docker network ls
+
+docker network inspect bridge
+
+docker network create mynetwork
+
+docker network connect mynetwork webserver
+
+docker network disconnect mynetwork webserver
+
+docker network rm mynetwork
+
+=================================================
+DOCKER VOLUME COMMANDS
+=================================================
+
+docker volume create myvolume
+
+docker volume ls
+
+docker volume inspect myvolume
+
+docker run -d \
+-v myvolume:/data \
+nginx
+
+docker volume rm myvolume
+
+=================================================
+DOCKER COMPOSE COMMANDS
+=================================================
+
+docker compose up
+
+docker compose up -d
+
+docker compose ps
+
+docker compose logs
+
+docker compose down
+
+=================================================
+DOCKER LOGS
+=================================================
+
+docker logs container_name
+
+docker logs -f container_name
+
+=================================================
+SAVE & LOAD IMAGES
+=================================================
+
+docker save -o nginx.tar nginx
+
+docker load -i nginx.tar
+
+=================================================
+DOCKER SWARM
+=================================================
+
+docker swarm init
+
+docker node ls
+
+docker service create --name web nginx
+
+docker service ls
+
+=================================================
+COMMON INTERVIEW QUESTIONS PRACTICED
+=================================================
+
+1. What is Docker?
+2. Difference between VM and Container?
+3. What is Hypervisor?
+4. Docker Architecture?
+5. What is Docker Engine?
+6. Difference between CMD and ENTRYPOINT?
+7. What is WORKDIR?
+8. Purpose of COPY instruction?
+9. What is EXPOSE?
+10. What is Docker Hub?
+11. What is Nexus Repository?
+12. What is Harbor?
+13. What is JFrog Artifactory?
+14. Docker Compose vs Docker Swarm?
+15. Bridge vs Host Network?
+16. Overlay Network?
+17. What is Macvlan?
+18. What is Docker Volume?
+19. What is Kubernetes?
+20. Benefits of Docker?
+
+
+Dockerfile Flow
+FROM
+  ↓
+WORKDIR
+  ↓
+COPY
+  ↓
+RUN
+  ↓
+EXPOSE
+  ↓
+CMD / ENTRYPOINT
+
+
+Docker Flow
+Dockerfile
+    ↓
+Docker Build
+    ↓
+Docker Image
+    ↓
+Docker Run
+    ↓
+Container
+
+
+VM vs Container
+VM
+├─ Hypervisor
+├─ Guest OS
+├─ Heavy Weight
+└─ More Resources
+
+Container
+├─ Shares Host Kernel
+├─ Lightweight
+├─ Fast Startup
+└─ Less Resources

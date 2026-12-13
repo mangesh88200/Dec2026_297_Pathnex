@@ -1,0 +1,179 @@
+# Day 09 - 10 December 2026
+
+## AWS Learning Notes
+
+### 1. AWS Batch
+
+Definition:
+AWS Batch is a fully managed service used to run large-scale batch computing jobs efficiently.
+
+Features:
+- Automatic resource provisioning
+- Job scheduling
+- Parallel processing
+- Cost optimization
+
+Use Cases:
+- Data processing
+- Financial modeling
+- Image rendering
+- Scientific computing
+
+----------------------------------------------------
+
+### 2. AWS Lambda
+
+Definition:
+AWS Lambda is a serverless compute service that runs code without managing servers.
+
+Features:
+- Event-driven execution
+- Automatic scaling
+- Pay only for execution time
+- Supports multiple programming languages
+
+Use Cases:
+- File processing
+- API backends
+- Automation
+- Scheduled tasks
+
+Examples:
+- Trigger Lambda when a file is uploaded to S3.
+- Send notifications automatically.
+
+----------------------------------------------------
+
+### 3. Amazon EC2
+
+Definition:
+Amazon EC2 (Elastic Compute Cloud) provides virtual servers in AWS.
+
+Features:
+- Resizable compute capacity
+- Multiple instance types
+- Elastic scaling
+- High availability
+
+Use Cases:
+- Web applications
+- Application servers
+- Database servers
+- DevOps tools hosting
+
+----------------------------------------------------
+
+### 4. Amazon EKS
+
+Definition:
+Amazon EKS (Elastic Kubernetes Service) is a managed Kubernetes service.
+
+Features:
+- Managed control plane
+- Auto-scaling support
+- Kubernetes compatibility
+- Integrated AWS services
+
+Use Cases:
+- Microservices
+- Containerized applications
+- CI/CD deployments
+
+Interview Point:
+EKS helps manage and scale Kubernetes clusters without maintaining the Kubernetes control plane.
+
+----------------------------------------------------
+
+### 5. AWS Glue
+
+Definition:
+AWS Glue is a fully managed ETL (Extract, Transform, Load) service.
+
+ETL Flow:
+Extract -> Transform -> Load
+
+Features:
+- Serverless ETL
+- Data Catalog
+- Data Integration
+- Data Preparation
+
+Use Cases:
+- Data Warehousing
+- Analytics
+- Reporting
+- Data Migration
+
+----------------------------------------------------
+
+### 6. Amazon EFS
+
+Definition:
+Amazon EFS (Elastic File System) is a scalable shared file storage service.
+
+Features:
+- Shared storage
+- Automatic scaling
+- High availability
+- Multiple EC2 access
+
+Use Cases:
+- Shared application storage
+- Web content management
+- Container storage
+
+Example:
+Multiple EC2 instances can mount the same EFS file system simultaneously.
+
+----------------------------------------------------
+
+## Service Comparison
+
+EC2
+- Virtual Server
+- Infrastructure Management Required
+
+Lambda
+- Serverless
+- No Server Management
+
+EKS
+- Managed Kubernetes
+- Container Orchestration
+
+Glue
+- Data Processing
+- ETL Workloads
+
+EFS
+- Shared Storage
+- File System Service
+
+Batch
+- Batch Computation
+- Scheduled Processing
+
+----------------------------------------------------
+
+## Interview Questions Practiced
+
+1. What is AWS Lambda?
+2. What is serverless computing?
+3. What is Amazon EC2?
+4. What is Amazon EKS?
+5. Difference between ECS and EKS?
+6. What is AWS Glue?
+7. Explain ETL process.
+8. What is Amazon EFS?
+9. Difference between EBS and EFS?
+10. What is AWS Batch?
+11. When should you use Lambda instead of EC2?
+12. What are the benefits of EKS?
+
+----------------------------------------------------
+
+Day Completed Successfully ✅
+
+Focus Area:
+AWS Compute, Storage, Containers and Data Processing Services
+
