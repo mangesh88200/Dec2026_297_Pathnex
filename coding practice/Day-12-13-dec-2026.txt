@@ -1,0 +1,272 @@
+Pathnex – Coding Practice
+
+Day 13 – 13 Dec 2026
+
+Topic: Kubernetes and Amazon EKS
+
+============================================================
+
+1. Amazon EKS Cluster Setup
+
+Objective
+
+Create an Amazon EKS cluster in the Mumbai region and connect to it
+using kubectl.
+
+Cluster details
+
+-   Cluster name: Pathnex
+-   AWS Region: ap-south-1 (Mumbai)
+-   Use an existing EKS cluster IAM role after verifying its permissions
+    and trust relationship.
+-   Configure the control plane, networking, logging, and cluster tags.
+-   Add a managed node group or configure another supported compute
+    option.
+
+Connect to the cluster
+
+    aws eks update-kubeconfig --region ap-south-1 --name Pathnex
+
+Verify the connection
+
+    kubectl cluster-info
+    kubectl get nodes -o wide
+    kubectl get pods -A
+
+============================================================
+
+2. Kubernetes Namespaces
+
+Objective
+
+List namespaces, create a namespace, and inspect resources in a
+namespace.
+
+    kubectl get namespaces
+    kubectl create namespace dev
+    kubectl get pods -n dev
+    kubectl get pods -A
+    kubectl config set-context --current --namespace=dev
+    kubectl config view --minify | grep namespace
+
+kubens utility
+
+kubens is a separate command-line utility for listing and switching
+namespaces. It is not built into kubectl.
+
+    kubens
+    kubens dev
+    kubens -c
+
+============================================================
+
+3. Kubernetes Services
+
+Objective
+
+Create a Deployment and expose it through a Kubernetes Service.
+
+    kubectl create deployment nginx --image=nginx
+    kubectl expose deployment nginx --port=80 --type=ClusterIP
+    kubectl get deployments
+    kubectl get pods
+    kubectl get services
+    kubectl describe service nginx
+
+Service types
+
+-   ClusterIP: internal cluster access.
+-   NodePort: exposes a Service through a port on each node.
+-   LoadBalancer: provisions or integrates with an external load
+    balancer, depending on the environment.
+
+============================================================
+
+4. Deployments and ReplicaSets
+
+Objective
+
+Create an Nginx Deployment, scale it, inspect its ReplicaSet, and
+practise a rollout.
+
+    kubectl create deployment nginx --image=nginx
+    kubectl get deployments
+    kubectl get replicasets
+    kubectl get pods -o wide
+    kubectl scale deployment nginx --replicas=3
+    kubectl rollout status deployment/nginx
+    kubectl rollout history deployment/nginx
+
+Update the image
+
+    kubectl set image deployment/nginx nginx=nginx:1.27
+    kubectl rollout status deployment/nginx
+
+Roll back the Deployment
+
+    kubectl rollout undo deployment/nginx
+    kubectl rollout status deployment/nginx
+
+Remember: - A Deployment manages ReplicaSets. - A ReplicaSet maintains
+the desired number of Pod replicas. - Pods run the application
+containers.
+
+============================================================
+
+5. DaemonSets
+
+Objective
+
+Inspect DaemonSets and understand their node-level use cases.
+
+    kubectl get daemonsets -A
+    kubectl describe daemonset -n kube-system
+    kubectl get pods -A -o wide
+
+A DaemonSet ensures that a Pod runs on all or selected nodes. Common
+examples include logging, monitoring, and networking agents.
+
+============================================================
+
+6. Jobs and CronJobs
+
+Create a Job
+
+    kubectl create job hello --image=busybox -- echo "Hello Kubernetes"
+    kubectl get jobs
+    kubectl get pods
+    kubectl logs job/hello
+
+A Job runs a task until the required successful completions are reached.
+
+Create a CronJob
+
+    kubectl create cronjob hello   --image=busybox   --schedule="*/5 * * * *"   -- echo "Hello from CronJob"
+
+Inspect the CronJob and generated Jobs
+
+    kubectl get cronjobs
+    kubectl get jobs
+    kubectl describe cronjob hello
+
+A CronJob creates Jobs on a schedule. The example schedule runs every
+five minutes.
+
+============================================================
+
+7. Ingress
+
+Objective
+
+Inspect Ingress resources and understand the role of an Ingress
+Controller.
+
+    kubectl get ingress -A
+    kubectl get ingressclass
+    kubectl describe ingress -n default
+
+Ingress defines HTTP/HTTPS routing rules to Kubernetes Services. An
+Ingress Controller is required to implement those rules. Examples
+include AWS Load Balancer Controller and NGINX Ingress Controller.
+
+============================================================
+
+8. Kubernetes Secrets
+
+Objective
+
+List and inspect Secret metadata safely.
+
+    kubectl get secrets -A
+    kubectl get secrets -n dev
+    kubectl describe secret <secret-name> -n dev
+
+Secrets hold sensitive configuration data such as credentials, tokens,
+and certificates. Do not paste Secret values into public logs,
+screenshots, or repositories.
+
+============================================================
+
+9. Kubelet on an EC2 Worker Node
+
+Check Kubelet status
+
+    sudo systemctl status kubelet
+
+Start, restart, and inspect logs
+
+    sudo systemctl start kubelet
+    sudo systemctl restart kubelet
+    sudo journalctl -u kubelet -f
+    sudo journalctl -u kubelet -n 100 --no-pager
+
+Kubelet is the node agent that communicates with the Kubernetes API
+server and makes sure assigned Pods are running. A running kubelet alone
+does not prove that the node has joined the cluster successfully.
+
+============================================================
+
+10. EKS IAM Role and Access Entry Checks
+
+Get the IAM role ARN
+
+    aws iam get-role   --role-name <node-role-name>   --query 'Role.Arn'   --output text
+
+For a typical managed node group, verify the worker-node role
+permissions and the EC2 trust relationship. The exact policies depend on
+the node and networking configuration.
+
+Describe an EKS access entry
+
+    aws eks describe-access-entry   --cluster-name Pathnex   --principal-arn <node-role-arn>   --region ap-south-1
+
+Do not create an access entry blindly. EKS managed node groups normally
+have their node access configured by EKS when the cluster authentication
+setup supports it. Confirm the node type and authentication mode first.
+
+============================================================
+
+11. Troubleshooting Pods in Pending Status
+
+Check nodes and Pods
+
+    kubectl get nodes -o wide
+    kubectl get pods -A
+
+Describe a Pending Pod
+
+    kubectl describe pod <pod-name> -n <namespace>
+
+Inspect recent cluster events
+
+    kubectl get events -A --sort-by=.lastTimestamp
+
+Check the Events section for messages such as insufficient CPU or
+memory, unavailable nodes, taints, or networking problems. Use the
+actual event message to decide the next fix.
+
+============================================================
+
+Practice Tasks
+
+1.  List all namespaces and create a namespace named practice.
+2.  Create an Nginx Deployment in the practice namespace.
+3.  Scale the Deployment to three replicas.
+4.  Find the ReplicaSet created by the Deployment.
+5.  Expose the Deployment using a ClusterIP Service.
+6.  Inspect DaemonSets in the kube-system namespace.
+7.  Create a Job that prints Pathnex Kubernetes Practice.
+8.  Create a CronJob that runs every five minutes.
+9.  List Ingress resources and Ingress classes.
+10. Check worker nodes and troubleshoot any Pending Pods using describe
+    and Events.
+
+============================================================
+
+Tomorrow’s Tasks
+
+-   Practise writing Kubernetes YAML manifests for Deployment, Service,
+    Job, and CronJob.
+-   Learn how to configure an Ingress Controller and route traffic to a
+    Service.
+-   Continue EKS worker-node and Pending Pod troubleshooting.
