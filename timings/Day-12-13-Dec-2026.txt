@@ -1,0 +1,116 @@
+============================================================
+Pathnex Learning Log - Day 12
+Date: 13-Dec-2026
+Topic: Amazon EKS & Kubernetes Core Concepts
+============================================================
+
+
+1. Amazon EKS Cluster Setup and Configuration
+   Duration: 30 Minutes
+   Topics Covered:
+   - EKS Cluster Creation
+   - Control Plane Configuration
+   - Cluster IAM Role
+   - Region Selection
+   - Cluster Tags
+
+------------------------------------------------------------
+
+2. EKS Worker Nodes and IAM Roles
+   Duration: 30 Minutes
+   Topics Covered:
+   - Worker Node IAM Roles
+   - Trust Relationships
+   - Required Permissions
+   - Managed Node Groups
+
+------------------------------------------------------------
+
+3. EKS Cluster Connectivity Practice
+   Duration: 20 Minutes
+   Topics Covered:
+   - aws eks update-kubeconfig
+   - Cluster Authentication
+   - kubectl Connectivity Verification
+   - Resource Inspection
+
+------------------------------------------------------------
+
+4. Kubernetes Namespaces
+   Duration: 20 Minutes
+   Topics Covered:
+   - Default Namespaces
+   - Custom Namespaces
+   - kubens Utility
+   - Namespace-Specific Operations
+
+------------------------------------------------------------
+
+5. Kubernetes Services
+   Duration: 20 Minutes
+   Topics Covered:
+   - Service Abstraction
+   - Stable Pod Networking
+   - ClusterIP
+   - NodePort
+   - LoadBalancer
+
+------------------------------------------------------------
+
+6. Deployments and ReplicaSets
+   Duration: 25 Minutes
+   Topics Covered:
+   - Deployment Management
+   - ReplicaSets
+   - Scaling Applications
+   - Rolling Updates
+   - Rollback Operations
+
+------------------------------------------------------------
+
+7. DaemonSets, Jobs and CronJobs
+   Duration: 25 Minutes
+   Topics Covered:
+   - DaemonSets
+   - One-Time Jobs
+   - Scheduled CronJobs
+   - Real-World Use Cases
+
+------------------------------------------------------------
+
+8. Kubernetes Ingress
+   Duration: 10 Minutes
+   Topics Covered:
+   - HTTP Routing
+   - HTTPS Routing
+   - Ingress Resource
+   - Ingress Controllers
+
+------------------------------------------------------------
+
+9. Troubleshooting and Revision
+   Duration: 10 Minutes
+   Topics Covered:
+   - Kubernetes Secrets
+   - Kubelet Status Verification
+   - EKS Access Entries
+   - Pending Pod Troubleshooting
+
+============================================================
+Learning Summary
+============================================================
+
+Today I revised Amazon EKS cluster setup and worker-node configuration. I learned Kubernetes namespaces, Services, Deployments, ReplicaSets, DaemonSets, Jobs, CronJobs, Ingress and Secrets. I practised cluster connectivity using AWS CLI and kubectl, explored Kubernetes workloads, and reviewed common troubleshooting scenarios such as access issues and Pending Pods.
+
+============================================================
+Tomorrow's Plan
+============================================================
+
+1. Practice Kubernetes Deployment YAML files.
+2. Practice Service YAML files.
+3. Perform scaling and rolling updates.
+4. Practice rollback operations.
+5. Create and manage Jobs and CronJobs.
+6. Learn and test Ingress rules.
+7. Continue EKS worker-node troubleshooting.
+8. Verify Pods reach Running state.
