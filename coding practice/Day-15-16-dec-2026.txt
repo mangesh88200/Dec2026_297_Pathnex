@@ -1,0 +1,374 @@
+from pathlib import Path
+content = '''PATHNEX - DAILY CODING / COMMAND PRACTICE
+Day 15 - 16 December 2026
+Session: EKS + Terraform + Kubernetes - Istio Ingress, Probes and Scheduling
+Cluster: Pathnex-dec-2026 | Region: ap-south-1 | AWS CLI Profile: pathnex
+Project: pathnex-eks-prod-version-ingress
+Terminal: WSL Ubuntu / Bash
+
+============================================================
+1. TERRAFORM - DESTROY OLD CLUSTER AND BUILD NEW ONE
+============================================================
+# From old project directory pathnex-eks-tf. DESTRUCTIVE: review destroy plan.
+terraform plan -destroy
+terraform destroy
+# Class observation: 23 resources destroyed.
+
+cd ../pathnex-eks-prod-version-ingress
+terraform init
+terraform validate
+terraform plan
+terraform apply -auto-approve
+
+# Class configured versions: aws provider 6.66.0, kubernetes 3.2.1, helm 3.3.0.
+# EKS cluster: Pathnex-dec-2026; class target Kubernetes version: 1.37.
+
+TERRAFORM FILES & RESPONSIBILITIES
+- eks.tf: EKS control plane
+- node_group.tf: managed node group pathnex-ng
+- iam.tf: IAM roles, policies and bindings
+- addons.tf: EKS add-ons plus Helm-managed components
+- cluster_autoscaler.tf: Cluster Autoscaler
+- storage.tf: gp3 StorageClass
+- variables.tf / terraform.tfvars: inputs and overrides
+
+NODE GROUP VARIABLE DEFAULTS (class examples)
+node_instance_types = ["c7i-flex.large"]
+node_capacity_type = "SPOT"
+node_ami_type = "AL2023_x86_64_STANDARD"
+node_disk_size = 20
+ssh_key_name = null
+# Consider multiple compatible Spot instance types for availability.
+
+TERRAFORM COMMAND MEANINGS
+terraform init                 - Initialize working directory and providers.
+terraform validate             - Check configuration validity.
+terraform plan                 - Preview proposed changes.
+terraform apply                - Apply proposed changes.
+terraform apply -auto-approve  - Apply without interactive approval.
+terraform plan -destroy        - Preview deletion of managed resources.
+terraform destroy              - Destroy resources managed by this state.
+
+============================================================
+2. AWS EKS IDENTITY AND ADD-ON COMPATIBILITY
+============================================================
+aws sts get-caller-identity --profile pathnex
+aws eks list-clusters --region ap-south-1 --profile pathnex
+aws eks describe-addon-versions \
+  --addon-name eks-node-monitoring-agent \
+  --kubernetes-version 1.37 \
+  --region ap-south-1 \
+  --profile pathnex \
+  --query 'addons[].addonVersions[].addonVersion' \
+  --output text
+
+ADD-ONS / COMPONENTS
+- CoreDNS: DNS within Kubernetes.
+- kube-proxy: Service networking.
+- VPC CNI: Pod networking in Amazon VPC.
+- EBS CSI: EBS-backed persistent volumes.
+- Pod Identity Agent: AWS credentials for EKS workloads.
+- Metrics Server: Resource usage metrics.
+- Node Monitoring Agent: Node health signals.
+- Karpenter, Cluster Autoscaler, KEDA, Istio, ExternalDNS: extensions.
+
+# Verify Karpenter/Istio/EKS addon compatibility for the exact K8s version.
+# Class notes mention Istio 1.31/1.32 and Karpenter 1.15.x; do not assume support.
+# Istio Helm installation order from class: istio_base -> istiod -> istio_ingress.
+
+============================================================
+3. FIX KUBECONFIG AND INSPECT CLUSTER
+============================================================
+aws eks update-kubeconfig \
+  --region ap-south-1 \
+  --name Pathnex-dec-2026 \
+  --profile pathnex
+kubectl config get-contexts
+kubectl config current-context
+kubectl config view --minify
+kubectl get nodes -o wide
+kubectl get pods -A
+kubectl get pods -A --field-selector=status.phase!=Running
+kubectl get svc -A
+kubectl get namespaces
+
+# Default kubeconfig: ~/.kube/config
+# Optional tools: kubectx (context switch), kubens nginx (namespace switch).
+# Delete an old context only after checking its exact name:
+kubectl config delete-context CONTEXT_NAME
+# Class issue: old cluster endpoint stopped resolving; kubeconfig was recreated.
+
+============================================================
+4. KUBERNETES SERVICES - TYPES AND NODEPORT
+============================================================
+- ClusterIP: internal virtual IP (default).
+- NodePort: exposes a Service on a port on each node (default range 30000-32767).
+- LoadBalancer: provision external load balancing through cluster integration.
+- ExternalName: DNS alias to another DNS name.
+- Headless: clusterIP: None, direct endpoint discovery.
+
+FILE: svc-np.yaml
+------------------------------------------------------------
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-nodeport
+  namespace: nginx
+spec:
+  type: NodePort
+  selector:
+    app: pathnex
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30081
+------------------------------------------------------------
+
+# Run from directory containing the YAML file:
+kubectl apply -f svc-np.yaml
+kubectl -n nginx get svc nginx-nodeport
+kubectl -n nginx get endpoints nginx-nodeport
+
+# Selector app=pathnex must match ready pods in namespace nginx.
+# External traffic needs a reachable node and narrowly scoped Security Group rule.
+# Only when permitted network connectivity exists:
+curl http://NODE_PUBLIC_IP:30081
+# Replace NODE_PUBLIC_IP; remove test inbound TCP/30081 rule after testing.
+
+============================================================
+5. ISTIO INGRESS AND ROUTING
+============================================================
+CLASS TRAFFIC FLOW
+Client -> DNS -> Cloud Load Balancer -> Istio Ingress Gateway
+       -> VirtualService -> ClusterIP Service -> Pod
+
+FILE: istio.yaml
+------------------------------------------------------------
+apiVersion: networking.istio.io/v1beta1
+kind: Gateway
+metadata:
+  name: pathnex-gateway
+  namespace: istio-ingress
+spec:
+  selector:
+    istio: ingress
+  servers:
+    - port:
+        number: 80
+        name: http
+        protocol: HTTP
+      hosts:
+        - "*"
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: pathnex
+  namespace: pathnex-vs
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - istio-ingress/pathnex-gateway
+  http:
+    - match:
+        - uri:
+            prefix: /apache
+      rewrite:
+        uri: /
+      route:
+        - destination:
+            host: apache.apache.svc.cluster.local
+            port:
+              number: 80
+    - match:
+        - uri:
+            prefix: /
+      route:
+        - destination:
+            host: pathnex.nginx.svc.cluster.local
+            port:
+              number: 80
+------------------------------------------------------------
+
+# Ensure namespaces, Gateway selector and both backing Services exist.
+kubectl create namespace pathnex-vs --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f istio.yaml
+kubectl -n istio-ingress get gateways
+kubectl -n pathnex-vs get virtualservices
+istioctl analyze -A
+
+# Optional: enable automatic sidecar injection on newly created pods.
+kubectl label ns nginx istio-injection=enabled --overwrite
+kubectl -n nginx rollout restart deployment/pathnex
+# Existing pods are not changed by a namespace label alone.
+# Apache Service name/namespace are illustrative; verify actual setup.
+
+============================================================
+6. PROBES - LIVENESS, READINESS, STARTUP
+============================================================
+# Place below under Deployment spec.template.spec.containers[0],
+# not under a Service resource.
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: 80
+  periodSeconds: 10
+  failureThreshold: 3
+readinessProbe:
+  httpGet:
+    path: /
+    port: 80
+  periodSeconds: 5
+  failureThreshold: 2
+startupProbe:
+  httpGet:
+    path: /
+    port: 80
+  periodSeconds: 5
+  failureThreshold: 30
+
+PROBE MEANINGS
+- Liveness: repeated failures restart the container.
+- Readiness: failed check removes pod from ready Service endpoints.
+- Startup: suspends liveness/readiness probing until startup succeeds.
+
+kubectl -n nginx get pods -o wide
+kubectl -n nginx describe pod POD_NAME
+kubectl -n nginx get pods -w
+
+PRACTICE (TEST ENVIRONMENT ONLY)
+1. Set liveness path temporarily to /nope in the Deployment.
+2. Redeploy and observe restarts.
+3. Restore correct path /.
+4. Consider appropriate CPU/memory requests and limits.
+
+============================================================
+7. DEPLOYMENT / REPLICASET / ROLLOUT
+============================================================
+kubectl -n nginx get deployments
+kubectl -n nginx get rs
+kubectl -n nginx rollout history deployment/pathnex
+kubectl -n nginx rollout status deployment/pathnex
+kubectl -n nginx rollout undo deployment/pathnex
+
+# Pod template changes create new ReplicaSets.
+# Older ReplicaSets may remain at zero desired replicas for rollback.
+# Class observation: pathnex Deployment 3/3 READY, 5 ReplicaSets observed.
+
+============================================================
+8. NODE TAINTS AND TOLERATIONS
+============================================================
+kubectl get nodes
+kubectl describe node NODE_NAME
+
+# TEST ENVIRONMENT ONLY: NoExecute can evict running workloads.
+kubectl taint nodes NODE_NAME dedicated=testing:NoExecute
+
+# Add under Deployment spec.template.spec, alongside containers:
+tolerations:
+  - key: "dedicated"
+    operator: "Equal"
+    value: "testing"
+    effect: "NoExecute"
+
+# Remove exactly the test taint:
+kubectl taint nodes NODE_NAME dedicated=testing:NoExecute-
+
+TAINT EFFECTS
+- NoSchedule: prevents new scheduling without a matching toleration.
+- PreferNoSchedule: soft scheduling preference.
+- NoExecute: prevents scheduling and evicts existing untolerated pods.
+- Tolerations allow placement; they do not force placement on a node.
+
+============================================================
+9. TROUBLESHOOTING AND CLASS RESOURCES
+============================================================
+kubectl get nodes
+kubectl get pods -A
+kubectl get events -A
+kubectl -n nginx describe pod POD_NAME
+kubectl describe node NODE_NAME
+kubectl -n nginx logs POD_NAME
+kubectl -n nginx rollout status deployment/pathnex
+
+CLASS RESOURCES
+- CoreDNS, kube-proxy, VPC CNI, metrics-server
+- Pod Identity Agent, EBS CSI controller/node, Node Monitoring Agent
+- Karpenter, Cluster Autoscaler, KEDA, Istio, ExternalDNS
+# Review overlapping responsibilities before enabling multiple autoscalers.
+
+============================================================
+10. POST-PRACTICE CLEANUP - TEST ENVIRONMENT ONLY
+============================================================
+# Delete separately applied resources before destroying their cluster.
+kubectl delete -f svc-np.yaml --ignore-not-found
+# If the demo LoadBalancer was created from this file:
+kubectl delete -f svc-lb.yaml --ignore-not-found
+# Remove the NoExecute test taint as shown in section 8.
+# Remove test inbound Security Group TCP/30081 rule and verify removal.
+# Only if istio.yaml was demo-only and is not managed elsewhere:
+kubectl delete -f istio.yaml --ignore-not-found
+
+kubectl get svc -A
+kubectl get pods -A
+kubectl get nodes
+
+# Last, from the correct Terraform project directory:
+terraform plan -destroy
+terraform destroy
+# Cloud costs may continue until load balancers and other resources are gone.
+
+============================================================
+CLASS OBSERVATIONS
+============================================================
+- Old Terraform stack: 23 resources destroyed.
+- Managed node group: pathnex-ng.
+- Worker nodes observed: 3.
+- Deployment pathnex: 3/3 READY.
+- ReplicaSets observed: 5.
+- Kubeconfig recreated after old cluster endpoint stopped resolving.
+- NoExecute taint evicted pods missing a matching toleration.
+- Temporary security group access: TCP NodePort 30081.
+
+============================================================
+PRACTICE / REVISION CHECKLIST
+============================================================
+[ ] Review Terraform project files and variables.
+[ ] Practice init, validate, plan, apply in test environment.
+[ ] Check AWS identity and EKS add-on compatibility.
+[ ] Reconfigure kubeconfig and inspect nodes/pods.
+[ ] Explain all five Kubernetes Service types.
+[ ] Write and apply svc-np.yaml.
+[ ] Explain Istio Gateway and VirtualService routes.
+[ ] Write and apply istio.yaml after confirming destinations.
+[ ] Explain liveness, readiness and startup probes.
+[ ] Inspect Deployments, ReplicaSets, revisions and rollouts.
+[ ] Practice taint/toleration in disposable test environment.
+[ ] Remove demo Services, test taints, temporary SG rules.
+[ ] Review destroy plan and clean up unused infrastructure.
+
+============================================================
+KEY CLASS TAKEAWAYS
+============================================================
+1. Terraform manages the EKS infrastructure lifecycle.
+2. AWS CLI can repair a stale kubeconfig for a re-created cluster.
+3. Kubernetes Service types govern application exposure.
+4. Istio Gateways and VirtualServices define ingress routing.
+5. Health probes manage container restarts and readiness.
+6. ReplicaSets and rollouts support Deployment revision management.
+7. Taints and tolerations influence pod scheduling and eviction.
+8. Temporary test resources and network access must be cleaned up.
+
+NOTE: YAML fragments above are study examples. Copy each labeled YAML
+section into its own .yaml file; do not run the complete .txt as a script.
+Replace placeholder names and confirm cluster resources before execution.
+
+============================================================
+END OF DAY 15 CODING / COMMAND PRACTICE
+============================================================
+'''
+path=Path('/mnt/data/Day-15-16-dec-2026.txt')
+path.write_text(content, encoding='utf-8')
+print(path.name, len(content.splitlines()),'lines',path.stat().st_size,'bytes')

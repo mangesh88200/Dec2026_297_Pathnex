@@ -1,0 +1,492 @@
+PATHNEX - DAILY LEARNING TIMINGS
+
+Day 15 - 16 December 2026
+
+Session: Kubernetes Class - EKS, Terraform, Istio Ingress, Probes and Scheduling
+
+============================================================
+SESSION OVERVIEW
+============================================================
+
+Date: 16 December 2026
+Day: 15
+Subject: Kubernetes / AWS EKS / Terraform / Istio
+Class Timing: 08:22 AM - 10:56 AM
+Total Session Duration: 2 Hours 34 Minutes (154 Minutes)
+
+AWS Region: ap-south-1 (Mumbai)
+EKS Cluster: Pathnex-dec-2026
+Terraform Project: pathnex-eks-prod-version-ingress
+
+============================================================
+TIME SPENT SUMMARY
+============================================================
+
+Kubernetes Probes Introduction                  : 01 Minute
+Terraform Destroy                               : 01 Minute
+Terraform Initialization and Planning           : 08 Minutes
+Terraform Apply and Infrastructure Refresh      : 04 Minutes
+EKS Add-ons and Autoscaling                     : 01 Minute
+Kubeconfig Configuration and Verification       : 10 Minutes
+Istio Gateway and VirtualService                : 12 Minutes
+Helm Istio Ingress and Kubernetes Services      : 08 Minutes
+NGINX Ingress vs Istio                          : 01 Minute
+Liveness, Readiness and Startup Probes          : 10 Minutes
+ReplicaSets, Rollouts and Scheduling            : 08 Minutes
+
+------------------------------------------------------------
+Total Recorded Topic Time                       : 64 Minutes
+Unrecorded / Transition Time                    : 90 Minutes
+------------------------------------------------------------
+TOTAL CLASS DURATION                            : 154 Minutes
+                                                 (2H 34M)
+
+============================================================
+TOPIC-WISE LEARNING TIMELINE
+============================================================
+
+08:22 AM - 08:23 AM (1 Minute)
+
+1. Kubernetes Probes Introduction
+   - Introduction to Kubernetes health checks.
+   - Liveness Probe.
+   - Readiness Probe.
+   - Startup Probe.
+   - Importance of container health monitoring.
+
+------------------------------------------------------------
+
+08:23 AM - 08:24 AM (1 Minute)
+
+2. Terraform Destroy and Infrastructure Cleanup
+   - Terraform destroy operation.
+   - Removing previous EKS infrastructure.
+   - Old Terraform stack contained 23 resources.
+   - Understanding Terraform resource cleanup.
+   - AWS infrastructure cost management.
+
+   Note: The recorded one-minute window marks the
+   destroy activity, not the complete destruction time.
+
+------------------------------------------------------------
+
+08:24 AM - 08:32 AM (8 Minutes)
+
+3. Terraform Configuration and EKS Infrastructure
+   - Terraform initialization.
+   - Terraform execution planning.
+   - Terraform module structure.
+   - EKS managed node group configuration.
+   - Node group default variables.
+   - Reviewing Terraform configuration files.
+   - AWS infrastructure resource definitions.
+
+------------------------------------------------------------
+
+08:32 AM - 08:51 AM (19 Minutes)
+
+4. Unrecorded Class Activity
+   - Topic details not available in source notes.
+   - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+08:51 AM - 08:55 AM (4 Minutes)
+
+5. Terraform Apply and Infrastructure Refresh
+   - Terraform apply operation.
+   - AWS infrastructure resource updates.
+   - Refreshing Terraform resource information.
+   - Understanding EKS deployment changes.
+
+------------------------------------------------------------
+
+08:55 AM - 08:56 AM (1 Minute)
+
+6. EKS Add-ons and Autoscaling Overview
+   - Karpenter introduction.
+   - Istio overview.
+   - EKS add-on version compatibility.
+   - Kubernetes component version checks.
+
+------------------------------------------------------------
+
+08:56 AM - 09:09 AM (13 Minutes)
+
+7. Unrecorded Class Activity
+   - Topic details not available in source notes.
+   - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+09:09 AM - 09:19 AM (10 Minutes)
+
+8. Kubeconfig Configuration and EKS Verification
+   - AWS EKS kubeconfig configuration.
+   - Fixing Kubernetes cluster connectivity.
+   - Understanding Kubernetes contexts.
+   - Configuring kubectl access.
+   - Checking worker nodes.
+   - Checking Kubernetes pods.
+   - Checking namespaces.
+   - Verifying cluster connectivity.
+   - Recreating kubeconfig after the old cluster
+     endpoint stopped resolving.
+
+------------------------------------------------------------
+
+09:19 AM - 09:43 AM (24 Minutes)
+
+9. Unrecorded Class Activity
+   - Topic details not available in source notes.
+   - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+09:43 AM - 09:55 AM (12 Minutes)
+
+10. Istio Gateway and VirtualService
+    - Introduction to Istio Gateway.
+    - Understanding VirtualService.
+    - Multi-application traffic routing.
+    - Application routing configuration.
+    - Istio ingress traffic management.
+    - DNS and load balancer traffic flow.
+    - Routing requests to Kubernetes services.
+
+------------------------------------------------------------
+
+09:55 AM - 10:02 AM (7 Minutes)
+
+11. Unrecorded Class Activity
+    - Topic details not available in source notes.
+    - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+10:02 AM - 10:10 AM (8 Minutes)
+
+12. Helm Istio Ingress and Kubernetes Services
+    - Helm-based Istio ingress configuration.
+    - Kubernetes Service types.
+    - ClusterIP Service.
+    - NodePort Service.
+    - LoadBalancer Service.
+    - ExternalName Service.
+    - Headless Service.
+    - Understanding service exposure.
+    - NodePort configuration.
+
+------------------------------------------------------------
+
+10:10 AM - 10:14 AM (4 Minutes)
+
+13. Unrecorded Class Activity
+    - Topic details not available in source notes.
+    - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+10:14 AM - 10:15 AM (1 Minute)
+
+14. NGINX Ingress vs Istio
+    - NGINX Ingress traffic flow.
+    - Istio ingress traffic flow.
+    - Understanding differences in routing architecture.
+
+------------------------------------------------------------
+
+10:15 AM - 10:22 AM (7 Minutes)
+
+15. Unrecorded Class Activity
+    - Topic details not available in source notes.
+    - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+10:22 AM - 10:32 AM (10 Minutes)
+
+16. Kubernetes Health Probes
+    - Liveness Probe.
+    - Readiness Probe.
+    - Startup Probe.
+    - Container health monitoring.
+    - Probe configuration inspection.
+    - Understanding failed health checks.
+    - BestEffort QoS concept.
+    - Kubernetes container lifecycle.
+
+------------------------------------------------------------
+
+10:32 AM - 10:44 AM (12 Minutes)
+
+17. Unrecorded Class Activity
+    - Topic details not available in source notes.
+    - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+10:44 AM - 10:52 AM (8 Minutes)
+
+18. ReplicaSets, Rollouts, Taints and Tolerations
+    - Kubernetes Deployment.
+    - ReplicaSet management.
+    - Deployment rollout.
+    - Deployment revision history.
+    - Node taints.
+    - Pod tolerations.
+    - NoExecute taint behavior.
+    - Pod eviction and scheduling.
+    - Understanding workload management.
+
+------------------------------------------------------------
+
+10:52 AM - 10:56 AM (4 Minutes)
+
+19. Unrecorded Class Activity
+    - Topic details not available in source notes.
+    - Duration preserved without assigning a topic.
+
+------------------------------------------------------------
+
+10:56 AM (Checkpoint)
+
+20. Security Group and NodePort Configuration
+    - TCP NodePort 30081.
+    - AWS Security Group rule.
+    - Temporary application access.
+
+    Note: No separate duration was recorded.
+
+============================================================
+IMPORTANT COMMANDS COVERED
+============================================================
+
+TERRAFORM COMMANDS
+
+terraform init
+terraform plan
+terraform apply
+terraform destroy
+
+------------------------------------------------------------
+
+AWS EKS COMMANDS
+
+aws eks list-clusters --region ap-south-1
+
+aws eks update-kubeconfig --region ap-south-1 --name Pathnex-dec-2026
+
+------------------------------------------------------------
+
+KUBERNETES COMMANDS
+
+kubectl config get-contexts
+kubectl config current-context
+
+kubectl get nodes
+kubectl get pods
+kubectl get pods -A
+kubectl get namespaces
+kubectl get deployments
+kubectl get replicasets
+kubectl get services
+kubectl get ingress
+
+------------------------------------------------------------
+
+DEPLOYMENT AND ROLLOUT COMMANDS
+
+kubectl get deployment pathnex
+
+kubectl rollout status deployment/pathnex
+
+kubectl rollout history deployment/pathnex
+
+kubectl describe deployment pathnex
+
+------------------------------------------------------------
+
+POD TROUBLESHOOTING COMMANDS
+
+kubectl describe pod POD_NAME
+
+kubectl get pods -o wide
+
+kubectl describe node NODE_NAME
+
+kubectl get events
+
+------------------------------------------------------------
+
+Note:
+The commands above are organized for revision.
+The provided class notes do not confirm that
+every individual command was executed.
+
+============================================================
+KEY LEARNINGS
+============================================================
+
+1. Terraform can automate AWS EKS infrastructure creation,
+   modification and destruction.
+
+2. Terraform initialization prepares the working directory
+   and downloads required providers and modules.
+
+3. Terraform plan shows proposed infrastructure changes
+   before applying them.
+
+4. EKS managed node groups manage Kubernetes worker nodes.
+
+5. Kubernetes uses kubeconfig to connect kubectl to a cluster.
+
+6. Istio Gateway and VirtualService manage application
+   traffic routing.
+
+7. Kubernetes Services expose applications internally
+   or externally depending on the Service type.
+
+8. NodePort exposes applications through a port on
+   Kubernetes nodes.
+
+9. Liveness Probes determine when containers need restarting.
+
+10. Readiness Probes determine whether containers are
+    ready to receive traffic.
+
+11. Startup Probes allow applications additional startup
+    time before other health checks take effect.
+
+12. ReplicaSets maintain the desired number of pod replicas.
+
+13. Deployment rollouts manage application updates.
+
+14. Taints and tolerations influence pod scheduling
+    and node placement.
+
+15. NoExecute taints can evict pods without matching
+    tolerations.
+
+16. Security Groups control permitted network traffic
+    to AWS resources.
+
+17. Terraform cleanup helps prevent unnecessary AWS costs.
+
+============================================================
+CLASS OBSERVATIONS
+============================================================
+
+1. Old Terraform Stack
+   Resources Destroyed: 23
+
+2. AWS EKS Cluster
+   Cluster Name: Pathnex-dec-2026
+   Region: ap-south-1
+
+3. Managed Node Group
+   Node Group Name: pathnex-ng
+   Worker Nodes Observed: 3
+
+4. Application Deployment
+   Deployment Name: pathnex
+   Ready Replicas: 3/3
+   ReplicaSets Observed: 5
+
+5. Kubeconfig Issue
+   - Previous EKS endpoint stopped resolving.
+   - Kubeconfig was recreated.
+   - Cluster connectivity was verified.
+
+6. Kubernetes Scheduling
+   - NoExecute taint was observed.
+   - Pods without matching tolerations were evicted.
+
+7. Security Group
+   - TCP Port: 30081
+   - Temporary NodePort access was discussed.
+
+============================================================
+PRACTICE / REVISION TASKS
+============================================================
+
+[ ] Review Terraform project structure.
+
+[ ] Practice terraform init.
+
+[ ] Practice terraform plan.
+
+[ ] Practice terraform apply.
+
+[ ] Understand terraform destroy.
+
+[ ] Review EKS managed node groups.
+
+[ ] Understand Karpenter and Cluster Autoscaler.
+
+[ ] Configure EKS kubeconfig.
+
+[ ] Check Kubernetes contexts.
+
+[ ] Verify EKS worker nodes.
+
+[ ] Verify namespaces and pods.
+
+[ ] Understand ClusterIP and NodePort.
+
+[ ] Understand LoadBalancer Service.
+
+[ ] Understand ExternalName and Headless Service.
+
+[ ] Review Istio Gateway configuration.
+
+[ ] Review Istio VirtualService routing.
+
+[ ] Understand NGINX Ingress vs Istio.
+
+[ ] Practice Liveness Probe configuration.
+
+[ ] Practice Readiness Probe configuration.
+
+[ ] Practice Startup Probe configuration.
+
+[ ] Understand Kubernetes QoS classes.
+
+[ ] Check Deployment and ReplicaSets.
+
+[ ] Practice rollout history commands.
+
+[ ] Understand node taints.
+
+[ ] Understand pod tolerations.
+
+[ ] Explain NoExecute pod eviction.
+
+[ ] Review AWS Security Group rules.
+
+[ ] Review Kubernetes cleanup.
+
+[ ] Remove unused AWS resources.
+
+============================================================
+TIMING NOTE
+============================================================
+
+Total Elapsed Session Time: 154 Minutes
+
+Explicitly Recorded Topic Time: 64 Minutes
+
+Unrecorded / Transition Time: 90 Minutes
+
+The topic-wise durations are based on the supplied
+class timestamps.
+
+Unrecorded time has not been assigned to specific
+learning topics.
+
+The 10:56 AM Security Group activity is a checkpoint,
+not an additional measured study period.
+
+============================================================
+END OF DAY 15 LEARNING LOG
+============================================================
