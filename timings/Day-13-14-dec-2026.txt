@@ -1,0 +1,146 @@
+PATHNEX - DAILY LEARNING TIMINGS
+
+Day 13 - 14 December 2026
+
+Session: Kubernetes Class 3 - EKS Cluster with Terraform, StatefulSet and Affinity
+
+============================================================
+TIME SPENT SUMMARY
+============================================================
+
+Total Study Time: 77 Minutes
+
+Terraform Fundamentals and EKS Infrastructure         : 35 Minutes
+EKS Verification and Troubleshooting                  : 18 Minutes
+StatefulSet and Persistent Storage                    : 08 Minutes
+Affinity Concepts                                     : 04 Minutes
+Revision and Cleanup                                  : 12 Minutes
+
+============================================================
+TOPIC-WISE LEARNING TIMELINE
+============================================================
+
+08:14 AM - 08:19 AM (5 Minutes)
+1. Class Introduction and Overview
+   - EKS cluster creation using Terraform.
+   - StatefulSet and Affinity concepts.
+   - Course objectives and architecture discussion.
+
+08:19 AM - 08:27 AM (8 Minutes)
+2. Project Structure and Prerequisites
+   - AWS account setup.
+   - IAM permissions.
+   - AWS CLI installation.
+   - Terraform installation.
+   - kubectl configuration.
+   - Helm overview.
+   - Terraform project structure.
+   - .gitignore usage.
+
+08:27 AM - 08:39 AM (12 Minutes)
+3. Terraform Configuration
+   - provider.tf
+   - variables.tf
+   - terraform.tfvars
+   - IAM roles for EKS Cluster.
+   - Node Group Role.
+   - Pod Identity Role.
+   - EKS cluster configuration.
+   - Managed Node Groups.
+
+08:39 AM - 08:49 AM (10 Minutes)
+4. EKS Add-ons and Cluster Autoscaler
+   - CoreDNS.
+   - kube-proxy.
+   - Amazon VPC CNI.
+   - EBS CSI Driver.
+   - Pod Identity Agent.
+   - External DNS.
+   - Node Monitoring.
+   - Helm Installation.
+   - Cluster Autoscaler deployment.
+
+08:49 AM - 08:59 AM (10 Minutes)
+5. Create EKS Cluster Using Terraform
+   - terraform init
+   - terraform plan
+   - Review execution plan.
+   - terraform apply
+   - Resource provisioning process.
+   - AWS infrastructure deployment.
+
+08:59 AM - 09:08 AM (9 Minutes)
+6. Connect kubectl and Verify EKS Cluster
+   - Configure kubeconfig.
+   - Verify worker nodes.
+   - Verify system pods.
+   - Verify daemonsets.
+   - Scale metrics-server deployment.
+   - Cluster validation checks.
+
+09:08 AM - 09:17 AM (9 Minutes)
+7. Troubleshooting and Autoscaling
+   - Pending Pod troubleshooting.
+   - Node pod-capacity limitations.
+   - Autoscaler behavior.
+   - Additional node provisioning.
+   - Scheduling verification.
+
+09:17 AM - 09:25 AM (8 Minutes)
+8. StorageClass, Headless Service and StatefulSet
+   - gp3 StorageClass.
+   - EBS CSI Driver integration.
+   - Headless Service.
+   - Stable DNS records.
+   - MySQL StatefulSet deployment.
+   - Persistent Volume Claims (PVC).
+   - Persistent Volumes (PV).
+
+09:25 AM - 09:29 AM (4 Minutes)
+9. Affinity Concepts
+   - Node Affinity.
+   - Pod Affinity.
+   - Pod Anti-Affinity.
+   - Network Policy discussion.
+
+09:29 AM - 09:31 AM (2 Minutes)
+10. Revision and Cleanup
+   - Review deployment steps.
+   - Review troubleshooting process.
+   - terraform destroy reminder.
+   - Best practices to avoid AWS charges.
+
+============================================================
+KEY LEARNINGS
+============================================================
+
+1. Terraform automates AWS EKS infrastructure deployment.
+2. EKS requires proper IAM roles for cluster and worker nodes.
+3. Add-ons provide networking, DNS, storage and identity services.
+4. Cluster Autoscaler automatically scales nodes based on workload requirements.
+5. DaemonSets run pods on all eligible nodes.
+6. StatefulSets provide stable pod identities and persistent storage.
+7. Headless Services provide DNS records for StatefulSet pods.
+8. gp3 StorageClass provisions EBS volumes through EBS CSI Driver.
+9. Node Affinity controls pod scheduling using node labels.
+10. Cloud resources should be cleaned up after practice to prevent extra costs.
+
+============================================================
+REVISION TASKS
+============================================================
+
+[ ] Review all Terraform configuration files.
+[ ] Practice terraform init, plan and apply.
+[ ] Verify EKS cluster using kubectl.
+[ ] Inspect nodes, pods and daemonsets.
+[ ] Explain Pending Pod troubleshooting.
+[ ] Create gp3-storageclass.yaml.
+[ ] Create mysql-service.yaml.
+[ ] Create mysql-statefulset.yaml.
+[ ] Verify StatefulSet and PVC resources.
+[ ] Explain Node Affinity with examples.
+[ ] Practice terraform destroy.
+
+============================================================
+END OF DAY 13 LEARNING LOG
+============================================================
