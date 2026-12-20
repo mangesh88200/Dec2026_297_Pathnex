@@ -1,0 +1,364 @@
+PATHNEX - DAILY LEARNING TIMINGS
+
+Day 16 - 17 December 2026
+
+Session: Kubernetes Class - Helm Package Manager,
+         Helm Charts, AWS EKS, Rollback and Troubleshooting
+
+============================================================
+SESSION OVERVIEW
+============================================================
+
+Date: 17 December 2026
+Day: 16
+
+Subject: Kubernetes / Helm / AWS EKS / Terraform
+
+Class: PathNex Kubernetes - Helm
+
+Total Suggested Study Duration: 1 Hour 30 Minutes
+
+Topics Covered:
+1. Helm Introduction
+2. Helm Architecture
+3. Helm Chart Structure
+4. Helm Commands
+5. Helm Repositories
+6. AWS EKS Configuration
+7. Apache Deployment Using Helm
+8. Helm Upgrade and Rollback
+9. Kubernetes Troubleshooting
+10. Terraform Version Constraints
+11. Helm Templates
+12. Argo CD Introduction
+
+============================================================
+TOPIC-WISE STUDY TIMINGS
+============================================================
+
+1. Helm Introduction and Architecture
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- What is Helm?
+- Why Helm is used in Kubernetes.
+- Helm as a Kubernetes package manager.
+- Difference between Helm and kubectl.
+- Helm Client.
+- Helm Chart.
+- Helm Repository.
+- Helm Release.
+
+Learning:
+Helm simplifies Kubernetes application deployment.
+
+------------------------------------------------------------
+
+2. Helm Chart Structure and Configuration
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- Chart.yaml
+- values.yaml
+- templates/
+- _helpers.tpl
+- .helmignore
+- Deployment templates.
+- Service templates.
+- ConfigMap templates.
+- Ingress templates.
+- Environment-specific configuration.
+
+Learning:
+Helm charts organize Kubernetes resources
+into reusable application packages.
+
+------------------------------------------------------------
+
+3. Helm Installation and Basic Commands
+
+Time Spent: 10 Minutes
+
+Commands Learned:
+- helm version
+- helm create
+- helm install
+- helm upgrade
+- helm uninstall
+- helm list
+- helm status
+- helm history
+- helm rollback
+
+Learning:
+Helm commands manage application releases.
+
+------------------------------------------------------------
+
+4. Helm Repositories and OCI Registries
+
+Time Spent: 5 Minutes
+
+Topics Learned:
+- Helm Repository.
+- Public Helm Charts.
+- OCI Registry.
+- Helm repository configuration.
+- Chart version.
+- Application version.
+
+Commands:
+- helm repo add
+- helm repo list
+- helm repo update
+- helm search repo
+
+Learning:
+Helm repositories and OCI registries
+provide reusable Kubernetes application charts.
+
+------------------------------------------------------------
+
+5. AWS EKS Cluster and Terraform
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- Terraform EKS infrastructure.
+- Terraform apply.
+- EKS cluster configuration.
+- Kubernetes kubeconfig.
+- Worker node management.
+- Cluster Autoscaler.
+- Pending pod troubleshooting.
+
+Commands:
+- aws eks update-kubeconfig
+- kubectl get nodes
+- kubectl get pods -A
+- kubectl config current-context
+
+Class Observation:
+- Terraform created 24 resources.
+- One worker node initially Ready.
+- Another node appeared later.
+- Two pods were initially Pending.
+
+------------------------------------------------------------
+
+6. Apache Application Deployment Using Helm
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- Apache Helm Chart.
+- Bitnami OCI Registry.
+- Kubernetes Namespace.
+- Helm Release.
+- Application Deployment.
+- Kubernetes Pods.
+- Helm Revision.
+
+Commands:
+- helm install
+- helm list -A
+- kubectl get pods
+- kubectl describe pod
+
+Class Observation:
+Release: pathnex-ap
+Namespace: apache
+
+Learning:
+Helm installs Kubernetes applications
+using reusable charts.
+
+------------------------------------------------------------
+
+7. Helm Upgrade, History and Rollback
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- Helm release revisions.
+- Helm upgrade.
+- Helm rollback.
+- Helm history.
+- Chart version changes.
+- Application recovery.
+
+Commands:
+- helm upgrade
+- helm history
+- helm rollback
+
+Learning:
+Helm maintains release revisions and
+supports rollback to previous configurations.
+
+------------------------------------------------------------
+
+8. Kubernetes Troubleshooting
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- ImagePullBackOff.
+- Init:ImagePullBackOff.
+- Pending Pods.
+- Container image issues.
+- Kubernetes Events.
+- Pod logs.
+- Metrics Server.
+- Horizontal Pod Autoscaler.
+
+Commands:
+- kubectl get pods
+- kubectl describe pod
+- kubectl logs
+- kubectl get hpa
+- kubectl top pods
+
+Learning:
+Troubleshooting requires checking pod
+status, logs, events and resource availability.
+
+------------------------------------------------------------
+
+9. Helm Templates and Terraform Version Constraints
+
+Time Spent: 10 Minutes
+
+Topics Learned:
+- Helm Template.
+- values.yaml configuration.
+- _helpers.tpl.
+- define keyword.
+- include keyword.
+- nindent function.
+- Terraform version operators.
+- Terraform pessimistic constraint (~>).
+
+Commands:
+- helm lint
+- helm template
+- helm get values
+
+Learning:
+Templates improve configuration reuse,
+while version constraints control dependencies.
+
+------------------------------------------------------------
+
+10. Argo CD and GitOps Introduction
+
+Time Spent: 5 Minutes
+
+Topics Learned:
+- GitOps overview.
+- Introduction to Argo CD.
+- Git as the source of truth.
+- Automated Kubernetes deployment.
+- Helm and Argo CD differences.
+
+Learning:
+Argo CD can automate Kubernetes deployments
+using application definitions stored in Git.
+
+============================================================
+TOTAL TIME SPENT SUMMARY
+============================================================
+
+1. Helm Introduction                 : 10 Minutes
+
+2. Helm Chart Structure              : 10 Minutes
+
+3. Helm Commands                      : 10 Minutes
+
+4. Helm Repositories                  : 05 Minutes
+
+5. AWS EKS and Terraform              : 10 Minutes
+
+6. Apache Helm Deployment             : 10 Minutes
+
+7. Helm Upgrade and Rollback          : 10 Minutes
+
+8. Kubernetes Troubleshooting         : 10 Minutes
+
+9. Helm Templates and Versioning      : 10 Minutes
+
+10. Argo CD Introduction              : 05 Minutes
+
+------------------------------------------------------------
+
+TOTAL STUDY TIME                      : 90 Minutes
+
+TOTAL HOURS                           : 1 Hour 30 Minutes
+
+------------------------------------------------------------
+
+Timing Type: Suggested topic-wise study allocation.
+
+============================================================
+KEY LEARNINGS
+============================================================
+
+1. Helm is the package manager for Kubernetes.
+
+2. Helm Charts contain Kubernetes application configurations.
+
+3. Helm Releases represent installed chart instances.
+
+4. values.yaml stores configurable application values.
+
+5. Helm repositories provide reusable application charts.
+
+6. Terraform creates AWS EKS infrastructure.
+
+7. Helm deploys applications to Kubernetes clusters.
+
+8. Helm upgrades generate new release revisions.
+
+9. Helm rollback restores previous release configurations.
+
+10. Kubernetes pod troubleshooting uses describe and logs.
+
+11. _helpers.tpl contains reusable template definitions.
+
+12. Argo CD automates GitOps-based Kubernetes deployment.
+
+============================================================
+REVISION TASKS
+============================================================
+
+[ ] Explain Helm architecture.
+
+[ ] Explain Helm Chart and Helm Release.
+
+[ ] Review Helm chart directory structure.
+
+[ ] Practice Helm installation commands.
+
+[ ] Practice helm create.
+
+[ ] Practice helm install.
+
+[ ] Practice helm upgrade.
+
+[ ] Practice helm rollback.
+
+[ ] Check Helm release history.
+
+[ ] Review Kubernetes pod troubleshooting.
+
+[ ] Understand Helm templates.
+
+[ ] Review Terraform version constraints.
+
+[ ] Understand GitOps and Argo CD.
+
+============================================================
+END OF DAY 16 LEARNING TIMINGS
+============================================================

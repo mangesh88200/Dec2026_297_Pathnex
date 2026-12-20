@@ -1,0 +1,413 @@
+PATHNEX - DAILY CODING / COMMAND PRACTICE
+
+Day 16 - 17 December 2026
+
+Session: Kubernetes - Helm Package Manager,
+         EKS, Helm Charts, Rollbacks and Troubleshooting
+
+============================================================
+SESSION DETAILS
+============================================================
+
+Date: 17 December 2026
+
+Day: 16
+
+Subject: Kubernetes / Helm / AWS EKS
+
+Terminal: WSL Ubuntu / Bash
+
+AWS Region: ap-south-1
+
+EKS Cluster: Pathnex-Dec-2026
+
+============================================================
+1. HELM INTRODUCTION
+============================================================
+
+What is Helm?
+
+Helm is a package manager for Kubernetes.
+
+Helm helps developers install, configure,
+upgrade and manage Kubernetes applications.
+
+Main Components:
+
+1. Helm Client
+   Command-line interface for Helm.
+
+2. Helm Chart
+   Collection of Kubernetes resource templates.
+
+3. Helm Repository
+   Storage location for Helm Charts.
+
+4. Helm Release
+   Installed instance of a Helm Chart.
+
+Example:
+
+Helm Chart = Application Package
+
+Helm Release = Installed Application
+
+============================================================
+2. HELM INSTALLATION
+============================================================
+
+Check Helm Version:
+
+helm version
+
+Meaning:
+Displays the installed Helm version.
+
+------------------------------------------------------------
+
+Windows PowerShell Installation:
+
+winget install Helm.Helm
+
+------------------------------------------------------------
+
+Ubuntu Installation (if Snap is available):
+
+sudo snap install helm --classic
+
+============================================================
+3. HELM BASIC COMMANDS
+============================================================
+
+COMMAND 1:
+
+helm version
+
+Meaning:
+Checks the installed Helm version.
+
+------------------------------------------------------------
+
+COMMAND 2:
+
+helm create demo
+
+Meaning:
+Creates a new Helm Chart named demo.
+
+------------------------------------------------------------
+
+COMMAND 3:
+
+helm lint ./demo
+
+Meaning:
+Checks Helm Chart configuration for problems.
+
+------------------------------------------------------------
+
+COMMAND 4:
+
+helm template demo ./demo
+
+Meaning:
+Generates Kubernetes YAML from Helm templates
+without installing resources.
+
+------------------------------------------------------------
+
+COMMAND 5:
+
+helm install demo ./demo -n demo --create-namespace
+
+Meaning:
+Installs the local Helm Chart into the demo namespace.
+
+------------------------------------------------------------
+
+COMMAND 6:
+
+helm list
+
+Meaning:
+Displays Helm releases in the current namespace.
+
+------------------------------------------------------------
+
+COMMAND 7:
+
+helm list -A
+
+Meaning:
+Displays Helm releases across all namespaces.
+
+------------------------------------------------------------
+
+COMMAND 8:
+
+helm history demo -n demo
+
+Meaning:
+Displays Helm release revision history.
+
+------------------------------------------------------------
+
+COMMAND 9:
+
+helm upgrade demo ./demo -n demo
+
+Meaning:
+Upgrades the existing Helm release.
+
+------------------------------------------------------------
+
+COMMAND 10:
+
+helm rollback demo 1 -n demo
+
+Meaning:
+Restores configuration from revision 1.
+
+------------------------------------------------------------
+
+COMMAND 11:
+
+helm uninstall demo -n demo
+
+Meaning:
+Uninstalls the demo Helm release.
+
+WARNING:
+Uninstall removes release-managed resources.
+Use only for your practice environment.
+
+============================================================
+4. HELM CHART DIRECTORY STRUCTURE
+============================================================
+
+Example Chart:
+
+demo/
+
+  Chart.yaml
+
+  values.yaml
+
+  .helmignore
+
+  templates/
+
+      deployment.yaml
+
+      service.yaml
+
+      ingress.yaml
+
+      serviceaccount.yaml
+
+      _helpers.tpl
+
+      NOTES.txt
+
+------------------------------------------------------------
+
+Chart.yaml
+
+Meaning:
+Contains Helm Chart metadata.
+
+------------------------------------------------------------
+
+values.yaml
+
+Meaning:
+Stores default application configuration.
+
+------------------------------------------------------------
+
+templates/
+
+Meaning:
+Contains Kubernetes YAML templates.
+
+------------------------------------------------------------
+
+_helpers.tpl
+
+Meaning:
+Contains reusable Helm template definitions.
+
+------------------------------------------------------------
+
+.helmignore
+
+Meaning:
+Specifies files excluded when packaging charts.
+
+============================================================
+5. VALUES.YAML CONFIGURATION
+============================================================
+
+Example values.yaml:
+
+replicaCount: 2
+
+image:
+  repository: nginx
+  tag: stable
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+
+resources: {}
+
+------------------------------------------------------------
+
+Explanation:
+
+replicaCount:
+Number of application pod replicas.
+
+image.repository:
+Container image repository.
+
+image.tag:
+Container image version.
+
+service.type:
+Kubernetes Service type.
+
+service.port:
+Port exposed by the Service.
+
+ingress.enabled:
+Enables or disables the chart's Ingress.
+
+============================================================
+6. HELM TEMPLATE EXAMPLE
+============================================================
+
+File:
+
+templates/deployment.yaml
+
+Example template fragment:
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+
+------------------------------------------------------------
+
+Meaning:
+
+.Values.replicaCount
+
+Reads the replicaCount value from values.yaml.
+
+If replicaCount = 2:
+
+Helm renders:
+
+spec:
+  replicas: 2
+
+============================================================
+7. HELM REPOSITORY COMMANDS
+============================================================
+
+List Helm Repositories:
+
+helm repo list
+
+------------------------------------------------------------
+
+Add OpenTelemetry Repository:
+
+helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts
+
+------------------------------------------------------------
+
+Update Helm Repository:
+
+helm repo update
+
+------------------------------------------------------------
+
+Search Helm Charts:
+
+helm search repo open-telemetry
+
+------------------------------------------------------------
+
+Meaning:
+
+helm repo add:
+Adds a chart repository.
+
+helm repo list:
+Lists configured repositories.
+
+helm repo update:
+Refreshes repository information.
+
+helm search repo:
+Searches available charts.
+
+============================================================
+8. AWS EKS CONFIGURATION
+============================================================
+
+Class EKS Cluster:
+
+Pathnex-Dec-2026
+
+AWS Region:
+
+ap-south-1
+
+------------------------------------------------------------
+
+Configure kubeconfig:
+
+aws eks update-kubeconfig \
+  --region ap-south-1 \
+  --name Pathnex-Dec-2026
+
+------------------------------------------------------------
+
+Check Kubernetes Context:
+
+kubectl config current-context
+
+------------------------------------------------------------
+
+List Kubernetes Contexts:
+
+kubectl config get-contexts
+
+------------------------------------------------------------
+
+Check Worker Nodes:
+
+kubectl get nodes
+
+------------------------------------------------------------
+
+Check All Pods:
+
+kubectl get pods -A
+
+------------------------------------------------------------
+
+Check Node Details:
+
+kubectl get nodes -o wide
+
+============================================================
+9. APACHE INSTALLATION USING HELM
+==
