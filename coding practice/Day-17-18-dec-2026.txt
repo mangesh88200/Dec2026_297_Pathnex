@@ -1,0 +1,1206 @@
+Day 17 - 18 December 2026
+Topic: Argo CD, GitOps, Helm Charts and Kubernetes Deployment
+
+1. GitOps and Code Repository
+- A Git repository stores the application's desired Kubernetes configuration.
+- The configuration may include plain YAML manifests or Helm charts.
+- Changes to the repository can be tracked and reviewed using Git.
+
+2. YAML Files
+- Kubernetes YAML files define resources such as Deployments, Services and ConfigMaps.
+- Argo CD can use plain YAML manifests as a deployment source.
+
+3. Helm Charts
+- Helm charts group Kubernetes templates and values for an application.
+- The diagram shows six example applications: App 1 through App 6.
+- Each application may have its own Helm chart.
+- Argo CD can render Helm charts into Kubernetes manifests and manage their deployment.
+
+4. What Is Argo CD?
+- Argo CD is a GitOps continuous delivery tool for Kubernetes.
+- It compares the desired application state in Git with the live state in Kubernetes.
+- It displays application status and helps synchronize changes.
+- Applications can be managed through an Argo CD web UI or CLI.
+
+5. Argo CD Applications
+- In the illustrated setup, each of the six apps is managed as a separate Argo CD Application.
+- Each Application points to a source (repository/path/chart) and a destination (cluster/namespace).
+- A separate Application is a useful approach here, not a requirement for every possible architecture.
+
+6. Manual Sync and Automatic Sync
+- Manual sync: a user initiates synchronization to apply the desired state.
+- Automatic sync: Argo CD can apply detected Git changes automatically when enabled.
+- OutOfSync means the observed resources differ from the desired configuration.
+
+7. Kubernetes Clusters
+- Argo CD can deploy applications to Kubernetes clusters added as destinations.
+- The image illustrates multiple possible target Kubernetes clusters.
+- An Argo CD Application specifies its destination cluster and namespace.
+
+8. Diagram Flow
+Git/code repository
+    -> YAML files / Helm charts for Apps 1-6
+    -> Argo CD Applications (UI/CLI, manual or automated sync)
+    -> Target Kubernetes cluster(s)
+
+9. Key Points Learned
+- Git acts as the desired-state source in GitOps.
+- YAML and Helm charts define the application resources.
+- Argo CD handles deployment synchronization and status monitoring.
+- Each app can be managed separately in the UI/CLI.
+- Argo CD supports more than one target Kubernetes cluster.
+
+Reference (official docs):
+https://argo-cd.readthedocs.io/en/stable/
+https://argo-cd.readthedocs.io/en/latest/user-guide/helm/
+
+10. Argo CD Architecture (additional diagram)
+- Team members create or update Kubernetes/Argo CD manifests and push them to a Git repository.
+- The Git repository contains the desired application configurations.
+- The Argo CD repository server retrieves repository content and generates Kubernetes manifests (including those based on Helm charts).
+- The Argo CD application controller compares the desired application state with the live Kubernetes cluster state.
+- The application controller performs reconciliation, including an optional sync operation when automated synchronization is enabled.
+- The Kubernetes API server provides the interface to cluster resources; etcd stores Kubernetes cluster data.
+- An Argo CD Application represents the application configuration and target destination.
+- Helm releases may be managed as part of the deployed resources shown in the diagram. Note: Argo CD typically uses Helm to render charts, rather than running the Helm release lifecycle as a Helm CLI installation would.
+
+11. Components and Their Meanings
+- Git repository: version-controlled source of desired configuration.
+- Repository server (repo-server): caches repository content and generates manifests from a source revision.
+- Application controller: watches applications, computes differences, and synchronizes desired and live states.
+- Kubernetes API: cluster interface used to inspect and change Kubernetes resources.
+- etcd: Kubernetes control-plane key-value data store.
+- Argo CD Application: declarative resource describing an application source and destination.
+- Helm chart: templated package of Kubernetes manifests.
+
+12. Architecture Flow (from the diagram)
+Collaborators push changes -> Git repository -> Argo CD repository server generates manifests -> Application controller compares desired vs. live state -> Kubernetes API / target cluster -> deployed application resources.
+
+13. Interview Answer: What is Argo CD?
+Argo CD is a declarative GitOps continuous delivery tool for Kubernetes. It uses Git as the source of truth, compares the desired application configuration with what is running in the cluster, and supports manual or automatic synchronization to bring them into alignment.
+
+References:
+https://argo-cd.readthedocs.io/en/stable/
+https://argo-cd.readthedocs.io/en/latest/operator-manual/architecture/
+
+14. What Is Argo CD? (additional slide)
+- Argo CD means Argo Continuous Delivery.
+- It is a declarative GitOps continuous delivery tool for Kubernetes.
+- It monitors the desired application configurations in Git and the live Kubernetes state.
+- Git provides a version-controlled source of truth for infrastructure and application definitions.
+- Important clarification: Argo CD does not automatically apply every change unless automatic sync is enabled; manual sync is also supported.
+
+15. Why Use Argo CD? (additional slide)
+- Git-based source of truth: application configuration is stored and tracked in Git.
+- Automated deployments: with automatic sync enabled, Argo CD can deploy configuration updates.
+- Rollback: previous configurations committed in Git can be redeployed.
+- Drift detection: Argo CD identifies differences between desired and live states. Self-healing can be configured to correct drift.
+- CLI and Web UI: applications can be inspected and managed through commands or a browser.
+- Visibility and auditability: application status and differences can be reviewed.
+- Config formats: supports Helm, Kustomize, plain YAML and Jsonnet.
+
+16. Core Concepts (heading visible on slide; explanatory notes)
+- Desired state: the configuration stored in Git.
+- Live state: the resources currently running in Kubernetes.
+- Sync: the operation that aligns the live state to the desired state.
+- OutOfSync: a reported difference between desired and live configuration.
+- Application: Argo CD resource pointing to a desired source and target destination.
+
+References:
+https://argo-cd.readthedocs.io/en/stable/
+https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+
+17. Core Concepts - GitOps (additional slide)
+- Git is the source of truth for deployments: the desired application configuration is kept in version control.
+- Changes to the desired state are made through Git commits.
+- Argo CD detects differences between the desired Git state and the Kubernetes cluster and can sync them manually or automatically, depending on configuration.
+
+Simple Example
+1. Update a Kubernetes YAML file or Helm chart in the Git repository.
+2. Commit and push the configuration change to Git.
+3. Argo CD detects the desired-state change.
+4. Synchronize the application (manually or automatically, if enabled) to update Kubernetes.
+
+Interview Note
+GitOps is a deployment approach in which Git serves as the source of truth for declarative infrastructure and application configurations. Changes are version-controlled through commits, and a GitOps tool such as Argo CD reconciles the running environment with the desired state.
+
+18. Core Concepts - Application (additional slide)
+- An Argo CD Application is the main resource used to define a deployment.
+- It specifies what to deploy (Git/Helm source), where to deploy it (destination cluster and namespace), and how to synchronize it (sync policy and options).
+
+19. Core Concepts - Sync
+- Argo CD compares the desired configuration from Git with the live configuration in Kubernetes.
+- If they differ, the application is typically reported as OutOfSync.
+- Changes can be synchronized manually or automatically when automatic sync is enabled.
+
+20. Application Health Status
+- Healthy: Resources are operating as expected according to health checks.
+- Progressing: Resources are being created or updated and are not ready yet.
+- Degraded: A resource has a problem according to its health assessment.
+- Missing: Expected resources are absent. Interpretation of aggregated Application health can depend on the Argo CD version.
+- Health describes resource condition; it is different from sync status.
+
+21. Application Sync Status
+- Synced: The live application configuration matches the desired configuration.
+- OutOfSync: The live configuration differs from the desired configuration.
+- Unknown: Argo CD cannot determine the synchronization status.
+
+22. Argo CD Architecture - Components (additional slide)
+- API Server (argocd-server): Serves the Web UI and CLI/API requests, authentication, and app management operations.
+- Repository Server (argocd-repo-server): Maintains cached repository content and generates Kubernetes manifests from Git/Helm/Kustomize sources.
+- Application Controller (argocd-application-controller): Monitors and reconciles desired application state with live Kubernetes resources.
+
+Interview Tip
+Sync status answers: Does the cluster match Git?
+Health status answers: Are the deployed resources working or becoming ready?
+An application can be Synced without being Healthy.
+
+References:
+https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+https://argo-cd.readthedocs.io/en/stable/operator-manual/health/
+
+23. Argo CD Web UI - Applications Dashboard (additional screenshot)
+- The Applications page displays applications as tiles/cards with details and action buttons.
+- The screenshot shows example applications such as cert-manager, ingress-nginx, kube-prometheus-stack, sealed-secrets-controller, starter-kit-apps and velero.
+- Application tiles show details such as project, labels, repository, target revision, destination and namespace when available.
+- The left sidebar provides filters for sync status and health status.
+
+24. Visible Dashboard Controls
+- NEW APP: Starts adding an Argo CD Application.
+- SYNC / SYNC APPS: Starts synchronization of a selected application or applications.
+- REFRESH / REFRESH APPS: Updates Argo CD's comparison of desired and live states.
+- DELETE: Initiates deletion of an Application; use carefully and review deletion options.
+- Search: Finds applications in the dashboard.
+
+25. UI Health and Sync Indicators
+- Healthy: Resources are operating according to their health checks.
+- Progressing: Resources are still becoming ready.
+- Degraded: Resource health reports a problem.
+- Suspended: A resource may be suspended.
+- Missing: A required resource is absent.
+- Unknown: Health or comparison information cannot be determined.
+- Synced: The deployed configuration matches the desired Git configuration.
+- OutOfSync: The deployed and desired configurations differ.
+- Health and sync are independent. An app that is Synced can be Degraded or Missing.
+
+26. Screenshot Observation
+- The example dashboard includes both green Healthy/Synced cards and a yellow Missing/OutOfSync card (velero).
+- These are statuses shown in the example image, not observations about the user's actual cluster.
+
+Interview Tip
+Question: What is the difference between Sync and Refresh?
+Answer: Refresh recalculates differences between Git and the live application; Sync applies the desired configuration to the cluster.
+
+Reference:
+https://argo-cd.readthedocs.io/en/stable/core_concepts/
+
+27. Argo CD CLI and Web UI (additional screenshots)
+- Example CLI syntax shown in the presentation:
+  argocd app sync <app-name>    # trigger deployment synchronization
+  argocd app delete <app-name>  # delete an Argo CD Application; use cautiously
+- Dashboard example: fabric-installer is shown as Synced but Degraded.
+- Lesson: Sync Status and Health Status measure different things. Matching desired configuration does not guarantee a healthy workload.
+- Dashboard offers Sync, Refresh and Delete buttons for application management.
+
+28. Git Repository Structure (tutorial example)
+- Screenshot shows a project directory named pathnex-argocd on a main Git branch.
+- Visible folders: .git, argo-apps, grafana, nginx; visible file: Readme.md.
+- .git holds the Git repository metadata; other directories appear to organize separate application configurations.
+- Directory names in the video are examples, not verified local files on this computer.
+
+29. Amazon EKS and Terraform (tutorial example)
+- Terminal output from a Terraform operation shows a Helm cluster-autoscaler release and an AWS EKS EBS CSI add-on being created.
+- A later frame shows helm_release.cluster_autoscaler creation completed.
+- EBS CSI provides Kubernetes workloads with integration to Amazon EBS block storage.
+- These are captured tutorial outputs, not commands executed in the user's environment.
+
+30. Connecting kubectl to EKS
+- Command visible in screenshot:
+  aws eks update-kubeconfig --region ap-south-1 --name Pathnex-Dec-2026
+- update-kubeconfig writes/updates local Kubernetes connection details and sets the current context so kubectl can talk to the EKS cluster.
+- The shown screenshot reports an updated context in ~/.kube/config on the presenter's machine.
+- Command is an example from the tutorial and requires a real cluster and suitable AWS permissions.
+
+31. Inspecting Nodes and System Pods
+- The terminal shows a node listed as Ready, along with its Kubernetes version.
+- Other visible outputs list Pods in the kube-system namespace and their readiness and Running states. Examples visible include:
+  cluster-autoscaler, coredns, ebs-csi-controller, ebs-csi-node, aws-node and eks-pod-identity-agent.
+- Some screenshots show an EBS CSI controller readiness fraction of 5/6 while its Pod status reads Running. Running is not necessarily the same as all containers being Ready.
+
+32. Helpful Kubernetes Verification Commands (study reference)
+  kubectl config current-context   # show selected Kubernetes context
+  kubectl get nodes                # list cluster nodes
+  kubectl get pods -n kube-system  # inspect system Pods
+  kubectl get pods -A              # list Pods in all namespaces
+
+33. Combined Learning Flow
+  Git repo (YAML/Helm app definitions)
+     -> Argo CD Application and sync
+     -> Kubernetes resources installed in a target cluster
+  EKS tutorial separately shows:
+  Terraform provisions/manages supporting EKS resources and addons
+     -> AWS CLI sets kubeconfig
+     -> kubectl inspects cluster nodes and Pods
+
+Reference Links:
+https://argo-cd.readthedocs.io/en/stable/core_concepts/
+https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_sync/
+https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.html
+https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html
+
+34. Argo CD CLI Help and EKS Setup (additional screenshots)
+- The video shows the Argo CD CLI help text, including options for specifying server address, certificate, and names for Argo CD components.
+- CLI syntax for general help:
+  argocd --help
+  argocd app --help
+- The `argocd` CLI and component flags described in the screen are part of the instructor's example.
+
+35. Terraform Apply Results Observed in Video
+- An AWS EKS EBS CSI add-on is shown completing creation.
+- The Helm release for cluster-autoscaler is also shown completing.
+- The Terraform summary visible in the screenshot ends with an Apply complete message and no changed or destroyed resources.
+- These results are from the tutorial screen, not a verified deployment in this computer/account.
+
+36. EC2 Linux File Listing
+- The EC2 terminal displays an `ls -la` listing of the home directory for an `ec2-user` account.
+- Examples of files shown are `.bashrc`, `.bash_profile`, `.bash_logout`, `.ssh` and other dotfiles.
+- `ls -la` lists all directory entries (including hidden names) with long-format details.
+
+37. SCP (Secure Copy) from Local Machine to EC2
+- The screenshot shows `scp -i` using a PEM private-key file to transfer the local AWS CLI `config` file to an EC2 user's home directory.
+- General example syntax (replace placeholders with your own, authorized values):
+  scp -i /path/to/key.pem /path/to/local-file ec2-user@EC2_PUBLIC_IP:/home/ec2-user/
+- `-i` specifies the SSH private-key file.
+- The next argument is the local source file.
+- `ec2-user@EC2_PUBLIC_IP:/home/ec2-user/` identifies the remote destination.
+- `100%` in the transfer output indicates the shown transfer completed.
+- SECURITY: Never copy private credentials or AWS configuration to a shared server without checking what that file contains and whether the server needs it. Prefer IAM roles for EC2 applications when possible. Do not copy a PEM private key to the instance.
+
+References:
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/linux-file-transfer-scp.html
+https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+https://developer.hashicorp.com/terraform/tutorials/cli/apply
+
+38. Installing kubectl on a Linux EC2 Host (additional screenshots)
+- First `kubectl get nodes` produced: `-bash: kubectl: command not found`.
+- The video then downloads the Linux amd64 kubectl binary with curl. Downloading alone does not install it into PATH.
+- Subsequently, the presenter runs:
+  chmod +x kubectl
+  sudo mv kubectl /usr/local/bin/kubectl
+- `chmod +x` makes the downloaded binary executable; `mv` places it under /usr/local/bin.
+- Verify the client installation with:
+  kubectl version --client
+- For production, download a compatible kubectl version and verify its published checksum before installation.
+
+39. Fixing `localhost:8080 connection refused`
+- After kubectl installation, `kubectl get nodes` no longer reports command not found, but displays connection refused for localhost:8080.
+- This indicates that kubectl is installed and running, but a usable cluster connection has not yet been established at the endpoint it attempted.
+- Examine current configuration without displaying secrets:
+  kubectl config current-context
+  kubectl config get-contexts
+- In an AWS EKS setup, supply a valid kubeconfig for the intended EKS cluster using AWS CLI and an appropriately authorized AWS identity, then retry `kubectl get nodes`.
+
+40. AWS CLI EKS Subcommand Spelling
+- The screenshot shows `aws eks update kube-config --region ap-south-1 --name Pathnex-dec-2026`, resulting in `Invalid choice 'update'`.
+- Correct syntax uses a single hyphenated subcommand, `update-kubeconfig`:
+  aws eks update-kubeconfig --region ap-south-1 --name YOUR_CLUSTER_NAME
+- Use the exact name and Region of an existing EKS cluster. The screenshots use different capitalization across frames, so treat cluster names as examples rather than assuming interchangeability.
+- The command creates or updates ~/.kube/config (unless a custom kubeconfig location is configured).
+- Confirm AWS identity and connection using:
+  aws sts get-caller-identity
+  kubectl config current-context
+  kubectl get nodes
+- On an EC2 instance, preferentially use an appropriate IAM instance role instead of copying long-lived AWS access keys.
+
+41. Troubleshooting Summary for Interview
+- `kubectl: command not found`: binary is missing or not in PATH.
+- `localhost:8080 connection refused`: kubectl can run but cluster configuration or connectivity needs examination.
+- `aws: invalid choice update`: wrong AWS CLI command spelling; use `aws eks update-kubeconfig`.
+- The shown screenshot stops after the AWS CLI syntax error. It does not prove successful EKS connectivity from that EC2 host.
+
+References:
+https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+https://kubernetes.io/docs/tasks/debug/debug-cluster/troubleshoot-kubectl/
+https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.html
+
+42. AWS CLI Credentials and kubeconfig (additional screenshots)
+- Example shown on EC2:
+  aws eks update-kubeconfig --region ap-south-1 --name Pathnex-dec-2026
+- The command is now spelled correctly but returns `Unable to locate credentials`.
+- Meaning: the AWS CLI did not find usable authentication credentials for the request. The screenshots do not show a successful connection.
+- Remember: AWS CLI configuration settings (such as region) are not the same as AWS authentication credentials.
+
+43. Moving AWS CLI Configuration into the Expected Directory
+- `mv config ~/.aws/` initially failed because `~/.aws/` did not exist as a directory.
+- The video then shows:
+  mkdir ~/.aws
+  mv config ~/.aws/
+  cd ~/.aws/
+  ls -la
+- It confirms that a regular `config` file is present in ~/.aws.
+- `head -2 config` shows a named profile `pathnex` and setting `region = ap-south-1`.
+- Named profiles require selecting the correct profile (e.g., `--profile pathnex` or AWS_PROFILE) unless configured as default. A region alone does not authenticate to AWS.
+
+44. Unexpected Credentials Directory in Screenshot
+- An `ls -la /home/ec2-user/` listing shows an entry named `credentials` with permissions beginning `drwx`, meaning it is a DIRECTORY under the user's home.
+- This is not the standard AWS shared credentials FILE at `~/.aws/credentials`.
+- Do not assume the directory contains valid credentials. The screenshot does not show successful AWS authentication.
+
+45. Safe AWS/EKS Troubleshooting Checks
+- On an instance authorized to use the cluster, check:
+  aws configure list --profile pathnex
+  aws sts get-caller-identity --profile pathnex
+- Do not print secret access keys, session tokens, or copy credential content into chat or learning notes.
+- If EC2 has an appropriate IAM instance profile, it can use temporary credentials from that role without storing long-lived keys on disk.
+- Once authenticated and authorized to describe the correct EKS cluster, update kubeconfig with the appropriate profile (if needed):
+  aws eks update-kubeconfig --region ap-south-1 --name YOUR_EXACT_CLUSTER_NAME --profile pathnex
+  kubectl config current-context
+  kubectl get nodes
+- A successful `update-kubeconfig` does not by itself guarantee permission to access Kubernetes resources: EKS/Kubernetes authorization is also required.
+
+46. Interview Summary: AWS Config vs Credentials
+- ~/.aws/config: profile settings such as Region and output format; can also contain role/SSO configuration.
+- ~/.aws/credentials: shared credentials file, when that authentication approach is used.
+- `aws sts get-caller-identity`: helps verify which AWS identity the CLI is using.
+- `aws eks update-kubeconfig`: prepares kubectl configuration for an EKS cluster.
+
+References:
+https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html
+https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.html
+
+47. EKS Cluster Name Troubleshooting (new screenshot)
+- The tutorial shows `aws eks update-kubeconfig --region ap-south-1 --name Pathnex-dec-2026` returning `ResourceNotFoundException` on DescribeCluster.
+- The error reports that no cluster was found with that name for the request. Check the exact EKS cluster name, AWS account/profile and Region rather than assuming capitalization is interchangeable.
+- A subsequent call using `--name Pathnex-Dec-2026` succeeds in updating kubeconfig.
+- The screenshot reports adding a context for the EKS cluster to `/home/ec2-user/.kube/config`.
+- `kubectl get nodes` is typed afterward but its result is not shown. Therefore the screenshot does not establish successful kubectl node access from EC2.
+
+48. Commands to Verify EKS Connection
+  aws sts get-caller-identity                     # confirm AWS identity
+  aws eks list-clusters --region ap-south-1         # list EKS cluster names visible in this Region
+  aws eks update-kubeconfig --region ap-south-1 --name Pathnex-Dec-2026
+  kubectl config current-context                   # display active Kubernetes context
+  kubectl get nodes                                # request cluster node information
+- These commands require appropriate AWS/EKS authentication, authorization and network access.
+- Proper kubeconfig setup alone does not prove Kubernetes API authorization.
+
+49. AWS and EKS Sketch (second screenshot)
+- The drawn whiteboard labels AWS at the top and EKS inside, connected with arrows.
+- This supports the conceptual relationship: Amazon EKS is a managed Kubernetes service provided through AWS.
+- Additional unlabeled boxes and arrows are visible, but their precise meaning is not established by this partial diagram. Do not assign unverified service names to them.
+
+50. Interview Note - Common EKS Setup Issues
+Q: Why can `aws eks update-kubeconfig` fail with ResourceNotFoundException?
+A: The requested cluster must exist in the specified AWS account and Region and its name must match. Verify the AWS identity, Region and exact name.
+Q: Does a successful update-kubeconfig mean cluster access works?
+A: No. It configures kubectl's connection details; actual authentication, authorization and connectivity still need verification with a command such as `kubectl get nodes`.
+
+Sources:
+https://docs.aws.amazon.com/cli/latest/reference/eks/update-kubeconfig.html
+https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html
+
+51. EKS Cluster Security Group - AWS Console (new screenshot)
+- Region shown: Asia Pacific (Mumbai), ap-south-1.
+- Console path: EC2 > Security Groups > selected EKS-created security group.
+- Displayed security group ID: sg-07d9b40d4b2a36a20.
+- Displayed security group name: eks-cluster-sg-Pathnex-Dec-2026-2002952322.
+- Screenshot description states it was created by EKS and applied to EKS control-plane network interfaces and managed workloads.
+- The Details panel shows 1 inbound rule and 2 outbound rules for this example.
+- The selected Inbound rules tab lists one 'All traffic' / 'All' protocol / 'All' port-range rule. The source is outside the visible portion of this screenshot, so do not assume this rule allows internet access.
+- The Edit inbound rules button appears in the console. No rule change is shown in the screenshot.
+
+52. AWS Security Groups - Core Meaning
+- Security groups are stateful virtual firewalls that control allowed inbound and outbound network traffic for associated AWS resources.
+- Inbound rules govern traffic entering protected resources; outbound rules govern traffic leaving them.
+- Rules can specify protocols, ports and source/destination IP ranges or security groups.
+- Security group self-referencing rules permit traffic from other network interfaces that have the same referenced security group; they do not mean inbound access from any internet address.
+
+53. EKS Default Cluster Security Group
+- Amazon EKS automatically creates a cluster security group using the naming convention eks-cluster-sg-<cluster-name>-<unique-id>.
+- Its default inbound rule permits all traffic with Source = Self (the cluster security group itself).
+- Its outbound rules vary by cluster version and setup; consult the actual rules rather than assuming they are identical to the screenshot.
+- Avoid opening the EKS security group to all public IP addresses simply to troubleshoot kubectl access. Use the intended EKS endpoint and network-access configuration.
+
+54. AWS Console Review Steps (study notes)
+1. Open EC2 in the needed AWS Region.
+2. Choose Security Groups under Network & Security.
+3. Locate the EKS cluster security group by name/ID.
+4. Review Details, Inbound rules, Outbound rules and the source/destination columns.
+5. Do not edit rules without first understanding the cluster connectivity and least-privilege requirements.
+
+Interview Question
+Q: Why does an EKS cluster have a security group?
+A: The EKS cluster security group controls allowed network communication for associated cluster interfaces and resources. Inbound and outbound rules define which connections the group permits.
+
+Sources:
+https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html
+https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html
+
+55. AWS EKS Security Group Update (new tutorial screenshot)
+- The AWS EC2 Security Groups list shows a green notification: 'Inbound security group rules successfully modified' for the EKS-created security group.
+- The listed groups include EKS remote access, the EKS cluster security group and a default security group.
+- The screenshot does not show the exact rule values added or changed. A success message alone does not prove kubectl access or a secure rule configuration.
+- Review the edited group's Inbound Rules tab to see actual protocol, ports and source, and avoid unnecessarily exposing the Kubernetes API.
+
+56. Named AWS CLI Profile: pathnex
+- The second image presents a diagnostic explanation: AWS CLI configuration uses named profile `pathnex`, while a command without `--profile` normally uses `default`.
+- Commands in the tutorial:
+  aws configure list --profile pathnex
+  aws sts get-caller-identity --profile pathnex
+  aws eks update-kubeconfig --region ap-south-1 --name Pathnex-Dec-2026 --profile pathnex
+  kubectl get nodes
+- `aws sts get-caller-identity` verifies the active AWS identity. It does not by itself grant permission to Kubernetes resources.
+- For EC2, an appropriately authorized instance role can be preferred to distributing static credentials. Do not copy AWS secrets into notes.
+
+57. Public vs Private EKS API Endpoint Access
+- Amazon EKS Kubernetes API server endpoints can have public access, private access or both, depending on cluster configuration.
+- For a private API endpoint, access must originate through a network path to the cluster VPC (or an appropriately connected network).
+- For public API endpoint access with CIDR restrictions, the client needs an allowed public egress IP. The security group configuration is a separate concern from the endpoint allowlist.
+- A local EC2 private IP does not automatically mean it is an acceptable external public IP for Kubernetes API access.
+- Check actual cluster API endpoint settings, source routes and relevant security groups; do not add all-traffic rules from 0.0.0.0/0 as a generic fix.
+
+58. Safe Read-Only EKS Connectivity Checks
+  aws sts get-caller-identity --profile pathnex
+  aws eks describe-cluster --region ap-south-1 --name Pathnex-Dec-2026 --profile pathnex --query 'cluster.resourcesVpcConfig.{Private:endpointPrivateAccess,Public:endpointPublicAccess,AllowedPublicCidrs:publicAccessCidrs}'
+  kubectl config current-context
+  kubectl get nodes
+- These are guidance commands and not verified outputs from the user's AWS account.
+- If kubectl fails, distinguish an identity/authorization error from a network timeout and inspect the error before modifying firewall settings.
+
+Interview Tip
+Q: Why might kubectl fail even though an EC2 instance is in the same AWS account as EKS?
+A: AWS account membership alone is insufficient. AWS identity permissions, EKS cluster access authorization, correct kubeconfig, network reachability and endpoint access settings also matter.
+
+Sources:
+https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html
+https://docs.aws.amazon.com/eks/latest/userguide/config-cluster-endpoint.html
+https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html
+
+59. IAM Authentication vs Network Connectivity (latest tutorial screenshots)
+- The teaching screenshot explains that sharing an AWS account does not automatically grant an EC2 instance permission to access an EKS cluster.
+- The screenshot distinguishes two questions:
+  1. IAM authentication/authorization: Which AWS identity is making the request, and what may it do?
+  2. Network connectivity: Can the EC2 host reach the EKS Kubernetes API endpoint?
+- EKS Kubernetes authorization also needs to be granted to the IAM principal; AWS authentication alone does not imply access to Kubernetes objects.
+
+60. AWS Identity Options for an EC2 Instance
+- An EC2 application can be authenticated using a configured AWS CLI identity, including a named profile.
+- Preferred for an EC2 workload: an appropriate IAM instance role. AWS CLI can automatically obtain temporary credentials from instance metadata when the correct instance role is attached.
+- If an explicit named profile such as `pathnex` is used, choose it consistently with `--profile pathnex` or AWS_PROFILE.
+- Do not assume the same AWS account automatically grants access; permissions and cluster access configuration are separate.
+- Avoid distributing permanent access keys to an EC2 instance when an appropriate IAM instance role will serve the purpose.
+
+61. Network Path and EKS API Endpoint
+- An EKS cluster can be configured with public endpoint access, private endpoint access, or both.
+- If private access is on, requests from within the cluster VPC can use the private endpoint, subject to network configuration and access permissions.
+- Public endpoint access can be restricted to approved public-source CIDR blocks, which differ from the EC2 host's private IP address.
+- The EC2 instance public IP need not be allowlisted when the client uses an accessible private EKS endpoint; actual routing, DNS, security, and authorization must still be correct.
+- Do not broad-open security group inbound rules to solve an IAM or Kubernetes authorization failure.
+
+62. Visible Whiteboard Drawing (partial screenshot)
+- The second image has a client/computer symbol on the left and a larger rectangle on the right, with connecting arrows.
+- The partial label near the top looks like `AUT` (incomplete). The exact intended service or component cannot be established from the visible picture.
+- Use this only as a conceptual sketch for a client sending requests to another component, not as proof of a specific network architecture.
+
+63. Useful Non-Secret Verification Commands (study reference)
+  aws sts get-caller-identity
+  aws sts get-caller-identity --profile pathnex
+  aws eks describe-cluster --region ap-south-1 --name Pathnex-Dec-2026 --profile pathnex --query 'cluster.resourcesVpcConfig.{Private:endpointPrivateAccess,Public:endpointPublicAccess,AllowedPublicCidrs:publicAccessCidrs}'
+  kubectl config current-context
+  kubectl get nodes
+- Check which identity and profile is in effect first, then endpoint setup and cluster permissions if kubectl fails.
+- The tutorial screenshots contain explanations, not verified results of these commands on the user's own system.
+
+64. Interview Answer: Why Does EC2 Need Credentials to Use EKS?
+An EC2 instance and an EKS cluster can be in the same AWS account, but AWS requires authentication to identify the calling principal. An attached IAM instance role is a recommended way for an EC2 workload to obtain temporary AWS credentials. Authorization to use the EKS and Kubernetes APIs, along with network connectivity to the cluster endpoint, must also be configured.
+
+Sources:
+https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-metadata.html
+https://docs.aws.amazon.com/eks/latest/userguide/grant-k8s-access.html
+https://docs.aws.amazon.com/eks/latest/userguide/config-cluster-endpoint.html
+
+65. Attach or Modify an EC2 IAM Role (latest screenshot)
+- AWS Console page shown: EC2 > Instances > selected instance > Modify IAM role.
+- The instance is labeled `pathnex-hello` and displays ID `i-02d1efabcaee46c53`.
+- The IAM role dropdown shows `eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8` selected.
+- The `Update IAM role` button is visible; the screenshot does NOT show it being clicked or a successful attachment.
+- Console guidance: select a role to attach, or create one if none exists. Selected role replaces an existing instance role.
+
+66. What Does Attaching an EC2 Instance Role Do?
+- The EC2 instance can use temporary AWS credentials made available through its instance profile, avoiding the need to distribute permanent access keys.
+- One IAM role can be attached to an EC2 instance at a time. Changing the role replaces a previously attached one.
+- Role permissions should be limited to the required AWS actions and resources. Do not assume that a role with `eks` in its name is authorized to administer the EKS cluster.
+- Review both role trust policy (allowing EC2 to assume it) and attached permissions before assigning the role.
+
+67. AWS Console Procedure - Modify IAM Role (study procedure)
+1. Open AWS EC2 Console and choose Instances.
+2. Select the intended EC2 instance.
+3. Choose Actions > Security > Modify IAM role.
+4. Select the appropriate IAM instance profile and review its permissions.
+5. Choose Update IAM role only after verifying that the new role is intended to replace any existing role.
+
+68. Check Effective AWS and EKS Access After Attachment
+- Use `aws sts get-caller-identity` from EC2 to confirm the active AWS identity.
+- If an explicit named profile or environment access keys are configured, they can change which credentials the AWS CLI uses; check the active AWS credential source.
+- An instance role alone does not confer permissions to Kubernetes resources in EKS. EKS access-entry authorization (or another supported access method) is separate.
+- Example commands (for a correctly authorized host and existing cluster):
+  aws sts get-caller-identity
+  aws eks update-kubeconfig --region ap-south-1 --name Pathnex-Dec-2026
+  kubectl get nodes
+- `kubectl get nodes` requires network reachability and authorized EKS/Kubernetes API access.
+
+Interview Q&A
+Q: Should you attach an EKS role to an EC2 instance just because it appears in the dropdown?
+A: No. Select an EC2-assumable role only after verifying its trust policy and least-privilege permissions and checking whether replacing an existing role is appropriate.
+
+References:
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/attach-iam-role.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html
+https://docs.aws.amazon.com/eks/latest/userguide/grant-k8s-access.html
+
+69. EC2 IAM Role Name Not Visible in IAM (latest screenshot)
+- The latest image shows a question about why a role visible in the EC2 Modify IAM Role dropdown might not appear by the same name under IAM Roles.
+- The small image does not establish the actual cause in the tutorial account.
+- AWS documentation explains that the EC2 IAM Role dropdown can display an *instance profile name*, which may differ from the IAM role name if created with AWS CLI/API.
+- The selected instance profile can contain an IAM role with a different name.
+
+70. Troubleshoot a Missing EC2 IAM Role
+- Confirm that the AWS console and CLI are accessing the intended AWS account.
+- Search IAM > Roles using the role name or a part of its name.
+- Inspect the EC2-selected instance profile and identify the linked role.
+- If the role was created outside the IAM console, check whether its instance profile and role names differ.
+- Access to list instance profiles requires appropriate IAM permissions, including iam:ListInstanceProfiles.
+- Verify the role's trust policy and permission policies before attaching it to EC2.
+
+71. Read-Only IAM CLI Checks (if permitted)
+  aws sts get-caller-identity
+  aws iam list-instance-profiles --query 'InstanceProfiles[].{Profile:InstanceProfileName,Roles:Roles[].RoleName}' --output table
+  aws iam list-roles --query 'Roles[].RoleName' --output table
+- `aws iam list-instance-profiles` shows profile names and associated roles; `aws iam list-roles` shows role names.
+- Use `--profile pathnex` when that is the intended AWS CLI identity configured in the tutorial.
+- These checks were not executed on the actual tutorial AWS account.
+
+72. Interview Question: IAM Role vs Instance Profile
+Q: Why can the EC2 IAM Role dropdown name differ from the role name in IAM?
+A: The EC2 console displays instance profile names. An instance profile supplies an IAM role to an EC2 instance, and if created programmatically, profile and role names can differ.
+
+Sources:
+https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_iam-ec2.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html
+
+73. Finding the Actual IAM Role Inside an EC2 Instance Profile (new screenshots)
+- Example instance in instructional screenshot: pathnex-hello.
+- Instance profile selected in EC2: eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8.
+- Screenshot shows an IAM instance profile containing an IAM role, which provides temporary AWS credentials to applications on EC2.
+- AWS documents that the EC2 role dropdown shows instance profile names; an instance profile and its IAM role can be named differently.
+
+74. Retrieve Instance Profile Details Using AWS CLI
+- Example tutorial command:
+  aws iam get-instance-profile --instance-profile-name eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8 --profile pathnex
+- The API returns details about an instance profile, including its associated IAM role.
+- The second screenshot shows a JSON object with InstanceProfileName = eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8.
+- Crucial finding: within Roles, RoleName = AmazonEKSNodeRole.
+- The role trust policy in the screenshot names ec2.amazonaws.com under Principal.Service and allows sts:AssumeRole.
+- These are observations from the tutorial output, not evidence of a live role on the user's AWS account.
+
+75. Instance Profile vs Role Name - Answer
+- EC2 dropdown instance profile name: eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8.
+- Actual associated IAM role name shown in JSON: AmazonEKSNodeRole.
+- To locate the role in IAM, search the IAM Roles page for AmazonEKSNodeRole, not just the instance profile name.
+- An IAM instance profile is a container/wrapper that supplies its associated role to an EC2 instance.
+
+76. Important Security Note About Node Roles
+- Amazon EKS node IAM roles provide AWS permissions needed by Kubernetes worker nodes (including kubelet activity).
+- A role called AmazonEKSNodeRole should not automatically be treated as an administrator role for kubectl or as an appropriate role for a separate operator EC2 instance.
+- Authorization to manage Kubernetes resources still needs to be configured, for example through EKS access entries and appropriately scoped permissions.
+- Review existing role use, trust relationship, and least privilege before reusing any node role.
+
+77. Verification Commands and Interview Answer
+  aws iam get-instance-profile --instance-profile-name eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8 --profile pathnex --query 'InstanceProfile.Roles[].RoleName' --output text
+  aws iam get-role --role-name AmazonEKSNodeRole --profile pathnex
+  aws sts get-caller-identity
+- The profile pathnex in these examples must have permission to inspect IAM resources.
+- Q: Why does the name in EC2's Modify IAM role screen differ from the name inside IAM?
+  A: EC2 displays an INSTANCE PROFILE name; the associated IAM ROLE can have a separate name. In this tutorial, the profile eks-32d14390-c597-d59c-bc9e-d3ea8ac203a8 contains the role AmazonEKSNodeRole.
+
+References:
+https://docs.aws.amazon.com/cli/latest/reference/iam/get-instance-profile.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html
+https://docs.aws.amazon.com/eks/latest/userguide/create-node-role.html
+
+78. Remove a Local Credentials File from the AWS CLI Directory (new screenshot)
+- The EC2 terminal shows `mv credentials 12` while inside ~/.aws, then `ls -la` shows file `12` instead of a file named `credentials`.
+- The action renames a file; it does not demonstrate deletion or erasure of credential secrets.
+- AWS CLI normally looks for shared credentials at ~/.aws/credentials, though environment variables can change this location.
+- Do not rename/tamper with a working credentials file blindly. If an appropriate EC2 IAM role is intended to supply credentials, verify the effective identity and remove any unneeded stored keys securely using proper account key management.
+- The tutorial subsequently types `kubectl get nodes`, but its result is not visible.
+
+79. EC2 Modify IAM Role - New Selection (new screenshot)
+- The console shows the EC2 Modify IAM role page for the tutorial instance `pathnex-hello` (instance ID i-02d1efabcaee46c53).
+- The IAM role/instance-profile selector currently displays `delete-instance-Role`.
+- The screenshot shows the Update IAM role button in a loading/disabled-looking state; it does not provide conclusive proof that the new profile was attached successfully.
+- Updating an EC2 IAM role replaces the previously attached role, so review the trust relationship and needed permissions before any change.
+
+80. IAM Role Policy Attachment (new screenshot)
+- The IAM Console shows a green notification: `Policy was successfully attached to role.`
+- Under Permissions policies (4), four policy names are visible:
+  * AdministratorAccess
+  * AmazonSSMManagedInstanceCore
+  * AWSPrivateCAConnectorForKubernetesPolicy
+  * CloudWatchAgentServerPolicy
+- The `Attached entities` column shows policy-wide attachment counts, not necessarily this role's effective access or a list of resources.
+- The role name is only partially visible on this screenshot and cannot be established confidently from it.
+- The Permissions boundary panel indicates `not set` in the shown page.
+
+81. Security: Be Careful With AdministratorAccess
+- AWS managed `AdministratorAccess` grants full access to AWS services and resources, subject to other policy controls.
+- AWS recommends least privilege: limit permissions to the tasks and resources the instance actually needs.
+- A separate operator/management EC2 instance should not automatically receive AdministratorAccess for the purpose of running kubectl.
+- Having IAM policies attached is distinct from EKS/Kubernetes API authorization; verify both independently.
+
+82. Commands to Check the Effective EC2 Identity (study reference)
+  aws sts get-caller-identity
+  aws configure list
+  kubectl config current-context
+  kubectl get nodes
+- Avoid copying permanent credential values into chat, public repositories or study notes.
+- All three screenshots are tutorial observations; no actual AWS actions were executed here.
+
+Interview Questions
+Q: Does `mv credentials 12` delete AWS credentials?
+A: No. It renames the file; it does not securely delete its contents.
+Q: Why is attaching AdministratorAccess to EC2 a security concern?
+A: It grants extremely broad permissions, contrary to the principle of least privilege.
+Q: Does changing the EC2 role automatically give kubectl access to EKS?
+A: No. The active identity must also have appropriate EKS/Kubernetes authorization and network connectivity.
+
+Sources:
+https://docs.aws.amazon.com/sdkref/latest/guide/file-location.html
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/attach-iam-role.html
+https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AdministratorAccess.html
+https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions.html
+
+83. EKS Authentication Modes (latest screenshots)
+- Three modes displayed in the tutorial: CONFIG_MAP (legacy aws-auth ConfigMap), API (EKS access entries), and API_AND_CONFIG_MAP (both approaches).
+- AWS recommends access entries for granting IAM principals access to the Kubernetes API; aws-auth ConfigMap is deprecated.
+- The tutorial recommends API_AND_CONFIG_MAP during migration to preserve existing ConfigMap-based mappings while supporting access entries.
+- Important: enabling the EKS API access-entry mode cannot be reversed to CONFIG_MAP-only mode.
+
+84. Monitoring an EKS Authentication-Mode Update
+- Tutorial path: EKS > Clusters > Pathnex-Dec-2026 > Updates.
+- Check that cluster updates have succeeded and cluster status is ACTIVE before relying on new access-entry settings.
+- The screenshot provides an example command (not a verified result):
+  aws eks describe-cluster --name Pathnex-Dec-2026 --region ap-south-1 --query 'cluster.status'
+- To inspect current authentication mode (study command):
+  aws eks describe-cluster --name Pathnex-Dec-2026 --region ap-south-1 --query 'cluster.accessConfig.authenticationMode'
+
+85. EKS Unauthorized Error and Named AWS Profile
+- In the terminal screenshot, the first `kubectl get nodes` produces `You must be logged in to the server (Unauthorized)`.
+- `aws sts get-caller-identity --profile pathnex` reports an IAM USER identity named pathnex, rather than proving access through the EC2 instance role.
+- EKS Kubernetes API authorization is separate from permission to call AWS APIs.
+- The tutorial then runs `aws eks update-kubeconfig` with region ap-south-1, cluster name Pathnex-Dec-2026 and `--profile pathnex`.
+- The CLI reports updating the context in `/home/ec2-user/.kube/config`.
+- A later `kubectl get nodes` displays one node in Ready status. This demonstrates successful node listing in that tutorial session, but does not prove what access-entry or aws-auth mapping was configured in the background.
+
+86. Example AWS EKS Connection Commands
+  aws sts get-caller-identity --profile pathnex
+  aws eks update-kubeconfig --region ap-south-1 --name Pathnex-Dec-2026 --profile pathnex
+  kubectl config current-context
+  kubectl get nodes
+- When using a named AWS CLI profile, ensure that the kubectl EKS credential execution also uses the intended identity. A fresh kubeconfig may include that profile in its AWS authentication command.
+
+87. AWS Shared Credentials Profile (tutorial explanation)
+- `~/.aws/config` can contain `[profile pathnex]` and `region = ap-south-1`.
+- `~/.aws/credentials` can contain a `[pathnex]` section for authentication settings.
+- The screenshot illustrates access key fields with placeholder values only. Never copy real secret keys into a learning file, chat, or public repository.
+- Where feasible, use short-lived IAM role credentials instead of distributing permanent IAM user access keys to EC2 hosts.
+
+88. Interview Notes: Authentication, Authorization and Node Status
+Q: Why can kubectl return Unauthorized even when the EKS cluster exists?
+A: The IAM caller identity and AWS permissions do not alone guarantee Kubernetes API access. The cluster must grant the principal suitable access through an EKS access entry or supported legacy mapping.
+Q: What is API_AND_CONFIG_MAP?
+A: An EKS authentication mode that permits both EKS API access entries and the legacy aws-auth ConfigMap approach.
+Q: Does a Ready node output prove the AWS profile has administrator access?
+A: No. It proves the caller could list nodes in that session, not that the caller has unrestricted Kubernetes administrative permissions.
+
+Sources:
+https://docs.aws.amazon.com/eks/latest/userguide/setting-up-access-entries.html
+https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html
+https://docs.aws.amazon.com/eks/latest/userguide/create-kubeconfig.html
+
+89. GitHub README: Installing and Exposing Argo CD (new screenshot)
+- The GitHub repository screenshot shows Readme.md instructions for adding an EKS cluster to kubectl, installing Helm, and exposing Argo CD with a LoadBalancer Service.
+- Commands visibly included in the tutorial:
+  aws eks update-kubeconfig --region <region> --name <cluster-name>
+  kubectl create namespace argocd
+  kubectl create -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+  kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+  kubectl get svc argocd-server -n argocd
+- The official Argo CD installation guide currently recommends using `kubectl apply -n argocd --server-side --force-conflicts -f .../install.yaml` instead of the tutorial's `kubectl create -n argocd -f .../install.yaml` for the stable installation manifest, because of large CRDs.
+- LoadBalancer exposure can create a publicly reachable endpoint and additional cloud charges; restrict access and use secure authentication/TLS.
+- The README also displays the default username `admin` and a way to read the initially generated admin password:
+  kubectl get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d
+- Do not share the retrieved password or commit it to the Git repository. Change or disable the initial admin credentials as appropriate.
+
+90. Kubernetes Scheduling Error: Too Many Pods (new terminal screenshot)
+- A Pod describe output in the tutorial shows `Warning FailedScheduling`, with message `0/1 nodes are available: 1 Too many pods`.
+- At that instant, the existing node did not have room to schedule the incoming Pod due to its Pod capacity.
+- `No preemption victims found` appears in the scheduling message.
+- A subsequent `TriggeredScaleUp` event from cluster-autoscaler shows an EKS node group scaling from one node toward two nodes.
+- Cluster Autoscaler watches unschedulable Pods and adjusts EC2 Auto Scaling Group desired capacity when its scaling requirements are satisfied.
+
+91. EKS Node Status During Scale-Up
+- The tutorial uses the shortcut `kgn` to list nodes; this is likely a shell alias or function because it produces the same kind of output as `kubectl get nodes`. Its definition is not visible in the screenshot.
+- First list shows one node with `Ready` status.
+- Later list shows two nodes: an existing `Ready` node and a newly appearing `NotReady` node with a very recent age.
+- `NotReady` indicates the new node is not yet confirmed ready to accept workloads; the screenshot does not show its later state.
+
+92. Commands for Troubleshooting Pod Scheduling and EKS Nodes
+  kubectl get nodes
+  kubectl get nodes -o wide
+  kubectl get pods -A
+  kubectl describe pod <pod-name> -n <namespace>
+  kubectl describe node <node-name>
+  kubectl get events -A --sort-by=.metadata.creationTimestamp
+- Check Pod Events for `FailedScheduling`, inspect node Pod capacity and conditions, and review Cluster Autoscaler activity before attempting configuration changes.
+
+93. GitOps and EKS Study Flow
+- A Git repository can store application YAML and Helm chart configurations managed by Argo CD.
+- Argo CD is installed into the Kubernetes cluster and can be accessed using an appropriately configured Service or port-forward.
+- As workloads occupy node Pod capacity, the scheduler can mark extra Pods Pending, while Cluster Autoscaler may request another worker node.
+- A new node's `NotReady` state should be investigated using node conditions and events if it persists.
+
+Interview Questions
+Q: What does `FailedScheduling: Too many pods` mean?
+A: The scheduler cannot place a Pod because candidate nodes have reached their supported Pod count.
+Q: What does `TriggeredScaleUp` mean?
+A: Cluster Autoscaler initiated a request to increase the number of worker nodes in a node group.
+Q: Is a newly launched node immediately Ready?
+A: Not necessarily. In the screen, a second node appears as `NotReady`; inspect its state and events to confirm whether and when it becomes usable.
+
+References:
+https://argo-cd.readthedocs.io/en/stable/getting_started/
+https://docs.aws.amazon.com/eks/latest/best-practices/cas.html
+https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+
+94. Architecture Whiteboard Sketch (latest screenshot)
+- The tutorial screenshot shows a hand-drawn diagram with a large outer boundary on the right, a smaller rectangle inside it, and two monitor-like rectangles.
+- The left monitor-like rectangle has an arrow pointing toward the smaller rectangle, and the inner monitor-like rectangle also has an arrow toward it.
+- Several small shapes appear inside the smaller rectangle, but no readable labels identify the exact technology or resources.
+- Because the illustration is unlabeled, the diagram alone does not establish whether it represents AWS, EKS, Kubernetes, networking, pods, nodes or another architecture.
+- General diagram-reading practice: identify each boundary, component and arrow; confirm the intended meanings from narration or labeled material before mapping the picture to a real cloud-service design.
+
+95. Architecture Diagram Study Reminder
+- Outer boundary: an unspecified environment or grouping shown in the sketch.
+- Inner box: an unspecified component or collection of components.
+- Arrows: directional relationships between drawn elements; their precise meaning (traffic, access, deployment, or other flow) is not explicit.
+- Do not treat an unlabeled shape as proof of a specific infrastructure resource.
+
+Note: Sections 94-95 describe only what is visibly established by this screenshot; earlier Argo CD and AWS EKS concepts are covered in preceding sections.
+
+96. EKS Worker Node Scale-Up Completed (new screenshots)
+- First `kgn` output shows two EKS nodes: an older node is `Ready`, while a newly added node is `NotReady` (age about 5 seconds).
+- A subsequent `kgn` output shows both nodes as `Ready` (the newer node is about 19 seconds old).
+- The screenshots establish that the new worker node became Ready during the tutorial, after a brief NotReady state.
+- `kgn` behaves like a shortcut for listing Kubernetes nodes in this shell; use `kubectl get nodes` if the alias is unavailable.
+
+97. Listing Services in the Argo CD Namespace
+- A command shown is `k get svc -n argocd`, where `k` appears to be a configured shell alias for kubectl.
+- Portable equivalent: `kubectl get svc -n argocd`.
+- The output shows services including `argocd-application-controller`, `argocd-applicationset-controller`, `argocd-dex-server`, `argocd-metrics`, `argocd-notifications-controller-metrics`, `argocd-redis`, `argocd-repo-server`, `argocd-server`, and `argocd-server-metrics`.
+- Before the change, `argocd-server` has Service type `ClusterIP`, with cluster IP `10.100.160.237`, ports `80/TCP,443/TCP`, and `EXTERNAL-IP` listed as `<none>`.
+- `ClusterIP` provides a cluster-internal service address; it is not by itself an externally accessible website address.
+
+98. Changing the Argo CD Server to NodePort
+- The second screenshot shows the command:
+  kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
+- The terminal responds `service/argocd-server patched`.
+- The next `kubectl get svc -n argocd` output shows `argocd-server` as type `NodePort`, retaining cluster IP `10.100.160.237` and now displaying node-port mappings including HTTPS `443:32381/TCP`.
+- The other Argo CD services remain listed as ClusterIP in this particular screenshot.
+- A NodePort maps a Service port to an allocated port on the Kubernetes nodes. It does not create a cloud LoadBalancer Service or guarantee public accessibility.
+
+99. Viewing Node Network Addresses
+- `kgn -o wide` is shown and prints the two Ready EKS worker nodes with internal and external IP address columns.
+- A portable equivalent is:
+  kubectl get nodes -o wide
+- To inspect the Service's current ports and node ports:
+  kubectl get svc argocd-server -n argocd -o wide
+  kubectl describe svc argocd-server -n argocd
+- Access to a NodePort endpoint depends on node reachability and allowed security-group/firewall traffic; a node's external IP shown in output does not prove an open, secure path to Argo CD.
+
+100. NodePort vs ClusterIP vs LoadBalancer (interview review)
+- ClusterIP: virtual service address generally reachable inside the cluster.
+- NodePort: exposes a service at a node-level port in addition to its ClusterIP.
+- LoadBalancer: requests an external load-balancing integration when supported by the network/cloud environment.
+- For safer learning access to Argo CD, the official documentation also demonstrates `kubectl port-forward svc/argocd-server -n argocd 8080:443`, avoiding the need to open Argo CD directly on every worker node.
+- In a production setup, prefer a planned authenticated and TLS-protected exposure method rather than broadly opening NodePorts to the public internet.
+
+101. Useful Commands from the Screenshots
+  kubectl get nodes
+  kubectl get nodes -o wide
+  kubectl get svc -n argocd
+  kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
+  kubectl get svc argocd-server -n argocd
+- Note: the `patch` command changes live cluster state; it is captured for learning, not a recommendation to execute on an unreviewed cluster. Argo CD/GitOps-managed resources should be changed in their source of truth when applicable.
+
+Interview Questions
+Q: Why was the second EKS node first NotReady and later Ready?
+A: The new node appeared before it became ready to accept workloads; later output verifies that it reached Ready status.
+Q: What did patching argocd-server to NodePort change?
+A: Its Kubernetes Service type changed from ClusterIP to NodePort, making node-port mappings available for the service.
+Q: Is NodePort the same as an AWS LoadBalancer?
+A: No. NodePort opens allocated service ports on nodes; LoadBalancer is a separate Service type integrating with an external load balancer where available.
+
+References:
+https://kubernetes.io/docs/concepts/services-networking/service/
+https://kubernetes.io/docs/reference/kubectl/generated/kubectl_patch/
+https://argo-cd.readthedocs.io/en/stable/try_argo_cd_locally/
+
+102. Argo CD Web UI - Update Account Password (new screenshot)
+- Screenshot shows the Argo CD Web UI (version displayed as v3.6.7) on User Info > Update account password.
+- Visible fields: Current Password, New Password and Confirm New Password.
+- The page shows validation message `Passwords do not match.`
+- The New Password field contains masked characters, while Confirm New Password appears blank in the screenshot.
+- The screenshot does not show a successful password update.
+
+103. Correcting Password Mismatch in the UI
+1. Enter the current account password in Current Password.
+2. Enter the intended new, strong, unique password in New Password.
+3. Enter precisely the same new password in Confirm New Password.
+4. Use Save New Password only after the form validation is satisfied.
+- Do not include either password in a screenshot, learning file, chat, or Git repository.
+- If the old password is unknown, use the version-appropriate official Argo CD recovery documentation rather than guessing or publicly exposing password hashes.
+
+104. Argo CD Password Management - CLI Alternative
+- The Argo CD CLI supports updating the logged-in account password:
+  argocd account update-password
+- Official account management documentation recommends using the built-in administrator account chiefly for initial setup and switching to local accounts or SSO for regular use.
+
+105. Interview Question
+Q: Why does the Argo CD UI show `Passwords do not match`?
+A: The New Password and Confirm New Password fields have not been filled with identical values. The pictured Confirm New Password field is empty.
+
+References:
+https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_account/
+https://argo-cd.readthedocs.io/en/stable/operator-manual/user-management/
+https://argo-cd.readthedocs.io/en/stable/faq/
+
+106. AWS EKS Security Group - Editing Inbound Rules (latest screenshot)
+- The tutorial shows AWS EC2 > Security Groups > Edit inbound rules for security group sg-07d9b40d4b2a36a20 in Asia Pacific (Mumbai).
+- Existing self-referencing All traffic rule is visible with source security group sg-07d9b40d4b2a36a20.
+- Another All traffic rule has the source 172.31.37.112/32.
+- A Custom TCP rule is prepared for port 31356, with the Source type dropdown open (Custom, Anywhere-IPv4, Anywhere-IPv6, My IP).
+- Because the dropdown is open and the source input is not filled in for that Custom TCP row, the screenshot does not establish the final source selected or verify that Save rules was clicked.
+
+107. What Port 31356 Means in the Argo CD Experiment
+- Earlier screenshots show the argocd-server Kubernetes Service changed from ClusterIP to NodePort.
+- Port 31356 in this screenshot is being used as the proposed inbound TCP port for accessing an application via a Kubernetes worker node.
+- A NodePort is reached at a reachable node address and the allocated NodePort, subject to network policies and security-group rules. Merely adding an AWS security group rule does not prove an Argo CD endpoint is available.
+- Confirm the actual allocated Argo CD NodePort in `kubectl get svc argocd-server -n argocd`; previous examples in the study show a port value that may differ between sessions.
+
+108. Inbound Source Options in the AWS Console
+- Custom: specify a particular IP CIDR, security group, or other supported source.
+- Anywhere-IPv4: 0.0.0.0/0, meaning traffic can originate from any IPv4 address.
+- Anywhere-IPv6: ::/0, meaning traffic can originate from any IPv6 address.
+- My IP: uses the public IPv4 address of the local computer from which the console is accessed.
+- For an administrative Argo CD interface, prefer access restricted to trusted administrators or a protected access path. Do not expose an admin NodePort to Anywhere-IPv4 as a routine setup method.
+
+109. Security Check Before Saving a Rule
+1. Verify that the selected security group is genuinely associated with the intended EKS worker-node network interfaces.
+2. Confirm the current NodePort and which protocol it serves.
+3. Restrict Source to a trusted, narrowly scoped address or use a more secure access method, such as a protected load balancer, VPN, or local port-forward.
+4. Review the change before saving; the shown screenshot is still on the Edit inbound rules screen.
+5. Inspect the actual resulting rule after saving and remove unnecessary exposure when the exercise ends.
+
+110. Interview Question
+Q: What is the difference between My IP and Anywhere-IPv4 in an AWS Security Group rule?
+A: My IP uses the current client computer's public IPv4 address; Anywhere-IPv4 allows the source range 0.0.0.0/0 (all IPv4 addresses). Restricting access to known sources is safer for administrative services.
+
+References:
+https://docs.aws.amazon.com/vpc/latest/userguide/working-with-security-group-rules.html
+https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html
+
+111. Argo CD UI - Creating a New Application (latest screenshot)
+- The screenshot shows the Argo CD Applications > New Application form, scrolled to source options and the Destination section.
+- The visible Source section includes Top-Level Arguments (No items), External Variables (No items), INCLUDE, EXCLUDE, and an ADD SOURCE button.
+- The Destination section shows Cluster URL `https://kubernetes.default.svc` and Namespace `default`.
+- The form shows CREATE and CANCEL buttons at the top. No successful creation or deployment appears in the screenshot.
+
+112. Application Destination: Cluster URL and Namespace
+- Destination Cluster URL identifies the Kubernetes API server of the target cluster.
+- `https://kubernetes.default.svc` is the conventional in-cluster Kubernetes API address used in Argo CD Application destination examples.
+- Destination Namespace identifies the Kubernetes namespace where namespaced resources should be deployed.
+- `default` is the displayed namespace in this screenshot, not a guarantee that it is the intended destination for the tutorial's Grafana or Nginx application.
+- Select the appropriate namespace and source information for each application's manifest and configuration.
+
+113. New Application Source Fields
+- An Argo CD Application can use Git repository or Helm-based sources to generate Kubernetes manifests.
+- The ADD SOURCE button is for configuring additional sources when a single Application needs more than one source.
+- A multiple-source Application is useful for cases such as combining a Helm chart with values files from a separate Git repository. It should not generally be used to group unrelated applications.
+- INCLUDE and EXCLUDE can constrain selected manifest files for directory-based Application sources.
+- Top-Level Arguments and External Variables are visible in the screenshot but no values are specified. Their specific meaning depends on the selected source/configuration tool; do not infer values from this image.
+
+114. Before Creating an Argo CD Application
+- Make sure the Application name, Project, source repository, target revision and repository path/chart are filled correctly in the parts of the form not shown in this screenshot.
+- Verify the Destination URL and target Namespace.
+- Review synchronization settings and repository access before using CREATE.
+- A completed form is not evidence of a successful deployment until the Application is created and its synchronization and health state are checked.
+
+115. Simple Application YAML Structure (study example, not copied from screenshot)
+  apiVersion: argoproj.io/v1alpha1
+  kind: Application
+  metadata:
+    name: example-app
+    namespace: argocd
+  spec:
+    project: default
+    source:
+      repoURL: https://github.com/argoproj/argocd-example-apps.git
+      targetRevision: HEAD
+      path: guestbook
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: default
+- This is a generic example illustrating source and destination fields, not an Application created in the tutorial/account.
+
+116. Interview Questions: Argo CD Application Form
+Q: What is the function of Destination in an Argo CD Application?
+A: It specifies which Kubernetes cluster and namespace are targeted for deployment.
+Q: What does ADD SOURCE mean?
+A: It permits the Application to reference multiple source locations when the deployment needs them.
+Q: What is the difference between source and destination?
+A: Source defines where desired manifests or chart configuration comes from; destination identifies the Kubernetes cluster and namespace to which they should be applied.
+
+Sources:
+https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/
+https://argo-cd.readthedocs.io/en/stable/user-guide/multiple_sources/
+https://argo-cd.readthedocs.io/en/stable/user-guide/directory/
+
+======================================================================
+ADDITIONAL NOTES: ARGO CD ARCHITECTURE DIAGRAM EXPLANATION
+======================================================================
+
+1. Argo CD (Central Component)
+- Argo CD is a GitOps continuous delivery tool for Kubernetes.
+- It continuously compares the desired configuration in Git with the actual resources running in Kubernetes.
+- Applications can be managed through the Argo CD Web UI or CLI.
+
+2. Git Repository (Source)
+- Developers create or update Kubernetes YAML files or Helm charts.
+- They commit and push those changes to GitHub or GitLab.
+- Git acts as the source of truth for the desired application configuration.
+
+3. Repository Server (repo-server)
+- The Argo CD repository server retrieves content from the Git repository.
+- It generates Kubernetes manifests from YAML, Helm charts or Kustomize.
+- It provides the rendered manifests for application reconciliation.
+
+4. Application Controller
+- The application controller compares the desired state from Git with the live state in Kubernetes.
+- It identifies differences between the two states.
+- It reconciles the application and performs synchronization when required.
+
+5. Kubernetes API Server
+- The Kubernetes API server provides the interface for managing Kubernetes resources.
+- Argo CD communicates with the Kubernetes API to inspect and synchronize resources.
+- It helps create or update Deployments, Services, ConfigMaps and other resources.
+
+6. Kubernetes Cluster
+- The target Kubernetes cluster runs the deployed application.
+- An Argo CD Application specifies the destination cluster and namespace.
+- Argo CD can manage applications across multiple configured Kubernetes clusters.
+
+7. Application Deployment
+- Kubernetes creates the required resources based on the manifests.
+- Deployments manage Pods and maintain the required number of replicas.
+- Services provide network access to applications running inside the cluster.
+
+8. Manual Sync and Automatic Sync
+- Manual Sync: A user initiates synchronization to deploy changes.
+- Automatic Sync: Argo CD deploys detected Git changes automatically when automatic synchronization is enabled.
+- OutOfSync: The live Kubernetes configuration differs from the desired Git configuration.
+
+9. Application Health Monitoring
+- Healthy: Application resources are operating as expected.
+- Progressing: Resources are still being created or updated.
+- Degraded: One or more resources have a health problem.
+- Synced: Live configuration matches the desired Git configuration.
+
+10. Complete Argo CD Architecture Flow
+1. Developer updates Kubernetes YAML files or a Helm chart.
+2. The developer commits and pushes the changes to the Git repository.
+3. The Argo CD repository server fetches Git content and generates Kubernetes manifests.
+4. The application controller compares the desired state with the live state.
+5. The Kubernetes API server receives resource management requests.
+6. The target Kubernetes cluster (for example, EKS) runs Deployments, Services and Pods.
+7. The Argo CD dashboard displays synchronization and application health status.
+
+INTERVIEW ANSWER: EXPLAIN ARGO CD ARCHITECTURE
+Argo CD follows the GitOps deployment approach. Developers push Kubernetes YAML files or Helm charts into a Git repository. The Argo CD repository server fetches the configuration and generates Kubernetes manifests. The application controller compares the desired state with the live state of the Kubernetes cluster. If differences are found, Argo CD can synchronize the changes manually or automatically. Finally, Kubernetes deploys the application and Argo CD monitors its health and synchronization status.
+
+======================================================================
+PRACTICAL NOTES: GRAFANA NAMESPACE AND SERVICE CHECK
+======================================================================
+
+1. Namespace creation
+Incorrect command:
+kubens create ns pathnex-grafana-monitoring
+
+Explanation:
+- kubens is used to switch the active namespace.
+- It is not used to create a namespace.
+
+Correct command:
+kubectl create ns pathnex-grafana-monitoring
+
+Expected result:
+namespace/pathnex-grafana-monitoring created
+
+2. Check Grafana pods
+Command:
+kubectl get pods -n pathnex-grafana-monitoring
+
+Observed result in the terminal screenshot:
+- Three Grafana pods were listed.
+- Each pod showed 1/1 READY.
+- Each pod showed Running status.
+- Each pod showed 0 restarts.
+
+3. Check Grafana service
+Command:
+kubectl get svc -n pathnex-grafana-monitoring
+
+Observed service details:
+- Service name: pathnex-grafana-service
+- Type: NodePort
+- Cluster IP: 10.100.157.47
+- Service port: 80
+- NodePort: 30642
+- External IP: <none>
+
+4. Access Grafana
+First find the Kubernetes node details:
+kubectl get nodes -o wide
+
+Then use the node's reachable IP address:
+http://<NODE_PUBLIC_IP>:30642
+
+Note:
+- The node must be reachable from the client.
+- The relevant security group or firewall must allow inbound TCP traffic on port 30642 from the intended client IP.
+- The screenshot confirms the NodePort service and port, but does not show a successful browser connection.
+
+5. Useful Kubernetes commands
+List namespaces:
+kubectl get ns
+
+Switch active namespace:
+kubens pathnex-grafana-monitoring
+
+Check pods in the active namespace:
+kubectl get pods
+
+Check services in the active namespace:
+kubectl get svc
+
+Check logs:
+kubectl logs <pod-name>
+
+6. Interview point
+kubectl is the Kubernetes command-line tool used to manage Kubernetes resources. kubens is a helper utility used to switch the active namespace.
+
+======================================================================
+KEY DIFFERENCE: SYNC STATUS VS HEALTH STATUS
+======================================================================
+
+- Sync status answers: Does the live cluster configuration match Git?
+- Health status answers: Are the deployed resources working or becoming ready?
+- An application can be Synced without being Healthy.
+- Synced means the live configuration matches the desired configuration.
+- Healthy means resources are operating as expected according to their health checks.
+
+END OF ADDITIONAL NOTES
+
+======================================================================
+ADDITIONAL PRACTICAL: DEPLOY APACHE TOMCAT USING ARGO CD
+======================================================================
+
+Screenshot request:
+"I want to deploy an application on Argo CD. Send me a repository URL to
+sync for Apache Tomcat."
+
+1. Purpose
+- The goal is to deploy Apache Tomcat to a Kubernetes cluster using Argo CD.
+- Argo CD can use a Git repository containing Kubernetes YAML manifests or
+  a Helm chart as the application's source.
+- The Git repository URL, target revision and chart path must identify the
+  correct source for deployment.
+
+2. Example GitHub repository
+Repository:
+https://github.com/bitnami/charts
+
+Tomcat chart folder:
+https://github.com/bitnami/charts/tree/main/bitnami/tomcat
+
+Example Argo CD source settings for this Git-based Helm chart:
+- Application Name: apache-tomcat
+- Project: default
+- Sync Policy: Manual
+- Repository URL: https://github.com/bitnami/charts.git
+- Target Revision: main
+- Path: bitnami/tomcat
+- Destination: The configured EKS cluster
+- Namespace: tomcat
+
+Important:
+- This example uses a Git repository URL and a chart folder path.
+- Before creating or syncing the application, check that the repository,
+  branch and chart path are available and that the chart dependencies and
+  values are suitable for the environment.
+- The destination cluster must already be configured in Argo CD.
+- The destination namespace must exist or be configured for creation.
+
+3. Create and synchronize the Argo CD application
+- Open the Argo CD Web UI.
+- Select NEW APP.
+- Enter the application name and project.
+- Add the Git repository URL.
+- Set the target revision and path to the Tomcat chart folder.
+- Select the destination EKS cluster and tomcat namespace.
+- Create the application.
+- With manual sync selected, review the application and click SYNC to
+  deploy the desired resources.
+
+4. Verify the deployment in Kubernetes
+Check Pods:
+kubectl get pods -n tomcat
+
+Check Services:
+kubectl get svc -n tomcat
+
+Check Deployments:
+kubectl get deployments -n tomcat
+
+5. Expected result
+- Argo CD should display the application and its synchronization status.
+- Kubernetes should show the Tomcat resources created from the chart.
+- Check Pod readiness and Service details to confirm whether the deployment
+  is running and how it can be accessed.
+- The exact result depends on the chart version, values, cluster setup and
+  successful image pulls.
+
+6. Interview point
+Argo CD can deploy Apache Tomcat from a Git repository containing a Helm
+chart. We configure the repository URL, revision, chart path and target
+Kubernetes cluster and namespace in an Argo CD Application. After creating
+the application, we synchronize it and verify the resulting Pods,
+Deployments and Services using kubectl.
+
+======================================================================
+END OF APACHE TOMCAT PRACTICAL
+======================================================================
+
+
+
