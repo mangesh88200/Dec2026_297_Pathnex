@@ -1,0 +1,267 @@
+PATHNEX - CODING PRACTICE
+Date: 18-19 December 2026
+Topic: Terraform Fundamentals, AWS, EKS, State and Drift
+
+
+DAY 1 - TERRAFORM FUNDAMENTALS AND SETUP
+
+1. Check Terraform installation
+terraform --version
+
+2. Configure the AWS provider
+Create provider.tf:
+
+provider "aws" {
+  region = "us-west-2"
+}
+
+Configure credentials through AWS CLI or environment variables. Never hardcode credentials in .tf files.
+
+Verify AWS identity:
+aws sts get-caller-identity
+
+3. Create an EC2 resource
+Create main.tf:
+
+provider "aws" {
+  region = "us-west-2"
+}
+
+resource "aws_instance" "my_ec2" {
+  ami           = "REPLACE_WITH_CURRENT_REGION_AMI"
+  instance_type = "t2.micro"
+}
+
+Understand:
+- aws_instance is the resource type.
+- my_ec2 is the local resource name.
+- ami specifies the machine image.
+- instance_type specifies the EC2 size.
+Use a current AMI valid in your selected AWS region.
+
+4. Initialize Terraform
+terraform init
+
+This initializes the working directory, downloads provider plugins, configures the backend and creates the .terraform directory and .terraform.lock.hcl.
+
+5. Practice the Terraform workflow
+terraform fmt
+terraform init
+terraform validate
+terraform plan
+terraform apply
+
+Review the plan before confirming apply.
+
+6. Useful Terraform commands
+terraform plan -out=tfplan
+terraform apply tfplan
+terraform plan -destroy
+terraform plan -refresh-only
+
+Command purpose:
+- fmt: formats Terraform files.
+- init: initializes the working directory.
+- validate: checks configuration syntax and structure locally.
+- plan: previews proposed changes.
+- apply: creates or updates infrastructure.
+- destroy: removes infrastructure managed by the configuration.
+- plan -refresh-only: previews state updates based on real infrastructure.
+
+DAY 2 - STATE, DRIFT, EKS AND EC2 PRACTICE
+
+7. Understand the Terraform state file
+Inspect terraform.tfstate after applying a practice configuration.
+
+Important fields:
+- version: state file format version.
+- terraform_version: Terraform version that last wrote the state.
+- serial: state revision counter.
+- lineage: unique identifier for state history.
+- outputs: stored output values.
+- resources: resources Terraform tracks.
+
+Never edit state manually. Do not delete real project state. Use remote state and locking for team projects. Do not commit state files or secrets to Git.
+
+8. State file demonstration - learning only
+mv terraform.tfstate terraform.tfstate.backup
+mv terraform.tfstate-empty terraform.tfstate
+terraform plan
+
+Observe how an empty state makes Terraform believe it manages no resources.
+
+WARNING: Do not apply this demo plan against existing infrastructure. It can create duplicate-resource or already-exists errors. Do not manually swap state files in real projects.
+
+9. Terraform drift
+Drift means real infrastructure no longer matches Terraform's recorded or desired configuration.
+
+Causes:
+- Manual changes or deletions in AWS Console or CLI.
+- Another tool modifying the same resource.
+- Autoscaling or automated processes.
+- Failed applies or out-of-band destroy operations.
+
+Practice:
+terraform plan
+terraform plan -refresh-only
+terraform apply -refresh-only
+
+Understand:
+- plan refreshes information and reports differences.
+- plan -refresh-only previews state updates.
+- apply -refresh-only updates state without changing infrastructure.
+
+10. Validate and format configuration
+terraform validate
+terraform fmt
+
+Practice identifying:
+- Unsupported block type.
+- Unsupported argument.
+- Missing argument or block definition.
+- Incorrect or extra closing braces.
+
+terraform fmt changes formatting, not infrastructure meaning.
+
+11. Explore the EKS Terraform project
+Project folder: pathnex-eks-tf
+
+Review:
+- provider.tf: provider configuration and version constraints.
+- variables.tf: input variable declarations.
+- terraform.tfvars: variable values.
+- eks.tf: EKS cluster configuration.
+- node_group.tf: worker node groups.
+- iam.tf: IAM roles and policies.
+- addons.tf: EKS add-ons such as CoreDNS, kube-proxy, VPC CNI and EBS CSI.
+- cluster_autoscaler.tf: autoscaling configuration.
+- imports.tf: import blocks, where used.
+- backend.tf: remote state configuration.
+- *.yaml: Kubernetes manifests, not Terraform configuration.
+
+Terraform loads all .tf files in one directory as one configuration. File splitting is for organization.
+
+12. Variables and outputs
+Example variable:
+
+variable "instance_type" {
+  description = "EC2 instance size"
+  type        = string
+  default     = "t2.micro"
+}
+
+Use the variable:
+
+resource "aws_instance" "example" {
+  ami           = "REPLACE_WITH_CURRENT_REGION_AMI"
+  instance_type = var.instance_type
+}
+
+Example output:
+
+output "ec2_public_ip" {
+  value = aws_instance.example.public_ip
+}
+
+13. EC2 for_each and lifecycle practice
+Study this example:
+
+resource "aws_instance" "pathnex" {
+  for_each = local.ec2_instances
+
+  ami           = "REPLACE_WITH_CURRENT_REGION_AMI"
+  instance_type = each.value.instance_type
+  key_name      = each.value.key_name
+
+  subnet_id              = "REPLACE_WITH_SUBNET_ID"
+  vpc_security_group_ids = ["REPLACE_WITH_SECURITY_GROUP_ID"]
+
+  root_block_device {
+    volume_size = 10
+    volume_type = "gp3"
+  }
+
+  tags = {
+    Name  = "pathnex-${each.key}"
+    Batch = "DevOps"
+    Month = "December"
+  }
+
+  lifecycle {
+    ignore_changes        = [root_block_device, instance_type]
+    create_before_destroy = true
+  }
+}
+
+Example output:
+
+output "ec2_public_ips" {
+  value = {
+    for name, instance in aws_instance.pathnex :
+    name => instance.public_ip
+  }
+}
+
+Practice:
+- Understand for_each and each.value.
+- Understand gp3 root block storage.
+- Understand lifecycle ignore_changes.
+- Understand create_before_destroy.
+- Understand how output values are displayed.
+
+14. Terraform version management
+tfswitch examples:
+tfswitch
+tfswitch 1.5.7
+tfswitch -l
+tfswitch -u
+
+tfenv examples:
+tfenv install 1.5.7
+echo "1.5.7" > .terraform-version
+
+Understand:
+- tfswitch and tfenv manage Terraform CLI versions.
+- Use one version manager to avoid PATH conflicts.
+- required_version sets compatible CLI versions.
+- .terraform.lock.hcl records provider selections.
+- Pin versions for predictable team workflows.
+
+15. Git and project hygiene
+Recommended .gitignore entries:
+
+.terraform/
+*.tfstate
+*.tfstate.*
+
+Do not commit secrets. Commit .terraform.lock.hcl. Commit terraform.tfvars only when it contains no secrets and the project intentionally tracks it.
+
+REVISION QUESTIONS
+
+1. What is Terraform and what does IaC mean?
+2. What is HCL used for?
+3. What is the difference between a provider and a resource?
+4. What is a Terraform module?
+5. What happens during terraform init?
+6. What is the difference between validate and plan?
+7. What do +, ~, - and -/+ mean in a plan?
+8. What is Terraform state?
+9. Why should state files not be edited manually?
+10. What is Terraform drift?
+11. What does terraform plan -refresh-only do?
+12. What is .terraform.lock.hcl used for?
+13. What is the difference between tfswitch and tfenv?
+14. Why should credentials not be hardcoded?
+15. Why does Terraform read all .tf files in a directory together?
+16. What is for_each?
+17. What does ignore_changes do?
+18. What does create_before_destroy do?
+
+SAFETY REMINDERS
+- Use a current AMI for the selected AWS region.
+- Replace example subnet and security group IDs with valid values.
+- Review terraform plan before applying.
+- AWS resources may incur charges.
+- Destroy only practice resources that you have confirmed are safe to remove.
+- Never run destroy against shared or production infrastructure without authorization.
+- Never commit credentials, secrets or real state files.

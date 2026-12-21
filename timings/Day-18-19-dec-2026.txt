@@ -1,0 +1,80 @@
+PATHNEX - LEARNING TIMINGS
+Date: 18-19 December 2026
+Topic: Terraform Fundamentals, AWS, EKS, State and Drift
+
+Repository location:
+D:\pathnex\Dec2026_297_Pathnex\timings\Day-18-19-dec-2026.txt
+
+NOTE:
+The durations below are suggested study-time allocations based on the supplied notes. They are not verified actual attendance or time-tracking records. Replace them with actual timings if you recorded different durations.
+
+DAY 1 - 18 DECEMBER 2026
+
+1. Introduction to Terraform, IaC and HCL - 45 minutes
+   Terraform purpose, declarative syntax, IaC benefits, HCL, providers, resources, modules and state.
+
+2. State, drift and plan output - 45 minutes
+   Desired code, state and real infrastructure; refresh and plan; add, change, destroy and replace symbols; remote state.
+
+3. Hut analogy and Terraform architecture - 30 minutes
+   Resource type, local name, arguments, nested blocks, Terraform Core, Registry, providers and modules.
+
+4. Terraform installation and AWS provider setup - 45 minutes
+   Installation, version check, AWS provider, AWS CLI credentials and aws sts get-caller-identity.
+
+5. Terraform version management - 30 minutes
+   tfswitch, tfenv, .terraform-version, required_version, provider lock file and PGP signature verification issue.
+
+6. Writing configuration and initialization - 45 minutes
+   provider block, aws_instance resource, AMI, instance type and terraform init.
+
+DAY 1 SUGGESTED TOTAL: 4 HOURS
+
+DAY 2 - 19 DECEMBER 2026
+
+7. Terraform commands and workflow - 45 minutes
+   fmt, init, validate, plan, apply, destroy, saved plan and refresh-only options.
+
+8. Real EKS Terraform project structure - 60 minutes
+   provider.tf, variables.tf, terraform.tfvars, eks.tf, node_group.tf, iam.tf, addons.tf, cluster_autoscaler.tf, imports.tf, backend.tf and YAML manifests.
+
+9. State file practical demonstration - 45 minutes
+   Empty state, state version, serial, lineage, resources, outputs and risks of state replacement.
+
+10. Terraform drift - 45 minutes
+    Drift causes, terraform plan, plan -refresh-only, apply -refresh-only and state synchronization.
+
+11. validate and fmt practical demo - 30 minutes
+    Unsupported block type, unsupported argument, missing block or argument, brace correction and formatting.
+
+12. Variables, outputs and EC2 example - 45 minutes
+    Variables, var references, outputs, for_each, each.value, gp3, ignore_changes and create_before_destroy.
+
+13. Revision and project safety - 15 minutes
+    Review key concepts, Git ignore rules, credentials, state protection and AWS cost awareness.
+
+DAY 2 SUGGESTED TOTAL: 5 HOURS 45 MINUTES
+
+SUMMARY
+
+18 December 2026: 4 hours (suggested)
+19 December 2026: 5 hours 45 minutes (suggested)
+
+TOTAL SUGGESTED LEARNING TIME: 9 HOURS 45 MINUTES
+
+MAIN TOPICS COVERED
+- Terraform and Infrastructure as Code
+- HCL syntax
+- Providers, resources and modules
+- Terraform Registry
+- Installation and version management
+- Terraform commands
+- AWS EC2 configuration
+- EKS Terraform project structure
+- State file and state management
+- Terraform drift
+- validate and fmt
+- Variables and outputs
+- for_each and lifecycle rules
+
+Update the suggested durations with your actual session timings before treating this as a completed time log.
