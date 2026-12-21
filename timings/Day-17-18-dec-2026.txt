@@ -1,0 +1,100 @@
+7DAY 17 - TIMINGS
+Date: 18 December 2026
+Topic: Argo CD, GitOps, Helm Charts, Kubernetes Deployment, EKS and Monitoring
+
+Note:
+The durations below are suggested study-time allocations based on the topics
+covered in the Day-17 notes and screenshots. They are estimates, not recorded
+actual study times. Update them with your actual timings if you tracked them.
+
+1. GitOps and Argo CD Fundamentals - 1 hour
+   - Git as the source of truth
+   - What is Argo CD and why it is used
+   - GitOps workflow and deployment flow
+   - Manual Sync, Automatic Sync and OutOfSync
+
+2. Kubernetes YAML, Helm Charts and Argo CD Applications - 45 minutes
+   - Kubernetes YAML resources
+   - Helm charts and values
+   - Argo CD Application source and destination
+   - Multiple applications and target clusters
+
+3. Argo CD Architecture and Core Components - 45 minutes
+   - API Server
+   - Repository Server
+   - Application Controller
+   - Kubernetes API Server and etcd
+   - Desired state versus live state
+   - Application health and sync status
+
+4. EKS, Terraform and kubectl Setup - 1 hour
+   - EKS cluster and worker nodes
+   - Terraform apply output review
+   - Install kubectl on EC2/Bastion host
+   - Configure kubeconfig and connect kubectl to EKS
+   - Inspect nodes and kube-system pods
+
+5. AWS CLI, IAM Roles and EKS Authentication - 1 hour 30 minutes
+   - AWS CLI profiles and credentials
+   - EC2 IAM role and instance profile
+   - IAM role versus instance profile
+   - EKS authentication modes
+   - Unauthorized errors and access verification
+   - Safe credential and permission troubleshooting
+
+6. EKS Networking, Security Groups and Node Troubleshooting - 1 hour
+   - EKS API endpoint access
+   - Public and private endpoint access
+   - Security groups and inbound rules
+   - Worker-node scaling and Too Many Pods scheduling error
+   - NodePort, ClusterIP and LoadBalancer
+   - Verify node IP addresses and services
+
+7. Argo CD Installation, Web UI and Access - 1 hour
+   - Install and expose Argo CD
+   - Check Argo CD namespace services
+   - Change Argo CD server service to NodePort
+   - Access the Web UI
+   - Password management
+   - Review security before exposing NodePort access
+
+8. Create an Argo CD Application and Deploy Apache Tomcat - 45 minutes
+   - Repository URL, target revision and path
+   - Application name and project
+   - Destination cluster and namespace
+   - Manual synchronization
+   - Verify Pods, Deployments and Services in Kubernetes
+
+9. Grafana Namespace and Service Practical - 30 minutes
+   - Create namespace using kubectl
+   - Understand kubens versus kubectl
+   - Check Grafana Pods and readiness
+   - Check NodePort service and port
+   - Review access requirements
+
+10. Revision and Interview Practice - 45 minutes
+    - Explain GitOps and Argo CD architecture
+    - Explain desired state, live state and synchronization
+    - Explain IAM role and instance profile
+    - Practise EKS and kubectl troubleshooting commands
+    - Explain the Tomcat deployment workflow
+
+TOTAL SUGGESTED STUDY TIME: 9 HOURS
+
+PRACTICAL COMMANDS TO REVISE
+
+kubectl get nodes -o wide
+kubectl get pods -A
+kubectl get svc -n argocd
+kubectl get pods -n tomcat
+kubectl get svc -n tomcat
+kubectl get deployments -n tomcat
+kubectl create ns pathnex-grafana-monitoring
+kubectl get pods -n pathnex-grafana-monitoring
+kubectl get svc -n pathnex-grafana-monitoring
+kubens pathnex-grafana-monitoring
+
+END OF DAY 17 TIMINGS
+
+
+
