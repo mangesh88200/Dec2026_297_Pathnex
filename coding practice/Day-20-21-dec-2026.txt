@@ -1,0 +1,876 @@
+============================================================
+DAY-20 | 21-DEC-2026
+TERRAFORM CODING AND HANDS-ON PRACTICE
+============================================================
+
+Topic:
+Terraform Remote State, Lifecycle, Drift,
+Import, AWS EC2, EBS and State Management
+
+============================================================
+1. TERRAFORM BASIC WORKFLOW
+============================================================
+
+Commands:
+
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+
+Explanation:
+
+terraform init
+- Initializes Terraform working directory
+- Downloads providers and modules
+- Initializes configured backend
+
+terraform fmt
+- Formats Terraform configuration
+
+terraform validate
+- Validates Terraform configuration
+
+terraform plan
+- Previews infrastructure changes
+
+terraform apply
+- Applies approved infrastructure changes
+
+
+============================================================
+2. TERRAFORM AWS PROVIDER CONFIGURATION
+============================================================
+
+Example:
+
+provider "aws" {
+  region = "ap-south-1"
+}
+
+Explanation:
+
+provider "aws"
+- Configures AWS provider
+
+region
+- Specifies AWS Region
+
+ap-south-1
+- AWS Mumbai Region
+
+
+============================================================
+3. TERRAFORM AWS EC2 CONFIGURATION
+============================================================
+
+File: Ec2_Creation.tf
+
+Example from practical session:
+
+provider "aws" {
+  region = "ap-south-1"
+}
+
+resource "aws_instance" "pathnex" {
+
+  ami                    = "ami-090d68841c2a28756"
+  instance_type          = "t3.micro"
+  count                  = 1
+  key_name               = "Pathnex.pem"
+  subnet_id              = "subnet-036e80f1443e50c12"
+  vpc_security_group_ids = ["sg-0d257e9dec69dbffd"]
+
+  root_block_device {
+    volume_size = 10
+    volume_type = "gp3"
+  }
+
+  tags = {
+    Name = "pathnex-hello"
+  }
+}
+
+Note:
+This is a learning reference based on the shared
+configuration. Validate all AWS identifiers and
+the actual EC2 key pair name before using it.
+
+Commands:
+
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+
+Review the plan before terraform apply.
+
+
+============================================================
+4. TERRAFORM REMOTE STATE
+============================================================
+
+Concept:
+
+Terraform state stores information about
+infrastructure managed by Terraform.
+
+Local State:
+
+terraform.tfstate
+
+Remote State:
+
+AWS S3 Bucket
+
+Advantages:
+
+- Shared Terraform state
+- Centralized state storage
+- State locking support
+- Better team collaboration
+- Secure state management
+
+
+============================================================
+5. AWS S3 BACKEND CONFIGURATION
+============================================================
+
+File: backend.tf
+
+terraform {
+  backend "s3" {
+    bucket       = "pathnex-dec"
+    key          = "batch/dec/terraform/pathnex/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+
+Explanation:
+
+bucket
+- S3 Bucket Name
+
+key
+- Path of Terraform State File
+
+region
+- AWS Region
+
+encrypt
+- Enables encryption at rest
+
+use_lockfile
+- Enables S3 Native State Locking
+
+
+============================================================
+6. AWS S3 CLI COMMANDS
+============================================================
+
+Check AWS Account:
+
+aws sts get-caller-identity
+
+List S3 Buckets:
+
+aws s3 ls
+
+Check Pathnex Buckets in WSL/Linux:
+
+aws s3 ls | grep pathnex
+
+Create S3 Bucket:
+
+aws s3api create-bucket \
+--bucket <unique-bucket-name> \
+--region ap-south-1 \
+--create-bucket-configuration LocationConstraint=ap-south-1
+
+Enable Bucket Versioning:
+
+aws s3api put-bucket-versioning \
+--bucket pathnex-dec \
+--versioning-configuration Status=Enabled
+
+Note:
+Do not recreate an S3 bucket that already exists.
+
+
+============================================================
+7. TERRAFORM BACKEND INITIALIZATION
+============================================================
+
+Commands:
+
+terraform init
+
+terraform init -reconfigure
+
+terraform init -migrate-state
+
+terraform init -upgrade
+
+Explanation:
+
+terraform init
+- Initialize Terraform
+
+terraform init -reconfigure
+- Reconfigure backend without automatic state migration
+
+terraform init -migrate-state
+- Migrate existing state to another backend
+
+terraform init -upgrade
+- Upgrade providers and modules within constraints
+
+Important:
+Choose -migrate-state when moving existing state.
+Do not use -reconfigure as a substitute for migration.
+
+
+============================================================
+8. TERRAFORM STATE LOCKING
+============================================================
+
+Concept:
+
+State locking prevents conflicting Terraform
+operations from modifying the same state.
+
+AWS S3 Native Locking:
+
+use_lockfile = true
+
+Older AWS Locking:
+
+DynamoDB
+
+Example DynamoDB Table:
+
+aws dynamodb create-table \
+--table-name terraform-pathnex \
+--attribute-definitions AttributeName=LockID,AttributeType=S \
+--key-schema AttributeName=LockID,KeyType=HASH \
+--billing-mode PAY_PER_REQUEST \
+--region ap-south-1
+
+Note:
+This is the older DynamoDB locking approach.
+
+Troubleshooting Commands in WSL/Linux:
+
+jobs
+
+fg
+
+ps aux | grep "[t]erraform"
+
+For a confirmed stale lock:
+
+terraform force-unlock <LOCK_ID>
+
+Important:
+Never unlock state while another Terraform
+operation is actively using it.
+
+
+============================================================
+9. TERRAFORM IMPORT
+============================================================
+
+Concept:
+
+Terraform Import adds an existing infrastructure
+resource to Terraform State.
+
+Practical EC2 Instance ID:
+
+i-0f1e5c145503897b0
+
+Resource:
+
+aws_instance.pathnex
+
+Because count = 1, resource address is:
+
+aws_instance.pathnex[0]
+
+Correct Import Command:
+
+terraform import 'aws_instance.pathnex[0]' i-0f1e5c145503897b0
+
+Commands:
+
+terraform state list
+
+terraform state show 'aws_instance.pathnex[0]'
+
+terraform plan
+
+Explanation:
+
+terraform import
+- Associates existing infrastructure with Terraform State
+
+terraform state list
+- Lists tracked resources
+
+terraform state show
+- Displays resource attributes
+
+Note:
+Avoid importing a resource that is already managed
+at the correct state address.
+
+
+============================================================
+10. TERRAFORM LIFECYCLE ARGUMENTS
+============================================================
+
+Terraform Lifecycle Arguments:
+
+1. create_before_destroy
+2. prevent_destroy
+3. ignore_changes
+4. replace_triggered_by
+
+
+============================================================
+11. CREATE_BEFORE_DESTROY
+============================================================
+
+Example:
+
+lifecycle {
+  create_before_destroy = true
+}
+
+Explanation:
+
+- Creates replacement before deleting old resource
+- Useful during server replacement
+- Can reduce downtime
+
+Important:
+
+- Additional resource costs may occur
+- Replacement might fail due to unique names
+- Zero downtime is not guaranteed
+
+
+============================================================
+12. PREVENT_DESTROY
+============================================================
+
+Example:
+
+lifecycle {
+  prevent_destroy = true
+}
+
+Explanation:
+
+- Prevents planned destruction
+- Useful for production resources
+- Protects critical infrastructure
+
+Observed Error:
+
+Error: Instance cannot be destroyed
+
+Resource aws_instance.pathnex[0]
+has lifecycle.prevent_destroy set.
+
+Reason:
+
+Terraform proposed destroying a protected resource.
+
+Important:
+Removing the resource configuration removes
+this lifecycle protection.
+
+
+============================================================
+13. IGNORE_CHANGES
+============================================================
+
+Example:
+
+lifecycle {
+  ignore_changes = [
+    tags
+  ]
+}
+
+Ignore Root EBS Volume Changes:
+
+lifecycle {
+  ignore_changes = [
+    root_block_device
+  ]
+}
+
+Ignore All Attribute Changes:
+
+lifecycle {
+  ignore_changes = all
+}
+
+Explanation:
+
+- Ignores selected attribute differences during updates
+- Useful for externally managed resource settings
+- Can hide configuration drift
+
+
+============================================================
+14. REPLACE_TRIGGERED_BY
+============================================================
+
+Example:
+
+resource "terraform_data" "ami_version" {
+  triggers_replace = var.ami_id
+}
+
+Inside an EC2 resource:
+
+lifecycle {
+  replace_triggered_by = [
+    terraform_data.ami_version
+  ]
+}
+
+Explanation:
+
+- Triggers replacement when referenced managed
+  resources have qualifying planned changes
+
+Use Cases:
+
+- Immutable Infrastructure
+- Resource Rebuild
+- Dependency-Based Replacement
+
+
+============================================================
+15. TERRAFORM DRIFT
+============================================================
+
+Concept:
+
+Terraform Drift occurs when infrastructure
+changes outside Terraform.
+
+Practical Example:
+
+Terraform Configuration:
+
+volume_size = 10
+
+AWS EBS Volume after manual modification:
+
+volume_size = 12
+
+Terraform State after refresh:
+
+volume_size = 12
+
+Explanation:
+
+- AWS infrastructure was changed manually
+- Terraform configuration still specified 10 GiB
+- Terraform state recorded the actual 12 GiB
+- ignore_changes can prevent reconciliation
+  of selected attributes
+
+
+============================================================
+16. AWS EBS VOLUME PRACTICAL
+============================================================
+
+AWS Region:
+
+ap-south-1
+
+EBS Volume ID:
+
+vol-017da7900e940220e
+
+Volume Type:
+
+gp3
+
+Original Volume Size:
+
+10 GiB
+
+Modified Volume Size:
+
+12 GiB
+
+IOPS:
+
+3000
+
+Throughput:
+
+125 MiB/s
+
+Practical:
+
+- Opened AWS EC2 Console
+- Selected EBS Volume
+- Reviewed Modify Volume
+- Increased EBS Volume Size
+- Verified Updated Terraform State
+
+Important:
+After expanding an EBS volume, the operating
+system partition and file system may also need
+extension to use the additional space.
+
+
+============================================================
+17. TERRAFORM REFRESH
+============================================================
+
+Command Studied:
+
+terraform refresh
+
+Purpose:
+
+- Reads actual infrastructure
+- Updates Terraform State
+
+Important:
+terraform refresh is deprecated.
+
+Recommended Commands:
+
+terraform plan -refresh-only
+
+terraform apply -refresh-only
+
+Explanation:
+
+terraform plan -refresh-only
+- Previews state synchronization
+
+terraform apply -refresh-only
+- Updates Terraform State after approval
+- Does not modify actual infrastructure
+
+
+============================================================
+18. TERRAFORM STATE MANAGEMENT
+============================================================
+
+Commands:
+
+terraform state list
+
+terraform state show 'aws_instance.pathnex[0]'
+
+terraform output
+
+terraform plan
+
+Observed State:
+
+aws_instance.pathnex[0]
+
+Explanation:
+
+Terraform State contains:
+
+- EC2 Instance ID
+- AMI ID
+- Instance Type
+- Public IP
+- Private IP
+- Security Group IDs
+- Subnet ID
+- EBS Volume Details
+- Resource Tags
+
+
+============================================================
+19. TERRAFORM APPLY PRACTICAL
+============================================================
+
+Command:
+
+terraform apply
+
+Observed Result 1:
+
+No changes.
+Your infrastructure matches the configuration.
+
+Apply complete!
+Resources: 0 added, 0 changed, 0 destroyed.
+
+Observed Result 2:
+
+aws_instance.pathnex[0]: Modifying...
+
+Modification complete after 32s
+
+Apply complete!
+Resources: 0 added, 1 changed, 0 destroyed.
+
+Explanation:
+
+0 added
+- No new resource created
+
+1 changed
+- Existing EC2 resource modified
+
+0 destroyed
+- No resource deleted
+
+
+============================================================
+20. TERRAFORM OUTPUT
+============================================================
+
+Output Name:
+
+ec2_public_ips
+
+Observed Output:
+
+ec2_public_ips = [
+  "13.201.29.161",
+]
+
+Example with count:
+
+output "ec2_public_ips" {
+  value = aws_instance.pathnex[*].public_ip
+}
+
+Command:
+
+terraform output
+
+
+============================================================
+21. TERRAFORM TROUBLESHOOTING
+============================================================
+
+Error 1:
+
+Backend initialization required
+
+Solution:
+
+terraform init
+
+Choose -migrate-state or -reconfigure
+according to the backend change.
+
+
+Error 2:
+
+NoSuchBucket
+
+Solution:
+
+Check S3 Bucket Name
+Check AWS Region
+Check AWS Account
+Check Backend Configuration
+
+
+Error 3:
+
+Error acquiring state lock
+
+Solution:
+
+Check running Terraform processes.
+
+jobs
+
+ps aux | grep "[t]erraform"
+
+Only force-unlock confirmed stale locks.
+
+
+Error 4:
+
+Instance cannot be destroyed
+
+Cause:
+
+prevent_destroy = true
+
+Solution:
+
+Inspect why Terraform proposes destruction.
+Correct unintended configuration changes.
+Do not disable protection simply to bypass it.
+
+
+Error 5:
+
+Deprecated Provider Version Constraint
+
+Warning:
+
+Version constraints inside provider
+configuration blocks are deprecated.
+
+Correct AWS Provider Example:
+
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 5.15"
+    }
+  }
+}
+
+Note:
+Remove unnecessary provider configurations
+only after checking project dependencies.
+
+
+============================================================
+22. TERRAFORM BEST PRACTICES
+============================================================
+
+1. Never hard-code AWS Access Keys.
+
+2. Use Remote State.
+
+3. Enable State Locking.
+
+4. Enable S3 Versioning.
+
+5. Never commit terraform.tfstate to Git.
+
+6. Use terraform fmt.
+
+7. Use terraform validate.
+
+8. Review terraform plan before apply.
+
+9. Avoid unnecessary resource destruction.
+
+10. Avoid overusing ignore_changes.
+
+11. Secure AWS credentials and state files.
+
+12. Use Terraform Variables.
+
+13. Use Git Version Control.
+
+14. Commit .terraform.lock.hcl.
+
+15. Keep Terraform code organized.
+
+
+============================================================
+23. GIT AND POWERSHELL PRACTICE
+============================================================
+
+Coding Practice File:
+
+D:\pathnex\Dec2026_297_Pathnex\coding practice\Day-20-21-dec-2026.txt
+
+Timings File:
+
+D:\pathnex\Dec2026_297_Pathnex\timings\Day-20-21-dec-2026.txt
+
+PowerShell Command:
+
+New-Item -Path "Day-20-21-dec-2026.txt" -ItemType File
+
+Navigate to Parent Directory:
+
+cd ..
+
+Navigate to Timings:
+
+cd .\timings\
+
+Git Branch Creation:
+
+git checkout -b 21-dec-2026
+
+Observed Result:
+
+Switched to a new branch '21-dec-2026'
+
+
+============================================================
+24. TERRAFORM COMMAND REFERENCE
+============================================================
+
+terraform init
+
+terraform fmt
+
+terraform validate
+
+terraform plan
+
+terraform apply
+
+terraform output
+
+terraform state list
+
+terraform state show 'aws_instance.pathnex[0]'
+
+terraform plan -refresh-only
+
+terraform apply -refresh-only
+
+terraform init -reconfigure
+
+terraform init -migrate-state
+
+terraform init -upgrade
+
+terraform import 'aws_instance.pathnex[0]' i-0f1e5c145503897b0
+
+terraform force-unlock <LOCK_ID>
+
+
+============================================================
+25. LEARNING OUTCOMES
+============================================================
+
+Topics Covered:
+
+- Terraform Workflow
+- Terraform Remote State
+- AWS S3 Backend
+- Terraform State Locking
+- Terraform Import
+- Terraform Lifecycle Arguments
+- Terraform Drift
+- Terraform Refresh
+- AWS EC2 Configuration
+- AWS EBS Volume Modification
+- Terraform State Management
+- Terraform Outputs
+- Terraform Best Practices
+- Terraform Troubleshooting
+- Git Branch Creation
+
+============================================================
+END OF DAY-20 CODING PRACTICE
+============================================================

@@ -1,0 +1,335 @@
+============================================================
+DAY-20 | 21-DEC-2026
+TERRAFORM LEARNING AND HANDS-ON PRACTICE
+============================================================
+
+Date: 21-Dec-2026
+Topic: Terraform Remote State, Lifecycle, Drift,
+       Import, State Management and Best Practices
+
+============================================================
+1. TERRAFORM WORKFLOW
+Duration: 45 Minutes
+============================================================
+
+Topics Covered:
+
+- Introduction to Terraform workflow
+- Terraform Infrastructure as Code
+- Terraform init, plan and apply
+- Desired state vs actual infrastructure
+- Terraform state file
+- Git repository and Terraform configuration
+- Terraform workflow architecture diagram
+- Understanding resource creation and modification
+
+Commands Studied:
+
+terraform init
+terraform plan
+terraform apply
+terraform state list
+
+
+============================================================
+2. TERRAFORM REMOTE STATE AND S3 BACKEND
+Duration: 1 Hour
+============================================================
+
+Topics Covered:
+
+- Terraform local state
+- Terraform remote state
+- Difference between local and remote state
+- AWS S3 backend configuration
+- Terraform backend.tf
+- S3 Bucket, Key and Region
+- Terraform state file storage
+- Shared state management
+- S3 bucket versioning
+- State encryption
+- Remote backend architecture
+
+Practical Topics:
+
+- AWS S3 bucket configuration
+- Terraform state migration
+- Terraform backend initialization
+- Viewing Terraform state in S3
+
+Commands Studied:
+
+terraform init
+terraform init -migrate-state
+terraform init -reconfigure
+
+
+============================================================
+3. TERRAFORM STATE LOCKING
+Duration: 45 Minutes
+============================================================
+
+Topics Covered:
+
+- Introduction to State Locking
+- Importance of State Locking
+- Preventing concurrent Terraform operations
+- AWS S3 Native Locking
+- use_lockfile = true
+- DynamoDB State Locking
+- LockID concept
+- Terraform Lock Errors
+- Terraform Force Unlock
+- Difference between Ctrl+C and Ctrl+Z
+
+Commands Studied:
+
+terraform force-unlock <LOCK_ID>
+jobs
+fg
+ps aux | grep "[t]erraform"
+
+
+============================================================
+4. TERRAFORM IMPORT
+Duration: 45 Minutes
+============================================================
+
+Topics Covered:
+
+- Introduction to Terraform Import
+- Importing existing AWS EC2 instances
+- Terraform resource addressing
+- Import with count argument
+- Terraform State Verification
+- Understanding imported resources
+
+Practical Topics:
+
+- Existing EC2 instance import
+- Import aws_instance.pathnex[0]
+- Verify imported resources
+- Inspect Terraform state
+
+Commands Studied:
+
+terraform import
+terraform state list
+terraform state show
+
+
+============================================================
+5. TERRAFORM LIFECYCLE ARGUMENTS
+Duration: 1 Hour
+============================================================
+
+Topics Covered:
+
+- Introduction to Lifecycle Meta-Arguments
+- create_before_destroy
+- prevent_destroy
+- ignore_changes
+- ignore_changes = all
+- replace_triggered_by
+- Resource replacement
+- Resource destruction protection
+- Ignoring external infrastructure changes
+- Terraform Lifecycle Best Practices
+
+Practical Topics:
+
+- EC2 Lifecycle Configuration
+- Preventing EC2 Instance Destruction
+- Ignoring EBS Volume Changes
+- Understanding Resource Replacement
+- Understanding Lifecycle Errors
+
+Lifecycle Arguments:
+
+create_before_destroy = true
+prevent_destroy = true
+ignore_changes = [tags]
+ignore_changes = [root_block_device]
+
+
+============================================================
+6. TERRAFORM DRIFT AND REFRESH
+Duration: 1 Hour
+============================================================
+
+Topics Covered:
+
+- Introduction to Terraform Drift
+- Desired State vs Actual Infrastructure
+- Changes made outside Terraform
+- Infrastructure Drift Detection
+- Terraform Refresh
+- Terraform Refresh-Only
+- State Synchronization
+- Terraform State vs Infrastructure
+- ignore_changes and drift
+
+Practical Topics:
+
+- AWS EBS Volume Modification
+- EBS Volume Size: 10 GiB to 12 GiB
+- Terraform State Refresh
+- Checking Actual Infrastructure
+- Terraform Plan Verification
+- Viewing Updated State in AWS S3
+
+Commands Studied:
+
+terraform plan
+terraform plan -refresh-only
+terraform apply -refresh-only
+terraform state show
+
+
+============================================================
+7. AWS EC2 AND EBS HANDS-ON PRACTICE
+Duration: 1 Hour
+============================================================
+
+Topics Covered:
+
+- Terraform AWS Provider Configuration
+- AWS EC2 Resource Configuration
+- AMI and Instance Type
+- Key Pair Configuration
+- Subnet and Security Groups
+- EC2 Root Block Device
+- AWS EBS gp3 Volume
+- EBS Volume Size Modification
+- AWS EC2 Tags
+- Terraform Output Configuration
+- EC2 Public IP Output
+
+Practical Topics:
+
+- EC2 Terraform Configuration
+- AWS EBS Volume Modification
+- Terraform Apply
+- Checking EC2 State
+- Reviewing Terraform Apply Results
+
+Observed Result:
+
+Apply complete!
+Resources: 0 added, 1 changed, 0 destroyed.
+
+
+============================================================
+8. TERRAFORM STATE MANAGEMENT
+Duration: 45 Minutes
+============================================================
+
+Topics Covered:
+
+- Terraform State File
+- Terraform State List
+- Terraform State Show
+- State Refresh
+- Terraform Output
+- Resource IDs in Terraform State
+- Understanding Terraform State JSON
+- AWS S3 State Storage
+- EC2 Resource Attributes
+- Root EBS Volume Attributes
+
+Commands Studied:
+
+terraform state list
+terraform state show
+terraform output
+terraform plan
+
+
+============================================================
+9. TERRAFORM BEST PRACTICES AND TROUBLESHOOTING
+Duration: 45 Minutes
+============================================================
+
+Topics Covered:
+
+- Terraform Best Practices
+- Securing AWS Credentials
+- Avoiding Secrets in Terraform Code
+- Managing Terraform State Securely
+- Git Version Control
+- Terraform Formatting
+- Terraform Validation
+- Terraform Provider Version Constraints
+- Required Providers Configuration
+- Backend Initialization Errors
+- NoSuchBucket Error
+- State Locking Errors
+- prevent_destroy Error
+- Deprecated Provider Version Warning
+
+Commands Studied:
+
+terraform fmt
+terraform validate
+terraform init
+terraform plan
+
+
+============================================================
+10. GIT AND DAILY LEARNING DOCUMENTATION
+Duration: 30 Minutes
+============================================================
+
+Topics Covered:
+
+- Creating Daily Learning Files
+- Creating Coding Practice File
+- Creating Timings File
+- PowerShell New-Item Command
+- Git Branch Creation
+- Git Branch Naming
+- Organizing Terraform Learning Notes
+
+Practical Commands:
+
+New-Item -Path "Day-20-21-dec-2026.txt" -ItemType File
+
+git checkout -b 21-dec-2026
+
+
+============================================================
+TOTAL STUDY DURATION
+============================================================
+
+1. Terraform Workflow                     - 45 Minutes
+2. Terraform Remote State and S3 Backend   - 1 Hour
+3. Terraform State Locking                 - 45 Minutes
+4. Terraform Import                        - 45 Minutes
+5. Terraform Lifecycle Arguments           - 1 Hour
+6. Terraform Drift and Refresh             - 1 Hour
+7. AWS EC2 and EBS Practical               - 1 Hour
+8. Terraform State Management              - 45 Minutes
+9. Terraform Best Practices                - 45 Minutes
+10. Git and Daily Documentation            - 30 Minutes
+
+------------------------------------------------------------
+Total Learning Duration: 8 Hours
+------------------------------------------------------------
+
+Learning Outcome:
+
+- Understood Terraform Remote State
+- Studied AWS S3 Backend Configuration
+- Understood Terraform State Locking
+- Practiced Terraform Import
+- Understood Terraform Lifecycle Arguments
+- Understood Terraform Drift
+- Studied Terraform Refresh
+- Practiced AWS EC2 and EBS Modification
+- Verified Terraform State
+- Studied Terraform Best Practices
+- Practiced Git Branch Creation
+
+============================================================
+END OF DAY-20 LEARNING
+============================================================
