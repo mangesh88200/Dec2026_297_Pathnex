@@ -1,0 +1,206 @@
+Day 19-20 December 2026
+Topic: Networking and IP Addressing Practice
+
+1. IPv4 Addressing Practice
+
+   IPv4 Size = 32 bits
+
+   Each Octet = 8 bits
+
+   2^8 = 256 values
+
+   IPv4 Range:
+   0.0.0.0 - 255.255.255.255
+
+
+2. Private IP Address Ranges
+
+   Class A:
+   10.0.0.0 - 10.255.255.255
+   CIDR: /8
+
+   Class B:
+   172.16.0.0 - 172.31.255.255
+   CIDR: /12
+
+   Class C:
+   192.168.0.0 - 192.168.255.255
+   CIDR: /16
+
+
+3. CIDR Calculation Practice
+
+   Formula:
+   Total IPs = 2^(32 - CIDR)
+
+   /8  = 16,777,216 IPs
+   /12 = 1,048,576 IPs
+   /15 = 131,072 IPs
+   /16 = 65,536 IPs
+   /18 = 16,384 IPs
+   /21 = 2,048 IPs
+   /24 = 256 IPs
+   /27 = 32 IPs
+   /29 = 8 IPs
+
+
+4. Subnetting Practice Example 1
+
+   IP Address:
+   172.16.3.50/27
+
+   Subnet Mask:
+   255.255.255.224
+
+   Network Address:
+   172.16.3.32
+
+   Broadcast Address:
+   172.16.3.63
+
+   First Usable IP:
+   172.16.3.33
+
+   Last Usable IP:
+   172.16.3.62
+
+   Total IPs: 32
+   Usable Hosts: 30
+
+
+5. Subnetting Practice Example 2
+
+   IP Address:
+   164.23.25.247/18
+
+   Subnet Mask:
+   255.255.192.0
+
+   Block Size:
+   256 - 192 = 64
+
+   Network Address:
+   164.23.0.0
+
+   Broadcast Address:
+   164.23.63.255
+
+   Total IPs: 16,384
+   Usable Hosts: 16,382
+
+
+6. Subnetting Practice Example 3
+
+   IP Address:
+   164.23.125.247/21
+
+   Subnet Mask:
+   255.255.248.0
+
+   Block Size:
+   256 - 248 = 8
+
+   Network Address:
+   164.23.120.0
+
+   Broadcast Address:
+   164.23.127.255
+
+   First Usable IP:
+   164.23.120.1
+
+   Last Usable IP:
+   164.23.127.254
+
+
+7. Subnetting Practice Example 4
+
+   IP Address:
+   129.233.177.110/29
+
+   Subnet Mask:
+   255.255.255.248
+
+   Block Size:
+   256 - 248 = 8
+
+   Network Address:
+   129.233.177.104
+
+   Broadcast Address:
+   129.233.177.111
+
+   First Usable IP:
+   129.233.177.105
+
+   Last Usable IP:
+   129.233.177.110
+
+   Total IPs: 8
+   Usable Hosts: 6
+
+
+8. Reserved IP Address Practice
+
+   AWS:
+   First 4 + Last 1 = 5 Reserved IPs
+
+   Azure:
+   First 4 + Last 1 = 5 Reserved IPs
+
+   GCP Primary Subnet:
+   First 2 + Last 2 = 4 Reserved IPs
+
+   Example: /24
+
+   Total IPs = 256
+
+   AWS Usable = 256 - 5 = 251
+   Azure Usable = 256 - 5 = 251
+   GCP Usable = 256 - 4 = 252
+
+
+9. Network and Broadcast Address Practice
+
+   172.16.0.0/15
+
+   Network Address:
+   172.16.0.0
+
+   Broadcast Address:
+   172.17.255.255
+
+   Total IPs:
+   131,072
+
+
+10. Networking Commands Practice (PowerShell)
+
+    ipconfig
+
+    ipconfig /all
+
+    ping 8.8.8.8
+
+    nslookup google.com
+
+    tracert google.com
+
+    route print
+
+    Test-NetConnection google.com -Port 443
+
+
+11. Git Commands
+
+    git checkout -b 20-dec-2026
+
+    git status
+
+    cd .\timings\
+
+    New-Item -Path "Day-19-20-dec-2026.txt" -ItemType File
+
+    cd ..
+
+End of Networking Practice

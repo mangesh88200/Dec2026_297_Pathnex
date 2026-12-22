@@ -1,0 +1,53 @@
+Day 19-20 December 2026
+Topic: Networking Fundamentals and IP Addressing
+
+
+1. Introduction to Computer Networking
+   - Networking fundamentals
+   - Internet and private networks
+   Duration: 30 minutes
+
+
+2. IPv4 Addressing Fundamentals
+   - IPv4 structure and 32-bit addressing
+   - IP address range: 0.0.0.0 to 255.255.255.255
+   - Binary calculations and octets
+   Duration: 1 hour
+
+3. Public IP vs Private IP
+   - Public and private IP differences
+   - Private IP address ranges
+   - Class A: 10.0.0.0/8
+   - Class B: 172.16.0.0/12
+   - Class C: 192.168.0.0/16
+   Duration: 1 hour
+
+4. CIDR Notation and Subnet Masks
+   - CIDR /8, /12, /15, /16, /18, /21, /24, /27, /29
+   - Network bits and host bits
+   - Subnet mask calculation
+   Duration: 1 hour 30 minutes
+
+5. IPv4 Subnetting Calculations
+   - Network address calculation
+   - Broadcast address calculation
+   - First and last usable IP addresses
+   - Total IP address calculation
+   - Block size calculation
+   Duration: 2 hours
+
+6. Cloud Networking and Reserved IP Addresses
+   - AWS reserved IP addresses
+   - Microsoft Azure reserved IP addresses
+   - Google Cloud reserved IP addresses
+   - Usable IP address calculations
+   Duration: 1 hour
+
+7. Networking Interview Preparation
+   - Private IP ranges
+   - CIDR calculations
+   - Subnetting examples
+   - Network and broadcast addresses
+   Duration: 1 hour
+
+Total Study Duration: 8 hours
