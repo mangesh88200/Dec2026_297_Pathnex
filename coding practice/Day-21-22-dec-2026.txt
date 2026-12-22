@@ -1,0 +1,453 @@
+Day-21-22-Dec-2026
+Topic: Terraform and Ansible Coding Practice
+================================================
+
+1. TERRAFORM BASIC COMMANDS
+----------------------------
+
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform destroy
+terraform output
+terraform state list
+terraform show
+
+Practiced:
+- Terraform initialization
+- Infrastructure provisioning
+- Terraform configuration validation
+- Viewing Terraform outputs
+
+
+2. TERRAFORM COUNT
+----------------------------
+
+resource "aws_instance" "server" {
+  count         = 3
+  ami           = var.ami_id
+  instance_type = "t3.micro"
+
+  tags = {
+    Name = "Server-${count.index}"
+  }
+}
+
+Concepts:
+- count
+- count.index
+- Multiple EC2 instances
+
+
+3. TERRAFORM FOR_EACH
+----------------------------
+
+locals {
+  instances = {
+    ec2-1 = {
+      instance_type = "t3.micro"
+    }
+
+    ec2-2 = {
+      instance_type = "t3.micro"
+    }
+
+    pathnex-3 = {
+      instance_type = "c7i-flex.large"
+    }
+  }
+}
+
+resource "aws_instance" "pathnex" {
+  for_each = local.instances
+
+  ami           = var.ami_id
+  instance_type = each.value.instance_type
+
+  tags = {
+    Name = each.key
+  }
+}
+
+Concepts:
+- for_each
+- each.key
+- each.value
+- locals
+- Multiple EC2 configurations
+
+Note:
+The resource examples require a valid AMI ID,
+AWS provider configuration and credentials.
+
+
+4. TERRAFORM OUTPUT
+----------------------------
+
+output "instance_public_ips" {
+  value = {
+    for k, instance in aws_instance.pathnex :
+    k => {
+      public_ip  = instance.public_ip
+      private_ip = instance.private_ip
+    }
+  }
+}
+
+Commands:
+
+terraform output
+terraform output instance_public_ips
+terraform output -json instance_public_ips
+
+Practiced:
+- Output blocks
+- Map iteration
+- Retrieving EC2 IP addresses
+
+
+5. TERRAFORM AWS EC2 PRACTICAL
+----------------------------
+
+terraform init
+terraform validate
+terraform plan
+terraform apply
+
+Observed Result:
+
+Apply complete!
+Resources: 3 added, 0 changed, 0 destroyed.
+
+EC2 Instances:
+- ec2-1
+- ec2-2
+- pathnex-3
+
+Practiced:
+- Creating multiple EC2 instances
+- AWS region ap-south-1
+- VPC and subnet configuration
+- Security group configuration
+- Public and private IP outputs
+
+
+6. TERRAFORM TROUBLESHOOTING
+----------------------------
+
+Error:
+Your query returned no results.
+
+Resource:
+data.aws_ami.amazon_linux
+
+Investigated:
+- AMI lookup filters
+- AWS region
+- Amazon Linux images
+- Terraform data sources
+
+Backend Error:
+Unsetting the previously set backend "s3"
+
+Commands studied:
+
+terraform init
+terraform init -reconfigure
+terraform init -migrate-state
+terraform state list
+
+Concepts:
+- Local backend
+- S3 backend
+- Terraform state
+- Backend migration
+- State file safety
+
+
+7. ANSIBLE INTRODUCTION
+----------------------------
+
+Concepts:
+- Configuration management
+- Application deployment
+- Task automation
+- Agentless architecture
+- SSH connectivity
+- Control node
+- Managed nodes
+- Idempotency
+
+
+8. ANSIBLE INVENTORY PRACTICE
+----------------------------
+
+File: hosts.ini
+
+[servers:vars]
+ansible_user=ec2-user
+ansible_ssh_private_key_file=Pathnex.pem
+ansible_python_interpreter=/usr/bin/python3
+
+[servers]
+3.7.74.119
+13.203.64.71
+3.110.146.170
+
+Concepts:
+- Static inventory
+- Inventory groups
+- Group variables
+- SSH username
+- SSH private key
+- Python interpreter
+
+Note:
+These were the IP addresses used in the study
+session. Verify current instance addresses
+before reusing the inventory.
+
+
+9. ANSIBLE PLAYBOOK PRACTICE
+----------------------------
+
+File: install_apache.yml
+
+---
+- name: Configure Web Servers
+  hosts: servers
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.package:
+        name: httpd
+        state: present
+
+    - name: Start Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Install Nginx
+      ansible.builtin.package:
+        name: nginx
+        state: present
+
+    - name: Start Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+Note:
+This is a learning example, not the exact original
+playbook. Apache and Nginx listener ports must be
+configured to avoid a port conflict.
+
+
+10. ANSIBLE COMMAND PRACTICE
+----------------------------
+
+ansible --version
+ansible-playbook --version
+
+ansible-inventory -i hosts.ini --list
+
+ansible servers -i hosts.ini -m ping
+
+ansible-playbook -i hosts.ini install_apache.yml
+
+ansible-playbook -i hosts.ini install_apache.yml --syntax-check
+
+ansible-playbook -i hosts.ini install_apache.yml --check
+
+Also studied:
+
+ansible-playbook -i 2 1
+
+Where:
+2 = Inventory file
+1 = Playbook file
+
+
+11. ANSIBLE IDEMPOTENCY
+----------------------------
+
+Example:
+
+- name: Install Nginx
+  ansible.builtin.package:
+    name: nginx
+    state: present
+
+Concepts:
+- Desired state
+- state: present
+- state: absent
+- state: started
+- state: stopped
+- Avoiding unnecessary changes
+- Package module vs command module
+- Idempotency vs gather_facts
+
+
+12. ANSIBLE PLAY RECAP
+----------------------------
+
+Statuses studied:
+
+ok
+changed
+failed
+unreachable
+skipped
+rescued
+ignored
+
+Concepts:
+- Successful task execution
+- Configuration changes
+- Failed tasks
+- SSH connectivity failures
+- Skipped tasks
+
+
+13. ANSIBLE VIRTUAL ENVIRONMENT
+----------------------------
+
+mkdir ansible-env
+cd ansible-env
+
+python3 -m venv pathnex
+
+source pathnex/bin/activate
+
+python -m pip install ansible
+
+ansible --version
+ansible-playbook --version
+
+deactivate
+
+Practiced:
+- Python virtual environments
+- Activating pathnex environment
+- Understanding command not found
+- Ansible installation commands
+
+
+14. AWS SSH PRACTICE
+----------------------------
+
+SSH command studied:
+
+ssh -i Pathnex.pem ec2-user@13.206.186.66
+
+Other commands:
+
+ls -la
+cat 2
+cat ~/.ssh/known_hosts
+chmod 400 Pathnex.pem
+exit
+
+Concepts:
+- SSH key authentication
+- EC2 remote login
+- SSH port 22
+- AWS inbound security group rules
+- Host fingerprint verification
+- known_hosts file
+
+
+15. ANSIBLE SSH TROUBLESHOOTING
+----------------------------
+
+Observed SSH Prompt:
+
+The authenticity of host cannot be established.
+
+Are you sure you want to continue connecting?
+
+Observed:
+- Two EC2 instances completed fact gathering.
+- Third EC2 instance requested SSH host verification.
+- Playbook execution was interrupted using Ctrl+C.
+
+Concepts:
+- SSH host fingerprints
+- Host key verification
+- SSH trusted hosts
+- User interrupted execution
+- Testing Ansible connectivity
+
+Security:
+Verify SSH host keys before accepting them.
+Do not disable host-key checking unnecessarily.
+
+
+16. ANSIBLE VS CHEF VS PUPPET
+----------------------------
+
+Ansible:
+- Agentless
+- YAML
+- Primarily push based
+- SSH for Linux
+
+Chef:
+- Traditional agent-based model
+- Ruby recipes
+- Primarily pull based
+
+Puppet:
+- Agent-server model
+- Puppet DSL
+- Primarily pull based
+
+
+17. ANSIBLE ROLES
+----------------------------
+
+Role Components:
+
+tasks/
+handlers/
+templates/
+files/
+vars/
+defaults/
+meta/
+
+Concept:
+Reusable automation configuration.
+
+
+================================================
+PRACTICAL LEARNING SUMMARY
+================================================
+
+- Studied Terraform provisioning.
+- Compared Terraform count and for_each.
+- Created three AWS EC2 instances.
+- Practiced Terraform outputs.
+- Investigated Terraform backend and AMI issues.
+- Studied Ansible agentless architecture.
+- Practiced Ansible inventory configuration.
+- Studied Apache and Nginx deployment.
+- Activated Python virtual environment pathnex.
+- Studied Ansible installation and verification.
+- Practiced EC2 SSH connectivity.
+- Investigated SSH host-key verification.
+- Studied Ansible idempotency and modules.
+
+Note:
+The log includes commands demonstrated or studied.
+Tasks not explicitly shown as successful should not
+be treated as completed deployments.
+================================================
