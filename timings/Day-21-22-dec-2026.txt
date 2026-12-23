@@ -1,0 +1,96 @@
+Day-21-22-Dec-2026
+Topic: Terraform and Ansible
+==========================================
+
+1. Terraform Basics and Provisioning - 45 Minutes
+   - Infrastructure as Code (IaC)
+   - Terraform provisioning
+   - Terraform vs Ansible
+   - Terraform provisioner types
+   - local-exec, remote-exec and file
+
+2. Terraform Count vs For_Each - 1 Hour
+   - Count meta-argument
+   - For_each meta-argument
+   - count.index
+   - each.key and each.value
+   - Creating multiple EC2 instances
+
+3. Terraform Configuration Files - 1 Hour
+   - provider.tf
+   - main.tf
+   - variable.tf
+   - terraform.tfvars
+   - locals.tf
+   - output.tf
+   - data.tf
+   - backend.tf
+
+4. Terraform AWS EC2 Practical - 1 Hour 30 Minutes
+   - EC2 instance provisioning
+   - Terraform plan and apply
+   - Public and private IP outputs
+   - AWS VPC and subnets
+   - Security groups
+   - Amazon Linux AMI lookup
+
+5. Terraform Troubleshooting - 45 Minutes
+   - AMI query returned no results
+   - Backend configuration changes
+   - S3 backend and local state
+   - Terraform initialization
+   - Terraform state management
+
+6. Ansible Introduction and Architecture - 1 Hour
+   - Configuration management
+   - Application deployment
+   - Task automation
+   - Agentless architecture
+   - Control node and managed nodes
+   - SSH communication
+
+7. Ansible vs Chef vs Puppet - 30 Minutes
+   - Agent-based vs agentless
+   - Push vs pull architecture
+   - Configuration management tools
+
+8. Ansible Core Components - 1 Hour
+   - Inventory
+   - Playbooks
+   - Modules
+   - Tasks
+   - Roles
+   - Handlers
+   - Gather facts
+   - Idempotency
+
+9. Ansible Playbook Practical - 1 Hour 30 Minutes
+   - Inventory configuration
+   - Apache installation
+   - Nginx installation
+   - Service management
+   - YAML configuration
+   - Playbook execution
+   - Play recap
+
+10. Ansible Virtual Environment - 45 Minutes
+    - Python virtual environment
+    - Creating pathnex environment
+    - Activating virtual environment
+    - Installing Ansible
+    - Checking Ansible version
+
+11. AWS SSH and Ansible Troubleshooting - 1 Hour
+    - EC2 SSH connectivity
+    - SSH key authentication
+    - Security group inbound rules
+    - SSH host key verification
+    - known_hosts file
+    - Ansible connectivity
+    - Playbook interruption troubleshooting
+
+==========================================
+Total Study Time: 11 Hours 45 Minutes
+==========================================
+
+Note: Timings are estimated study allocations.
