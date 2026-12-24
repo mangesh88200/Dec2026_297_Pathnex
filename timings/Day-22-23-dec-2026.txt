@@ -1,0 +1,86 @@
+Date: 22-23 December 2026
+Day: 22-23
+Topic: GitLab CI/CD Pipeline with AWS EKS and Terraform
+
+==================================================
+DAILY LEARNING AND PRACTICE TIMING
+==================================================
+
+1. Introduction to CI/CD and DevOps
+   Duration: 30 minutes
+   - Continuous Integration (CI)
+   - Continuous Delivery (CD)
+   - Continuous Deployment
+   - Difference between CI, Delivery, and Deployment
+
+2. GitLab CI/CD Pipeline Architecture
+   Duration: 1 hour
+   - GitLab repository and runners
+   - CI/CD pipeline stages and jobs
+   - Understanding .gitlab-ci.yml
+   - GitLab Container Registry
+
+3. AWS IAM and OIDC Authentication
+   Duration: 1 hour
+   - AWS IAM roles and policies
+   - GitLab OIDC authentication
+   - Temporary AWS credentials
+   - IAM trust policy configuration
+
+4. Terraform Infrastructure Management
+   Duration: 1 hour 30 minutes
+   - Terraform configuration for EKS
+   - Terraform remote state using S3
+   - Terraform plan and apply
+   - Manual approval for infrastructure changes
+   - Terraform destroy workflow
+
+5. Docker and GitLab Container Registry
+   Duration: 1 hour
+   - Docker image creation
+   - Dockerfile understanding
+   - GitLab Container Registry
+   - Image digest deployment
+   - Registry authentication
+
+6. Amazon EKS and Kubernetes
+   Duration: 1 hour 30 minutes
+   - EKS cluster architecture
+   - Managed Spot node groups
+   - Kubernetes namespaces
+   - Kubernetes pods and services
+   - NodePort configuration
+
+7. Helm Application Deployment
+   Duration: 1 hour
+   - Helm charts
+   - Helm install and upgrade
+   - Deploying Pathnex application
+   - Kubernetes deployment verification
+
+8. Prometheus, Grafana, and Alertmanager
+   Duration: 1 hour
+   - Prometheus monitoring
+   - Grafana dashboards
+   - Alertmanager
+   - Monitoring namespace
+   - Grafana NodePort access
+
+9. GitLab CI/CD Pipeline Troubleshooting
+   Duration: 30 minutes
+   - AWS OIDC authentication errors
+   - Docker image pull errors
+   - Terraform state issues
+   - Kubernetes deployment errors
+
+10. CI/CD Commands and Interview Preparation
+    Duration: 1 hour
+    - Git commands
+    - AWS CLI commands
+    - Terraform commands
+    - kubectl commands
+    - CI/CD interview questions
+
+==================================================
+TOTAL LEARNING AND PRACTICE TIME: 10 HOURS
+==================================================
