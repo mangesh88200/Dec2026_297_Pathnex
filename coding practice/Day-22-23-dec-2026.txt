@@ -1,0 +1,392 @@
+==================================================
+13. CI/CD FUNDAMENTALS
+==================================================
+
+Continuous Integration (CI):
+- Developers frequently merge code into a shared repository.
+- Automated builds and tests identify issues early.
+
+Continuous Delivery:
+- Code is automatically built, tested, and prepared
+  for production release.
+- Production deployment may require manual approval.
+
+Continuous Deployment:
+- Code is automatically deployed to production
+  after passing all required pipeline checks.
+
+CI/CD Workflow:
+
+Developer
+   |
+Git Repository
+   |
+Build
+   |
+Test
+   |
+Docker Image
+   |
+Container Registry
+   |
+DEV
+   |
+QA
+   |
+PROD
+
+
+==================================================
+14. GITLAB CI/CD COMPONENTS
+==================================================
+
+Pipeline:
+- Complete automated CI/CD workflow.
+
+Jobs:
+- Individual tasks executed by GitLab runners.
+
+Stages:
+- Logical groups of jobs.
+- Example: build, test, deploy.
+
+GitLab Runner:
+- Executes GitLab CI/CD jobs.
+
+.gitlab-ci.yml:
+- Defines GitLab CI/CD pipeline configuration.
+
+Example:
+
+stages:
+  - build
+  - test
+  - deploy
+
+build_job:
+  stage: build
+  script:
+    - echo "Building application"
+
+test_job:
+  stage: test
+  script:
+    - echo "Testing application"
+
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deploying application"
+
+
+==================================================
+15. CONTAINER REGISTRY AND DEPLOYMENT
+==================================================
+
+Container Registry:
+- Stores Docker images.
+- Allows deployment environments to pull images.
+
+Deployment Environments:
+
+DEV:
+- Development testing.
+
+QA:
+- Application validation and quality testing.
+
+PROD:
+- Production environment.
+
+Best Practice:
+- Build the Docker image once.
+- Promote the same image through DEV, QA, and PROD.
+
+
+==================================================
+16. JENKINS CI/CD PIPELINE
+==================================================
+
+Jenkins:
+- CI/CD automation server.
+
+Jenkinsfile:
+- Defines Jenkins pipeline configuration.
+
+Agent:
+- Machine or execution environment where
+  Jenkins pipeline steps execute.
+
+agent any:
+- Allows execution on any available eligible agent.
+
+Example:
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing application'
+            }
+        }
+    }
+}
+
+
+==================================================
+17. JENKINS TERRAFORM PARAMETERS
+==================================================
+
+parameters {
+    choice(
+        name: 'ACTION',
+        choices: ['plan', 'apply', 'destroy'],
+        description: 'Select Terraform operation'
+    )
+}
+
+ACTION:
+- Jenkins dropdown parameter.
+
+plan:
+- Preview infrastructure changes.
+
+apply:
+- Create or update infrastructure.
+
+destroy:
+- Remove Terraform-managed infrastructure.
+
+Important:
+- Require approval before applying infrastructure
+  changes or destroying resources.
+
+
+==================================================
+18. JENKINS GIT CHECKOUT
+==================================================
+
+stage('Git Checkout') {
+    steps {
+        checkout scm
+    }
+}
+
+checkout scm:
+- Checks out configured source code into
+  the Jenkins workspace.
+
+
+==================================================
+19. GITLEAKS SECRET SCANNING
+==================================================
+
+Gitleaks:
+- Security scanning tool.
+- Detects exposed passwords, API keys, and tokens.
+
+Example for compatible Gitleaks versions:
+
+gitleaks detect --source . --redact --exit-code 1
+
+Command Explanation:
+
+gitleaks detect:
+- Scan repository for exposed secrets.
+
+--source .:
+- Scan current repository.
+
+--redact:
+- Mask detected secrets in output.
+
+--exit-code 1:
+- Return exit code 1 when secrets are detected.
+
+Note:
+- Check installed Gitleaks version for supported syntax.
+
+
+==================================================
+20. JENKINS TERRAFORM PIPELINE
+==================================================
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Terraform Version') {
+            steps {
+                sh 'terraform version'
+            }
+        }
+
+        stage('Terraform Init') {
+            steps {
+                sh 'terraform init'
+            }
+        }
+
+        stage('Terraform Validate') {
+            steps {
+                sh 'terraform validate'
+            }
+        }
+
+        stage('Terraform Plan') {
+            steps {
+                sh 'terraform plan'
+            }
+        }
+    }
+}
+
+Important:
+- Terraform must be installed on the Jenkins agent.
+- Configure AWS authentication securely.
+- Verify remote state configuration.
+- Review plans before infrastructure changes.
+
+
+==================================================
+21. GITHUB ACTIONS CI/CD
+==================================================
+
+GitHub Actions:
+- Automates building, testing, and deployment.
+
+Workflow Configuration:
+
+.github/workflows/eks.yml
+
+Important Components:
+
+Workflow:
+- Complete automated process.
+
+Jobs:
+- Tasks executed within a workflow.
+
+Steps:
+- Individual commands or actions.
+
+Runner:
+- Machine executing workflow jobs.
+
+Example:
+
+name: Pathnex CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: python -m unittest discover -s pathnex -v
+
+      - run: helm lint deploy/pathnex
+
+Note:
+- Helm must be available on the runner.
+- This example illustrates CI testing.
+
+
+==================================================
+22. GITHUB ACTIONS ENVIRONMENT VARIABLES
+==================================================
+
+AWS_REGION:
+- AWS deployment region.
+
+AWS_ROLE_ARN:
+- AWS IAM role used for authentication.
+
+TF_STATE_BUCKET:
+- Terraform remote state bucket.
+
+TF_STATE_REGION:
+- Terraform backend region.
+
+TF_IN_AUTOMATION:
+- Indicates Terraform automation execution.
+
+TF_INPUT:
+- Disables interactive Terraform input.
+
+EKS_CLUSTER_NAME:
+- AWS EKS cluster name.
+
+PATHNEX_NAMESPACE:
+- Kubernetes application namespace.
+
+PATHNEX_MONITORING_NAMESPACE:
+- Monitoring namespace.
+
+
+==================================================
+23. GITLAB VS GITHUB ACTIONS
+==================================================
+
+GitLab CI/CD:
+- Configuration: .gitlab-ci.yml
+- Execution: GitLab Runner
+- Pipeline
+- Merge Request
+- GitLab Container Registry
+- CI/CD Variables
+- Manual Jobs
+- GitLab OIDC
+
+GitHub Actions:
+- Configuration: .github/workflows/*.yml
+- Execution: GitHub Runner
+- Workflow
+- Pull Request
+- GitHub Container Registry
+- Actions Secrets and Variables
+- Workflow Dispatch
+- Environment Approval
+- GitHub OIDC
+
+
+==================================================
+24. ADDITIONAL KEY CONCEPTS LEARNED
+==================================================
+
+1. Jenkins Declarative Pipeline
+2. Jenkins Agents
+3. Jenkinsfile
+4. Jenkins Pipeline Parameters
+5. Jenkins Git Checkout
+6. Jenkins Terraform Integration
+7. Gitleaks Secret Scanning
+8. GitHub Actions Workflows
+9. GitHub Actions Jobs
+10. GitHub Actions Runners
+11. GitHub Actions Environment Variables
+12. GitLab vs GitHub Actions
+13. Container Registry Image Promotion
+14. DEV, QA, PROD Deployment Flow
+
+==================================================
+END OF ADDITIONAL CODING PRACTICE
+==================================================
