@@ -1,0 +1,335 @@
+Date: 22-23 December 2026
+Topic: End-to-End GitLab CI/CD with Terraform and AWS EKS
+
+==================================================
+1. GIT AND GITLAB COMMANDS
+==================================================
+
+git status
+- Check the current Git repository status.
+
+git branch
+- Display local Git branches.
+
+git checkout main
+- Switch to the main branch.
+
+git add .
+- Stage project changes.
+
+git commit -m "Add Pathnex EKS deployment pipeline"
+- Commit project changes.
+
+git remote -v
+- Display configured remote repositories.
+
+git push -u origin main
+- Push the main branch to GitLab.
+
+ssh -T git@gitlab.com
+- Verify GitLab SSH authentication.
+
+
+==================================================
+2. PYTHON APPLICATION TESTING
+==================================================
+
+python3 -m unittest discover -s pathnex -v
+
+- Execute Python unit tests.
+
+python3 pathnex/server.py
+
+- Start the Pathnex application locally.
+
+curl -fsS http://localhost:8080/
+
+- Verify the application HTTP endpoint.
+
+
+==================================================
+3. DOCKER COMMANDS
+==================================================
+
+docker --version
+- Check Docker installation.
+
+docker build -t pathnex:local pathnex
+
+- Build the Pathnex Docker image.
+
+docker images
+- Display available Docker images.
+
+docker run -d -p 8080:8080 --name pathnex-app pathnex:local
+
+- Run the Pathnex container.
+
+docker ps
+- Display running containers.
+
+docker logs pathnex-app
+- Check application container logs.
+
+docker stop pathnex-app
+- Stop the application container.
+
+docker rm pathnex-app
+- Remove the stopped container.
+
+
+==================================================
+4. AWS CLI COMMANDS
+==================================================
+
+aws --version
+- Verify AWS CLI installation.
+
+aws sts get-caller-identity
+- Display the authenticated AWS identity.
+
+aws eks list-clusters --region ap-south-1
+- List EKS clusters in Mumbai.
+
+aws eks describe-cluster \
+  --region ap-south-1 \
+  --name pathnex-gitlab-staging
+
+- Display EKS cluster information.
+
+aws eks update-kubeconfig \
+  --region ap-south-1 \
+  --name pathnex-gitlab-staging
+
+- Configure local kubectl access.
+
+
+==================================================
+5. TERRAFORM COMMANDS
+==================================================
+
+terraform version
+- Display Terraform version.
+
+terraform init
+- Initialize Terraform using configured backend settings.
+
+terraform fmt
+- Format Terraform configuration files.
+
+terraform validate
+- Validate Terraform configuration.
+
+terraform plan
+- Preview infrastructure changes.
+
+terraform apply
+- Apply infrastructure changes after review.
+
+terraform state list
+- Display Terraform-managed resources.
+
+terraform plan -destroy
+- Preview infrastructure destruction.
+
+IMPORTANT:
+Use the same S3 state bucket, region, and key as
+the GitLab CI/CD pipeline.
+
+Do not run terraform apply or terraform destroy
+against the staging infrastructure without reviewing
+the plan and confirming the intended resources.
+
+
+==================================================
+6. KUBERNETES COMMANDS
+==================================================
+
+kubectl cluster-info
+- Display Kubernetes cluster information.
+
+kubectl get nodes
+- Display Kubernetes worker nodes.
+
+kubectl get namespaces
+- List Kubernetes namespaces.
+
+kubectl get pods -n pathnex
+- Display Pathnex application pods.
+
+kubectl get pods -n pathnex-monitoring
+- Display monitoring pods.
+
+kubectl get deployments -n pathnex
+- Display application deployments.
+
+kubectl get svc -n pathnex
+- Display application services.
+
+kubectl get svc -n pathnex-monitoring
+- Display monitoring services.
+
+kubectl describe pods -n pathnex
+- Display detailed pod information.
+
+kubectl get events -n pathnex
+- Check application namespace events.
+
+
+==================================================
+7. HELM COMMANDS
+==================================================
+
+helm version
+- Verify Helm installation.
+
+helm lint deploy/pathnex
+- Validate the Pathnex Helm chart.
+
+helm list -n pathnex
+- Display Pathnex Helm releases.
+
+helm list -n pathnex-monitoring
+- Display monitoring Helm releases.
+
+helm status pathnex -n pathnex
+- Check Pathnex release status.
+
+helm status pathnex-monitoring -n pathnex-monitoring
+- Check monitoring release status.
+
+
+==================================================
+8. GITLAB CI/CD PIPELINE JOBS
+==================================================
+
+pathnex:aws_identity
+- Verify AWS identity using OIDC.
+
+pathnex:test
+- Execute application tests.
+
+pathnex:build
+- Build and publish the Docker image.
+
+pathnex:terraform_plan
+- Generate Terraform infrastructure plan.
+
+pathnex:terraform_review
+- Review infrastructure changes.
+
+pathnex:terraform_finalize
+- Continue after Terraform approval.
+
+pathnex:deploy_staging
+- Deploy the application to EKS using Helm.
+
+pathnex:deploy_monitoring
+- Install Prometheus, Grafana, and Alertmanager.
+
+pathnex:expose_pathnex
+- Configure application NodePort access.
+
+pathnex:expose_grafana
+- Configure Grafana NodePort access.
+
+pathnex:destroy_lab
+- Start the optional lab cleanup pipeline.
+
+
+==================================================
+9. APPLICATION AND MONITORING VERIFICATION
+==================================================
+
+kubectl -n pathnex get svc pathnex
+
+- Verify Pathnex application service.
+
+kubectl -n pathnex-monitoring get svc pathnex-grafana-nodeport
+
+- Verify Grafana NodePort service.
+
+Pathnex Application:
+http://<reachable-node-ip>:30081/
+
+Grafana:
+http://<reachable-node-ip>:30080/
+
+Note:
+Access depends on network connectivity and allowed
+security-group source CIDR ranges.
+
+
+==================================================
+10. GRAFANA PASSWORD VERIFICATION
+==================================================
+
+Run with an authorized Kubernetes identity:
+
+kubectl -n pathnex-monitoring get secret pathnex-monitoring-grafana \
+  -o jsonpath='{.data.admin-password}' | base64 -d
+
+echo
+
+- Retrieve the initial Grafana admin password.
+
+
+==================================================
+11. CI/CD TROUBLESHOOTING
+==================================================
+
+Problem: AWS OIDC authentication failed.
+Solution:
+- Verify AWS_ROLE_ARN.
+- Check IAM trust policy.
+- Verify GitLab project path.
+- Verify protected main branch.
+
+Problem: Docker image pull failed.
+Solution:
+- Verify PATHNEX_REGISTRY_USER.
+- Verify PATHNEX_REGISTRY_TOKEN.
+- Check read_registry permission.
+
+Problem: Terraform wants to recreate EKS.
+Solution:
+- Verify S3 backend configuration.
+- Verify Terraform state key.
+- Verify AWS region.
+- Verify EKS cluster name.
+- Do not approve unexpected replacement.
+
+Problem: Kubernetes pods are not running.
+Solution:
+- Check pod status.
+- Inspect pod events.
+- Check application logs.
+- Verify container image access.
+
+
+==================================================
+12. KEY CONCEPTS LEARNED
+==================================================
+
+1. Continuous Integration
+2. Continuous Delivery
+3. Continuous Deployment
+4. GitLab CI/CD pipelines
+5. GitLab-hosted runners
+6. AWS IAM OIDC authentication
+7. Terraform infrastructure provisioning
+8. Terraform S3 remote state
+9. Docker containerization
+10. GitLab Container Registry
+11. Amazon EKS
+12. Kubernetes deployments
+13. Kubernetes NodePort services
+14. Helm charts
+15. Prometheus monitoring
+16. Grafana dashboards
+17. Alertmanager
+18. Infrastructure cleanup
+
+==================================================
+END OF CODING PRACTICE
+==================================================

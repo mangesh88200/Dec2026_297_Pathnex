@@ -1,0 +1,163 @@
+=========================================================
+DAY 23-24 DECEMBER 2026
+DEVOPS MONITORING AND OBSERVABILITY
+=========================================================
+
+DATE: 23-24 December 2026
+
+TOPIC 1:
+Introduction to Monitoring and Observability
+Time: 30 Minutes
+
+- Monitoring in DevOps
+- Importance of monitoring
+- Production monitoring concepts
+
+
+TOPIC 2:
+Monitoring vs Logging vs Tracing
+Time: 30 Minutes
+
+- Monitoring concepts
+- Logging concepts
+- Distributed tracing
+- Metrics, logs, and traces
+
+
+TOPIC 3:
+Infrastructure Monitoring
+Time: 30 Minutes
+
+- Linux server monitoring
+- AWS EC2 monitoring
+- CPU, memory, and disk monitoring
+
+
+TOPIC 4:
+Application Performance Monitoring
+Time: 30 Minutes
+
+- APM fundamentals
+- Application response time
+- Error rate and latency
+- Application troubleshooting
+
+
+TOPIC 5:
+Prometheus Architecture
+Time: 1 Hour
+
+- Introduction to Prometheus
+- Prometheus architecture
+- Prometheus Server
+- Time-series database
+- Service discovery
+
+
+TOPIC 6:
+Prometheus Installation and Configuration
+Time: 1 Hour
+
+- Prometheus installation
+- Docker-based Prometheus setup
+- prometheus.yml configuration
+- Scrape configuration
+
+
+TOPIC 7:
+Prometheus Exporters and Node Exporter
+Time: 1 Hour
+
+- Exporters overview
+- Node Exporter
+- Linux server metrics
+- CPU and memory monitoring
+
+
+TOPIC 8:
+PromQL and Grafana
+Time: 1 Hour
+
+- Introduction to PromQL
+- Prometheus queries
+- Grafana introduction
+- Monitoring dashboards
+
+
+TOPIC 9:
+Centralized Logging and ELK Stack
+Time: 1 Hour
+
+- Centralized logging architecture
+- Elasticsearch
+- Logstash
+- Kibana
+- Log troubleshooting
+
+
+TOPIC 10:
+Grafana Loki and Alertmanager
+Time: 1 Hour
+
+- Loki architecture
+- Log aggregation
+- Alertmanager
+- Alert routing and notifications
+
+
+TOPIC 11:
+Docker and Kubernetes Monitoring
+Time: 1 Hour
+
+- Docker container monitoring
+- Kubernetes node monitoring
+- Kubernetes pod monitoring
+- kubectl monitoring commands
+
+
+TOPIC 12:
+Datadog Monitoring
+Time: 1 Hour
+
+- Datadog introduction
+- Datadog Agent
+- Infrastructure monitoring
+- Application monitoring
+- Monitoring dashboards
+
+
+TOPIC 13:
+DevOps Interview Preparation
+Time: 30 Minutes
+
+- Monitoring interview questions
+- Prometheus architecture questions
+- Grafana questions
+- Datadog questions
+
+
+=========================================================
+TOTAL SUGGESTED STUDY TIME: 10 Hours 30 Minutes
+=========================================================
+
+TOPICS COVERED:
+
+1. Monitoring and Observability
+2. Monitoring vs Logging vs Tracing
+3. Infrastructure Monitoring
+4. Application Performance Monitoring
+5. Prometheus
+6. Prometheus Exporters
+7. Node Exporter
+8. PromQL
+9. Grafana
+10. ELK Stack
+11. Grafana Loki
+12. Alertmanager
+13. Docker Monitoring
+14. Kubernetes Monitoring
+15. Datadog
+
+=========================================================
+END OF TIMING NOTES
+=========================================================
