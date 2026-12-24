@@ -1,86 +1,257 @@
 Date: 22-23 December 2026
-Day: 22-23
-Topic: GitLab CI/CD Pipeline with AWS EKS and Terraform
+Topic: End-to-End CI/CD with GitLab, Jenkins,
+GitHub Actions, Terraform and AWS EKS
 
 ==================================================
 DAILY LEARNING AND PRACTICE TIMING
 ==================================================
 
-1. Introduction to CI/CD and DevOps
-   Duration: 30 minutes
-   - Continuous Integration (CI)
-   - Continuous Delivery (CD)
-   - Continuous Deployment
-   - Difference between CI, Delivery, and Deployment
+1. CI/CD Fundamentals
+Time: 30 min
 
-2. GitLab CI/CD Pipeline Architecture
-   Duration: 1 hour
-   - GitLab repository and runners
-   - CI/CD pipeline stages and jobs
-   - Understanding .gitlab-ci.yml
-   - GitLab Container Registry
+- Continuous Integration (CI)
+- Continuous Delivery (CD)
+- Continuous Deployment
+- CI/CD workflow and deployment lifecycle
 
-3. AWS IAM and OIDC Authentication
-   Duration: 1 hour
-   - AWS IAM roles and policies
-   - GitLab OIDC authentication
-   - Temporary AWS credentials
-   - IAM trust policy configuration
 
-4. Terraform Infrastructure Management
-   Duration: 1 hour 30 minutes
-   - Terraform configuration for EKS
-   - Terraform remote state using S3
-   - Terraform plan and apply
-   - Manual approval for infrastructure changes
-   - Terraform destroy workflow
+2. GitLab CI/CD Concepts
+Time: 1 hr
 
-5. Docker and GitLab Container Registry
-   Duration: 1 hour
-   - Docker image creation
-   - Dockerfile understanding
-   - GitLab Container Registry
-   - Image digest deployment
-   - Registry authentication
+- Introduction to GitLab CI/CD
+- GitLab pipelines
+- Jobs and stages
+- GitLab runners
+- .gitlab-ci.yml configuration
+- Pipeline execution flow
 
-6. Amazon EKS and Kubernetes
-   Duration: 1 hour 30 minutes
-   - EKS cluster architecture
-   - Managed Spot node groups
-   - Kubernetes namespaces
-   - Kubernetes pods and services
-   - NodePort configuration
 
-7. Helm Application Deployment
-   Duration: 1 hour
-   - Helm charts
-   - Helm install and upgrade
-   - Deploying Pathnex application
-   - Kubernetes deployment verification
+3. Git and GitLab Commands
+Time: 45 min
 
-8. Prometheus, Grafana, and Alertmanager
-   Duration: 1 hour
-   - Prometheus monitoring
-   - Grafana dashboards
-   - Alertmanager
-   - Monitoring namespace
-   - Grafana NodePort access
+- Git repository status
+- Git branches and checkout
+- Git add and commit
+- Git remote configuration
+- Git push
+- GitLab SSH authentication
 
-9. GitLab CI/CD Pipeline Troubleshooting
-   Duration: 30 minutes
-   - AWS OIDC authentication errors
-   - Docker image pull errors
-   - Terraform state issues
-   - Kubernetes deployment errors
 
-10. CI/CD Commands and Interview Preparation
-    Duration: 1 hour
-    - Git commands
-    - AWS CLI commands
-    - Terraform commands
-    - kubectl commands
-    - CI/CD interview questions
+4. Python Application Testing
+Time: 30 min
+
+- Python unit testing
+- Running the Pathnex application
+- HTTP endpoint verification
+- Application testing in CI/CD
+
+
+5. Docker and Container Registry
+Time: 1 hr
+
+- Docker image building
+- Docker container execution
+- Docker logs and troubleshooting
+- GitLab Container Registry
+- DEV, QA and PROD environments
+- Docker image promotion
+
+
+6. Jenkins CI/CD Pipeline
+Time: 1 hr
+
+- Jenkins architecture
+- Jenkinsfile
+- Jenkins agents
+- agent any
+- Jenkins pipeline stages
+- Jenkins Git checkout
+- Jenkins pipeline parameters
+
+
+7. Jenkins Security and Terraform Integration
+Time: 1 hr
+
+- Gitleaks secret scanning
+- Jenkins Terraform parameters
+- Terraform version verification
+- Terraform initialization
+- Terraform validation
+- Terraform plan stage
+
+
+8. AWS CLI and IAM OIDC
+Time: 45 min
+
+- AWS CLI configuration
+- AWS identity verification
+- AWS IAM roles
+- OIDC authentication
+- AWS EKS cluster verification
+- AWS Mumbai region
+
+
+9. Terraform Infrastructure Management
+Time: 1 hr 30 min
+
+- Terraform init
+- Terraform fmt
+- Terraform validate
+- Terraform plan
+- Terraform apply
+- Terraform remote state
+- Terraform state list
+- Terraform destroy planning
+- Infrastructure approval process
+
+
+10. Kubernetes and AWS EKS
+Time: 1 hr
+
+- EKS cluster architecture
+- Kubernetes nodes
+- Namespaces
+- Pods
+- Deployments
+- Services
+- NodePort services
+- Kubernetes troubleshooting
+
+
+11. Helm Deployment
+Time: 45 min
+
+- Helm charts
+- Helm lint
+- Helm releases
+- Helm status
+- Pathnex application deployment
+- Monitoring deployment
+
+
+12. GitLab CI/CD Pipeline Jobs
+Time: 1 hr
+
+- AWS identity verification
+- Application testing
+- Docker image build
+- Terraform plan
+- Terraform review
+- Terraform approval
+- EKS application deployment
+- Monitoring deployment
+- Infrastructure cleanup
+
+
+13. GitHub Actions CI/CD
+Time: 1 hr
+
+- GitHub Actions introduction
+- Workflow configuration
+- .github/workflows/eks.yml
+- Jobs and steps
+- GitHub-hosted runners
+- Python unit testing
+- Helm chart validation
+- GitHub Actions environment variables
+
+
+14. GitLab vs GitHub Actions
+Time: 30 min
+
+- GitLab Runner vs GitHub Runner
+- Pipeline vs Workflow
+- Merge Request vs Pull Request
+- GitLab Container Registry vs GHCR
+- GitLab OIDC vs GitHub OIDC
+- Manual jobs and environment approvals
+
+
+15. Prometheus, Grafana and Alertmanager
+Time: 45 min
+
+- Prometheus monitoring
+- Grafana dashboards
+- Alertmanager
+- Monitoring namespaces
+- Monitoring services
+- Grafana NodePort
+- Grafana password verification
+
+
+16. CI/CD Troubleshooting
+Time: 45 min
+
+- AWS OIDC authentication errors
+- Docker image pull failures
+- Terraform state mismatch
+- Unexpected EKS recreation
+- Kubernetes pod failures
+- Application endpoint verification
+- Security group connectivity
+
 
 ==================================================
-TOTAL LEARNING AND PRACTICE TIME: 10 HOURS
+TOTAL STUDY AND PRACTICE TIME
+==================================================
+
+1. CI/CD Fundamentals                 : 30 min
+2. GitLab CI/CD Concepts              : 1 hr
+3. Git and GitLab Commands            : 45 min
+4. Python Application Testing         : 30 min
+5. Docker and Container Registry      : 1 hr
+6. Jenkins CI/CD Pipeline             : 1 hr
+7. Jenkins Terraform Integration      : 1 hr
+8. AWS CLI and IAM OIDC               : 45 min
+9. Terraform Infrastructure           : 1 hr 30 min
+10. Kubernetes and AWS EKS            : 1 hr
+11. Helm Deployment                   : 45 min
+12. GitLab Pipeline Jobs              : 1 hr
+13. GitHub Actions                    : 1 hr
+14. GitLab vs GitHub Actions          : 30 min
+15. Monitoring                        : 45 min
+16. CI/CD Troubleshooting             : 45 min
+
+--------------------------------------------------
+TOTAL TIME: 14 hr
+--------------------------------------------------
+
+==================================================
+KEY LEARNING OUTCOMES
+==================================================
+
+1. Understood CI/CD fundamentals.
+
+2. Studied GitLab CI/CD pipeline components.
+
+3. Reviewed Git and GitLab commands.
+
+4. Studied Python application testing.
+
+5. Reviewed Docker containerization and registries.
+
+6. Learned Jenkins pipeline configuration.
+
+7. Studied Gitleaks security scanning.
+
+8. Reviewed Terraform infrastructure automation.
+
+9. Studied AWS IAM OIDC authentication.
+
+10. Reviewed Kubernetes and AWS EKS concepts.
+
+11. Studied Helm application deployment.
+
+12. Reviewed GitLab pipeline jobs.
+
+13. Learned GitHub Actions workflow configuration.
+
+14. Compared GitLab CI/CD and GitHub Actions.
+
+15. Studied Prometheus, Grafana and Alertmanager.
+
+16. Reviewed CI/CD troubleshooting techniques.
+
+==================================================
+END OF TIMING FILE
 ==================================================

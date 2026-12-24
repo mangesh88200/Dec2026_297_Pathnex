@@ -1,335 +1,392 @@
-Date: 22-23 December 2026
-Topic: End-to-End GitLab CI/CD with Terraform and AWS EKS
-
 ==================================================
-1. GIT AND GITLAB COMMANDS
+13. CI/CD FUNDAMENTALS
 ==================================================
 
-git status
-- Check the current Git repository status.
+Continuous Integration (CI):
+- Developers frequently merge code into a shared repository.
+- Automated builds and tests identify issues early.
 
-git branch
-- Display local Git branches.
+Continuous Delivery:
+- Code is automatically built, tested, and prepared
+  for production release.
+- Production deployment may require manual approval.
 
-git checkout main
-- Switch to the main branch.
+Continuous Deployment:
+- Code is automatically deployed to production
+  after passing all required pipeline checks.
 
-git add .
-- Stage project changes.
+CI/CD Workflow:
 
-git commit -m "Add Pathnex EKS deployment pipeline"
-- Commit project changes.
-
-git remote -v
-- Display configured remote repositories.
-
-git push -u origin main
-- Push the main branch to GitLab.
-
-ssh -T git@gitlab.com
-- Verify GitLab SSH authentication.
-
-
-==================================================
-2. PYTHON APPLICATION TESTING
-==================================================
-
-python3 -m unittest discover -s pathnex -v
-
-- Execute Python unit tests.
-
-python3 pathnex/server.py
-
-- Start the Pathnex application locally.
-
-curl -fsS http://localhost:8080/
-
-- Verify the application HTTP endpoint.
+Developer
+   |
+Git Repository
+   |
+Build
+   |
+Test
+   |
+Docker Image
+   |
+Container Registry
+   |
+DEV
+   |
+QA
+   |
+PROD
 
 
 ==================================================
-3. DOCKER COMMANDS
+14. GITLAB CI/CD COMPONENTS
 ==================================================
 
-docker --version
-- Check Docker installation.
+Pipeline:
+- Complete automated CI/CD workflow.
 
-docker build -t pathnex:local pathnex
+Jobs:
+- Individual tasks executed by GitLab runners.
 
-- Build the Pathnex Docker image.
+Stages:
+- Logical groups of jobs.
+- Example: build, test, deploy.
 
-docker images
-- Display available Docker images.
+GitLab Runner:
+- Executes GitLab CI/CD jobs.
 
-docker run -d -p 8080:8080 --name pathnex-app pathnex:local
+.gitlab-ci.yml:
+- Defines GitLab CI/CD pipeline configuration.
 
-- Run the Pathnex container.
+Example:
 
-docker ps
-- Display running containers.
+stages:
+  - build
+  - test
+  - deploy
 
-docker logs pathnex-app
-- Check application container logs.
+build_job:
+  stage: build
+  script:
+    - echo "Building application"
 
-docker stop pathnex-app
-- Stop the application container.
+test_job:
+  stage: test
+  script:
+    - echo "Testing application"
 
-docker rm pathnex-app
-- Remove the stopped container.
-
-
-==================================================
-4. AWS CLI COMMANDS
-==================================================
-
-aws --version
-- Verify AWS CLI installation.
-
-aws sts get-caller-identity
-- Display the authenticated AWS identity.
-
-aws eks list-clusters --region ap-south-1
-- List EKS clusters in Mumbai.
-
-aws eks describe-cluster \
-  --region ap-south-1 \
-  --name pathnex-gitlab-staging
-
-- Display EKS cluster information.
-
-aws eks update-kubeconfig \
-  --region ap-south-1 \
-  --name pathnex-gitlab-staging
-
-- Configure local kubectl access.
+deploy_job:
+  stage: deploy
+  script:
+    - echo "Deploying application"
 
 
 ==================================================
-5. TERRAFORM COMMANDS
+15. CONTAINER REGISTRY AND DEPLOYMENT
 ==================================================
 
-terraform version
-- Display Terraform version.
+Container Registry:
+- Stores Docker images.
+- Allows deployment environments to pull images.
 
-terraform init
-- Initialize Terraform using configured backend settings.
+Deployment Environments:
 
-terraform fmt
-- Format Terraform configuration files.
+DEV:
+- Development testing.
 
-terraform validate
-- Validate Terraform configuration.
+QA:
+- Application validation and quality testing.
 
-terraform plan
+PROD:
+- Production environment.
+
+Best Practice:
+- Build the Docker image once.
+- Promote the same image through DEV, QA, and PROD.
+
+
+==================================================
+16. JENKINS CI/CD PIPELINE
+==================================================
+
+Jenkins:
+- CI/CD automation server.
+
+Jenkinsfile:
+- Defines Jenkins pipeline configuration.
+
+Agent:
+- Machine or execution environment where
+  Jenkins pipeline steps execute.
+
+agent any:
+- Allows execution on any available eligible agent.
+
+Example:
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building application'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Testing application'
+            }
+        }
+    }
+}
+
+
+==================================================
+17. JENKINS TERRAFORM PARAMETERS
+==================================================
+
+parameters {
+    choice(
+        name: 'ACTION',
+        choices: ['plan', 'apply', 'destroy'],
+        description: 'Select Terraform operation'
+    )
+}
+
+ACTION:
+- Jenkins dropdown parameter.
+
+plan:
 - Preview infrastructure changes.
 
-terraform apply
-- Apply infrastructure changes after review.
+apply:
+- Create or update infrastructure.
 
-terraform state list
-- Display Terraform-managed resources.
+destroy:
+- Remove Terraform-managed infrastructure.
 
-terraform plan -destroy
-- Preview infrastructure destruction.
-
-IMPORTANT:
-Use the same S3 state bucket, region, and key as
-the GitLab CI/CD pipeline.
-
-Do not run terraform apply or terraform destroy
-against the staging infrastructure without reviewing
-the plan and confirming the intended resources.
+Important:
+- Require approval before applying infrastructure
+  changes or destroying resources.
 
 
 ==================================================
-6. KUBERNETES COMMANDS
+18. JENKINS GIT CHECKOUT
 ==================================================
 
-kubectl cluster-info
-- Display Kubernetes cluster information.
+stage('Git Checkout') {
+    steps {
+        checkout scm
+    }
+}
 
-kubectl get nodes
-- Display Kubernetes worker nodes.
-
-kubectl get namespaces
-- List Kubernetes namespaces.
-
-kubectl get pods -n pathnex
-- Display Pathnex application pods.
-
-kubectl get pods -n pathnex-monitoring
-- Display monitoring pods.
-
-kubectl get deployments -n pathnex
-- Display application deployments.
-
-kubectl get svc -n pathnex
-- Display application services.
-
-kubectl get svc -n pathnex-monitoring
-- Display monitoring services.
-
-kubectl describe pods -n pathnex
-- Display detailed pod information.
-
-kubectl get events -n pathnex
-- Check application namespace events.
+checkout scm:
+- Checks out configured source code into
+  the Jenkins workspace.
 
 
 ==================================================
-7. HELM COMMANDS
+19. GITLEAKS SECRET SCANNING
 ==================================================
 
-helm version
-- Verify Helm installation.
+Gitleaks:
+- Security scanning tool.
+- Detects exposed passwords, API keys, and tokens.
 
-helm lint deploy/pathnex
-- Validate the Pathnex Helm chart.
+Example for compatible Gitleaks versions:
 
-helm list -n pathnex
-- Display Pathnex Helm releases.
+gitleaks detect --source . --redact --exit-code 1
 
-helm list -n pathnex-monitoring
-- Display monitoring Helm releases.
+Command Explanation:
 
-helm status pathnex -n pathnex
-- Check Pathnex release status.
+gitleaks detect:
+- Scan repository for exposed secrets.
 
-helm status pathnex-monitoring -n pathnex-monitoring
-- Check monitoring release status.
+--source .:
+- Scan current repository.
 
+--redact:
+- Mask detected secrets in output.
 
-==================================================
-8. GITLAB CI/CD PIPELINE JOBS
-==================================================
-
-pathnex:aws_identity
-- Verify AWS identity using OIDC.
-
-pathnex:test
-- Execute application tests.
-
-pathnex:build
-- Build and publish the Docker image.
-
-pathnex:terraform_plan
-- Generate Terraform infrastructure plan.
-
-pathnex:terraform_review
-- Review infrastructure changes.
-
-pathnex:terraform_finalize
-- Continue after Terraform approval.
-
-pathnex:deploy_staging
-- Deploy the application to EKS using Helm.
-
-pathnex:deploy_monitoring
-- Install Prometheus, Grafana, and Alertmanager.
-
-pathnex:expose_pathnex
-- Configure application NodePort access.
-
-pathnex:expose_grafana
-- Configure Grafana NodePort access.
-
-pathnex:destroy_lab
-- Start the optional lab cleanup pipeline.
-
-
-==================================================
-9. APPLICATION AND MONITORING VERIFICATION
-==================================================
-
-kubectl -n pathnex get svc pathnex
-
-- Verify Pathnex application service.
-
-kubectl -n pathnex-monitoring get svc pathnex-grafana-nodeport
-
-- Verify Grafana NodePort service.
-
-Pathnex Application:
-http://<reachable-node-ip>:30081/
-
-Grafana:
-http://<reachable-node-ip>:30080/
+--exit-code 1:
+- Return exit code 1 when secrets are detected.
 
 Note:
-Access depends on network connectivity and allowed
-security-group source CIDR ranges.
+- Check installed Gitleaks version for supported syntax.
 
 
 ==================================================
-10. GRAFANA PASSWORD VERIFICATION
+20. JENKINS TERRAFORM PIPELINE
 ==================================================
 
-Run with an authorized Kubernetes identity:
+pipeline {
+    agent any
 
-kubectl -n pathnex-monitoring get secret pathnex-monitoring-grafana \
-  -o jsonpath='{.data.admin-password}' | base64 -d
+    stages {
+        stage('Terraform Version') {
+            steps {
+                sh 'terraform version'
+            }
+        }
 
-echo
+        stage('Terraform Init') {
+            steps {
+                sh 'terraform init'
+            }
+        }
 
-- Retrieve the initial Grafana admin password.
+        stage('Terraform Validate') {
+            steps {
+                sh 'terraform validate'
+            }
+        }
 
+        stage('Terraform Plan') {
+            steps {
+                sh 'terraform plan'
+            }
+        }
+    }
+}
 
-==================================================
-11. CI/CD TROUBLESHOOTING
-==================================================
-
-Problem: AWS OIDC authentication failed.
-Solution:
-- Verify AWS_ROLE_ARN.
-- Check IAM trust policy.
-- Verify GitLab project path.
-- Verify protected main branch.
-
-Problem: Docker image pull failed.
-Solution:
-- Verify PATHNEX_REGISTRY_USER.
-- Verify PATHNEX_REGISTRY_TOKEN.
-- Check read_registry permission.
-
-Problem: Terraform wants to recreate EKS.
-Solution:
-- Verify S3 backend configuration.
-- Verify Terraform state key.
-- Verify AWS region.
-- Verify EKS cluster name.
-- Do not approve unexpected replacement.
-
-Problem: Kubernetes pods are not running.
-Solution:
-- Check pod status.
-- Inspect pod events.
-- Check application logs.
-- Verify container image access.
+Important:
+- Terraform must be installed on the Jenkins agent.
+- Configure AWS authentication securely.
+- Verify remote state configuration.
+- Review plans before infrastructure changes.
 
 
 ==================================================
-12. KEY CONCEPTS LEARNED
+21. GITHUB ACTIONS CI/CD
 ==================================================
 
-1. Continuous Integration
-2. Continuous Delivery
-3. Continuous Deployment
-4. GitLab CI/CD pipelines
-5. GitLab-hosted runners
-6. AWS IAM OIDC authentication
-7. Terraform infrastructure provisioning
-8. Terraform S3 remote state
-9. Docker containerization
-10. GitLab Container Registry
-11. Amazon EKS
-12. Kubernetes deployments
-13. Kubernetes NodePort services
-14. Helm charts
-15. Prometheus monitoring
-16. Grafana dashboards
-17. Alertmanager
-18. Infrastructure cleanup
+GitHub Actions:
+- Automates building, testing, and deployment.
+
+Workflow Configuration:
+
+.github/workflows/eks.yml
+
+Important Components:
+
+Workflow:
+- Complete automated process.
+
+Jobs:
+- Tasks executed within a workflow.
+
+Steps:
+- Individual commands or actions.
+
+Runner:
+- Machine executing workflow jobs.
+
+Example:
+
+name: Pathnex CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - run: python -m unittest discover -s pathnex -v
+
+      - run: helm lint deploy/pathnex
+
+Note:
+- Helm must be available on the runner.
+- This example illustrates CI testing.
+
 
 ==================================================
-END OF CODING PRACTICE
+22. GITHUB ACTIONS ENVIRONMENT VARIABLES
+==================================================
+
+AWS_REGION:
+- AWS deployment region.
+
+AWS_ROLE_ARN:
+- AWS IAM role used for authentication.
+
+TF_STATE_BUCKET:
+- Terraform remote state bucket.
+
+TF_STATE_REGION:
+- Terraform backend region.
+
+TF_IN_AUTOMATION:
+- Indicates Terraform automation execution.
+
+TF_INPUT:
+- Disables interactive Terraform input.
+
+EKS_CLUSTER_NAME:
+- AWS EKS cluster name.
+
+PATHNEX_NAMESPACE:
+- Kubernetes application namespace.
+
+PATHNEX_MONITORING_NAMESPACE:
+- Monitoring namespace.
+
+
+==================================================
+23. GITLAB VS GITHUB ACTIONS
+==================================================
+
+GitLab CI/CD:
+- Configuration: .gitlab-ci.yml
+- Execution: GitLab Runner
+- Pipeline
+- Merge Request
+- GitLab Container Registry
+- CI/CD Variables
+- Manual Jobs
+- GitLab OIDC
+
+GitHub Actions:
+- Configuration: .github/workflows/*.yml
+- Execution: GitHub Runner
+- Workflow
+- Pull Request
+- GitHub Container Registry
+- Actions Secrets and Variables
+- Workflow Dispatch
+- Environment Approval
+- GitHub OIDC
+
+
+==================================================
+24. ADDITIONAL KEY CONCEPTS LEARNED
+==================================================
+
+1. Jenkins Declarative Pipeline
+2. Jenkins Agents
+3. Jenkinsfile
+4. Jenkins Pipeline Parameters
+5. Jenkins Git Checkout
+6. Jenkins Terraform Integration
+7. Gitleaks Secret Scanning
+8. GitHub Actions Workflows
+9. GitHub Actions Jobs
+10. GitHub Actions Runners
+11. GitHub Actions Environment Variables
+12. GitLab vs GitHub Actions
+13. Container Registry Image Promotion
+14. DEV, QA, PROD Deployment Flow
+
+==================================================
+END OF ADDITIONAL CODING PRACTICE
 ==================================================
