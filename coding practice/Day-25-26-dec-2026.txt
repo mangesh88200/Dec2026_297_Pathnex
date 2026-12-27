@@ -1,0 +1,340 @@
+Day: 25-26 December 2026
+Topic: ELK Stack Deployment Using Terraform and Ansible
+
+1. ELK STACK ARCHITECTURE
+
+Studied the following components:
+
+Filebeat:
+- Collects application and system logs.
+- Forwards logs to Logstash.
+
+Logstash:
+- Receives logs from Filebeat.
+- Parses, filters, and transforms logs.
+- Sends processed logs to Elasticsearch.
+
+Elasticsearch:
+- Stores and indexes log data.
+- Provides searching and analytics.
+- Uses REST APIs.
+
+Kibana:
+- Provides dashboards and visualizations.
+- Queries Elasticsearch to display logs.
+
+Architecture:
+Client EC2 -> Filebeat -> Logstash -> Elasticsearch -> Kibana
+
+
+2. TERRAFORM AWS EC2 PROVISIONING
+
+Terraform configuration included:
+
+- AWS provider: ap-south-1
+- One EC2 instance for ELK Stack
+- Two EC2 client instances
+- EC2 instance types
+- AMI configuration
+- Subnet and security group configuration
+- Root EBS volumes
+- Resource tags
+
+Terraform commands:
+
+terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+terraform output
+terraform state list
+
+Terraform deployment result:
+
+Resources: 3 added, 0 changed, 0 destroyed.
+
+
+3. TERRAFORM OUTPUTS
+
+ELK Server:
+Private IP: 172.31.29.58
+Public IP: 3.110.129.117
+
+Client 1:
+Private IP: 172.31.17.16
+Public IP: 13.200.13.165
+
+Client 2:
+Private IP: 172.31.23.227
+Public IP: 13.207.56.143
+
+Studied Terraform output blocks:
+
+output "elk_public_ip"
+output "elk_private_ip"
+output "client_public_ips"
+output "client_private_ips"
+
+Learned:
+- count
+- count.index
+- Splat expression [*]
+- Public and private IP addresses
+
+
+4. ANSIBLE PROJECT STRUCTURE
+
+Project: pathnex-elk
+
+elk-ansible/
+  roles/
+    elasticsearch/
+    logstash/
+    kibana/
+    filebeat/
+  ansible.cfg
+  inventory.ini
+  playbook.yml
+
+Studied:
+- Ansible inventory
+- Ansible roles
+- Ansible playbooks
+- Privilege escalation
+- Configuration management
+
+
+5. ANSIBLE PLAYBOOK
+
+Configured two plays:
+
+- Install Elasticsearch, Logstash, and Kibana
+  on the ELK server.
+
+- Install and configure Filebeat
+  on the two client servers.
+
+Important commands:
+
+ansible-inventory -i inventory.ini --graph
+
+ansible all -i inventory.ini -m ping
+
+ansible-playbook -i inventory.ini playbook.yml --syntax-check
+
+ansible-playbook -i inventory.ini playbook.yml
+
+ansible-playbook -i inventory.ini playbook.yml --limit clients
+
+
+6. ELASTICSEARCH INSTALLATION
+
+Studied Ansible tasks:
+
+- Install repository dependencies
+- Add Elastic GPG key
+- Configure Elastic repository
+- Install Elasticsearch
+- Reload systemd
+- Enable and start Elasticsearch
+
+Commands:
+
+rpm -q elasticsearch
+
+sudo systemctl status elasticsearch
+
+sudo journalctl -u elasticsearch -n 50 --no-pager
+
+sudo ls -lh /var/log/elasticsearch/
+
+Observed:
+Elasticsearch service started successfully.
+
+
+7. LOGSTASH INSTALLATION
+
+Studied:
+- Logstash GPG key
+- Elastic YUM repository
+- Logstash installation
+- Beats input
+- Logstash pipeline
+
+Logstash pipeline:
+
+Input -> Filter -> Output
+
+Important commands:
+
+sudo systemctl status logstash
+
+sudo journalctl -u logstash -n 100 --no-pager
+
+sudo ss -lntp | grep 5044
+
+Logstash Beats port: 5044
+
+
+8. FILEBEAT INSTALLATION
+
+Ansible installed Filebeat on both client servers.
+
+Studied:
+- Filebeat installation
+- Filebeat configuration
+- Filestream input
+- Log generator script
+- Log generator service
+- Filebeat service management
+
+Log file:
+
+/var/log/pathnex.log
+
+Filebeat input:
+
+filebeat.inputs:
+  - type: filestream
+    id: pathnex-logs
+    enabled: true
+    paths:
+      - /var/log/pathnex.log
+
+Filebeat output:
+
+output.logstash:
+  hosts:
+    - "172.31.29.58:5044"
+
+Commands:
+
+rpm -q filebeat
+
+sudo systemctl status filebeat
+
+sudo journalctl -u filebeat -n 50 --no-pager
+
+sudo filebeat test config -c /etc/filebeat/filebeat.yml
+
+sudo filebeat test output -c /etc/filebeat/filebeat.yml
+
+
+9. FILEBEAT CONNECTIVITY TROUBLESHOOTING
+
+Observed error:
+
+dial tcp 172.31.29.58:5044: i/o timeout
+
+Investigated possible causes:
+
+- Logstash service status
+- Logstash listening port
+- AWS security group inbound rules
+- Client outbound connectivity
+- Network ACL restrictions
+- Logstash Beats input configuration
+
+Required communication:
+
+Client 1 -> ELK Server: TCP 5044
+Client 2 -> ELK Server: TCP 5044
+
+Filebeat configuration validation succeeded.
+
+Filebeat output connectivity test failed
+on both client servers.
+
+
+10. ANSIBLE FAILED TASK EXECUTION
+
+Studied:
+
+--limit
+--tags
+--start-at-task
+
+Commands:
+
+ansible-playbook -i inventory.ini playbook.yml --limit clients
+
+ansible-playbook -i inventory.ini playbook.yml --limit clients --tags filebeat_test
+
+Ansible ad-hoc connectivity test:
+
+ansible clients -i inventory.ini -b -m ansible.builtin.command -a "filebeat test output -c /etc/filebeat/filebeat.yml"
+
+Learned how to select specific hosts
+and execute tagged tasks.
+
+
+11. LINUX LOG MONITORING
+
+Studied commands:
+
+sudo lsof /var/log/pathnex.log
+
+sudo watch -n 1 'lsof /var/log/pathnex.log'
+
+watch -n 1 'stat /var/log/pathnex.log'
+
+sudo tail -f /var/log/pathnex.log
+
+sudo auditctl -w /var/log/pathnex.log -p wa -k pathnex_watch
+
+sudo ausearch -k pathnex_watch -i
+
+Learned:
+- Identify processes accessing log files
+- Monitor log file changes
+- Inspect log generator services
+- Track file-write activity
+
+
+12. ELK STACK PORT NUMBERS
+
+5044 - Logstash Beats input
+9200 - Elasticsearch REST API
+9300 - Elasticsearch cluster communication
+5601 - Kibana web interface
+
+Studied why Kibana uses Elasticsearch
+instead of directly receiving logs from Logstash.
+
+
+13. MONITORING AND LOGGING
+
+Monitoring:
+- Tracks application health.
+- Tracks CPU, memory, and performance.
+- Helps detect issues.
+
+Logging:
+- Records application events.
+- Records errors and warnings.
+- Helps investigate failures.
+
+Studied log parsing:
+- Identify log structure
+- Extract important fields
+- Convert logs into structured data
+- Analyze errors
+
+
+14. PRACTICE SUMMARY
+
+- Practiced Terraform EC2 provisioning.
+- Studied Terraform outputs.
+- Reviewed Ansible roles and playbooks.
+- Installed ELK components using Ansible.
+- Configured Filebeat on client nodes.
+- Monitored Elasticsearch and Filebeat services.
+- Investigated Filebeat connection timeout.
+- Studied Ansible tags and task execution.
+- Practiced Linux log monitoring commands.
+- Reviewed ELK architecture and port numbers.
+
+Pending:
+Resolve Filebeat-to-Logstash TCP 5044
+connectivity and verify logs in Kibana.

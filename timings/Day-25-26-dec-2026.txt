@@ -1,0 +1,134 @@
+Day: 25-26 December 2026
+
+Topic: ELK Stack Deployment Using Terraform and Ansible
+
+1. ELK Stack Architecture
+   Duration: 1 hr
+
+   - Elasticsearch
+   - Logstash
+   - Kibana
+   - Filebeat
+   - Centralized logging architecture
+
+2. Log Parsing and Data Processing
+   Duration: 1 hr
+
+   - Raw logs
+   - Structured logs
+   - Log parsing
+   - Grok filters
+   - Data ingestion
+   - Monitoring vs logging
+
+3. Terraform AWS Infrastructure
+   Duration: 1 hr 30 min
+
+   - AWS provider
+   - EC2 resource configuration
+   - ELK server
+   - Two client instances
+   - Security groups
+   - Subnet configuration
+   - Terraform apply
+
+4. Terraform Outputs
+   Duration: 45 min
+
+   - Public IP
+   - Private IP
+   - count.index
+   - Splat expressions
+   - Terraform output commands
+
+5. Ansible Project Structure
+   Duration: 1 hr
+
+   - Inventory
+   - Playbook
+   - Roles
+   - ansible.cfg
+   - ELK automation structure
+
+6. Elasticsearch Installation
+   Duration: 1 hr
+
+   - Elastic GPG key
+   - Repository configuration
+   - Elasticsearch installation
+   - Service status
+   - Elasticsearch logs
+
+7. Logstash Installation and Configuration
+   Duration: 1 hr
+
+   - Logstash installation
+   - Input, Filter, Output
+   - Beats input
+   - TCP port 5044
+   - Service troubleshooting
+
+8. Filebeat Installation and Configuration
+   Duration: 1 hr 30 min
+
+   - Filebeat installation
+   - Filestream input
+   - Filebeat output
+   - PathNex log file
+   - Log generator
+   - Filebeat service
+
+9. Filebeat Connectivity Troubleshooting
+   Duration: 1 hr 30 min
+
+   - TCP connection timeout
+   - Logstash port 5044
+   - Security group rules
+   - Filebeat output test
+   - Network troubleshooting
+
+10. Ansible Task Execution
+    Duration: 1 hr
+
+    - Ansible tags
+    - --limit
+    - --start-at-task
+    - Ad-hoc commands
+    - Rerunning failed tasks
+
+11. Linux Log Monitoring
+    Duration: 1 hr
+
+    - journalctl
+    - systemctl
+    - lsof
+    - watch
+    - stat
+    - tail
+    - auditctl
+    - ausearch
+
+12. ELK Ports and Architecture Revision
+    Duration: 45 min
+
+    - Port 5044
+    - Port 9200
+    - Port 9300
+    - Port 5601
+    - Kibana and Elasticsearch communication
+
+----------------------------------------
+
+TOTAL STUDY TIME: 13 hrs
+
+----------------------------------------
+
+Summary:
+
+Studied and practiced ELK Stack deployment
+using Terraform, AWS EC2, and Ansible.
+
+Worked on centralized logging architecture,
+Filebeat configuration, Elasticsearch service
+monitoring, and Filebeat-to-Logstash
+connectivity troubleshooting.
