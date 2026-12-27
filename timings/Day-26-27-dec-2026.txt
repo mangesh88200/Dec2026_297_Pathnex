@@ -1,0 +1,98 @@
+Day-26-27-dec-2026
+=================================
+
+SSL/TLS and Certificate Management
+Study Timing Report
+
+1. SSL/TLS Fundamentals
+   Time: 1 hr
+   - SSL vs TLS
+   - HTTPS communication
+   - Public and private keys
+
+2. Symmetric vs Asymmetric Encryption
+   Time: 1 hr
+   - Symmetric encryption
+   - Asymmetric encryption
+   - AES, RSA and ECC
+
+3. TCP Three-Way Handshake
+   Time: 30 min
+   - SYN
+   - SYN-ACK
+   - ACK
+   - TCP vs TLS handshake
+
+4. TLS Handshake Process
+   Time: 1 hr 30 min
+   - Client Hello
+   - Server Hello
+   - Certificate verification
+   - Key exchange
+   - Secure communication
+
+5. TLS 1.2 vs TLS 1.3
+   Time: 1 hr
+   - Handshake differences
+   - RSA vs ECDHE
+   - Forward secrecy
+   - Encryption improvements
+
+6. SSL Certificates and DigiCert
+   Time: 1 hr
+   - Certificate Authority
+   - Certificate validation
+   - Public and private keys
+   - Certificate chain
+
+7. OpenSSL Commands
+   Time: 1 hr 30 min
+   - Generate private key
+   - Generate CSR
+   - Generate self-signed certificate
+   - Verify certificate
+
+8. SAN Certificate
+   Time: 1 hr
+   - Subject Alternative Name
+   - Multiple domains
+   - SAN configuration
+   - CSR with SAN
+
+9. Wildcard SSL Certificate
+   Time: 1 hr
+   - Wildcard domains
+   - First-level subdomains
+   - Wildcard CSR generation
+   - SAN vs Wildcard
+
+10. DigiCert SSL Installation on Nginx
+    Time: 1 hr 30 min
+    - Generate CSR
+    - Submit CSR to DigiCert
+    - Download certificate
+    - Configure Nginx
+    - Test configuration
+    - Reload Nginx
+    - Verify HTTPS
+
+=================================
+
+Total Study Time: 11 hrs
+
+Topics Covered:
+- SSL/TLS
+- HTTPS
+- Symmetric Encryption
+- Asymmetric Encryption
+- TCP Three-Way Handshake
+- TLS Handshake
+- TLS 1.2 and TLS 1.3
+- DigiCert
+- OpenSSL
+- CSR
+- SAN
+- Wildcard SSL
+- Nginx SSL Configuration
+
+=================================
