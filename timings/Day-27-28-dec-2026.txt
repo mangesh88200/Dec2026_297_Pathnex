@@ -1,0 +1,127 @@
+Day 27-28 December 2026
+========================================
+Topic: Apache Kafka Architecture and AWS Deployment
+========================================
+
+1. Apache Kafka Introduction and Architecture
+Time: 1 hr
+
+Topics:
+- Kafka overview
+- Producer and consumer
+- Broker and cluster
+- Topics and partitions
+
+
+2. Kafka Topics, Partitions and Offsets
+Time: 1 hr
+
+Topics:
+- Topic creation
+- Partitioning
+- Message ordering
+- Offset management
+
+
+3. Kafka Consumer Groups and Rebalancing
+Time: 1 hr
+
+Topics:
+- Consumer groups
+- Partition assignments
+- Consumer failures
+- Rebalancing
+
+
+4. Kafka Replication and KRaft
+Time: 1 hr
+
+Topics:
+- Leader and follower
+- Replication factor
+- ISR
+- ZooKeeper vs KRaft
+
+
+5. Kafka Connect and Kafka Streams
+Time: 1 hr
+
+Topics:
+- Source connector
+- Sink connector
+- Stream processing
+- Aggregation and windowing
+
+
+6. Kafka Security
+Time: 1 hr 30 min
+
+Topics:
+- Authentication
+- Authorization
+- SASL/SCRAM
+- TLS
+- JAAS
+- LDAP and Active Directory
+
+
+7. Terraform AWS Infrastructure
+Time: 1 hr 30 min
+
+Topics:
+- EC2 provisioning
+- Terraform configuration files
+- VPC and subnets
+- Security groups
+- Terraform commands
+
+
+8. Ansible Kafka Configuration
+Time: 2 hr
+
+Topics:
+- Ansible inventory
+- group_vars/all.yml
+- Kafka installation playbook
+- Kafka directories
+- KRaft configuration
+
+
+9. Kafka Topic Creation and Client Deployment
+Time: 1 hr 30 min
+
+Topics:
+- Topic creation
+- Producer deployment
+- Consumer deployment
+- Consumer groups
+
+
+10. Kafka Monitoring and Troubleshooting
+Time: 1 hr 30 min
+
+Topics:
+- Kafka service verification
+- Kafbat UI
+- Consumer lag
+- Metadata errors
+- Ansible permission warning
+
+
+11. Kafka Interview Preparation
+Time: 1 hr
+
+Topics:
+- Kafka architecture questions
+- Replication and ISR
+- Consumer groups
+- Kafka security
+- Terraform and Ansible deployment
+
+
+========================================
+TOTAL SUGGESTED STUDY TIME: 14 hr
+========================================
+
+END OF TIMING NOTES
+========================================
