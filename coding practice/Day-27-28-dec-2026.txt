@@ -1,0 +1,286 @@
+Day 27-28 December 2026
+========================================
+Topic: Apache Kafka Architecture and AWS Deployment
+========================================
+
+1. APACHE KAFKA ARCHITECTURE
+
+Studied Apache Kafka as a distributed event-streaming platform.
+
+Key Components:
+- Producer: Publishes messages to Kafka topics.
+- Consumer: Reads messages from Kafka topics.
+- Broker: Stores and serves Kafka messages.
+- Topic: Logical category of messages.
+- Partition: Ordered sequence of records.
+- Offset: Position of a record within a partition.
+- Consumer Group: Distributes partition processing.
+- Replication: Maintains copies of partition data.
+- ISR: In-Sync Replicas.
+- KRaft: Kafka metadata management without ZooKeeper.
+
+Kafka Message Flow:
+Producer -> Broker -> Topic Partition -> Consumer
+
+
+2. KAFKA TOPICS AND PARTITIONS
+
+Practiced understanding:
+- Topic creation
+- Partition distribution
+- Message ordering
+- Consumer group assignments
+- Offset tracking
+
+Example:
+Topic: Pathnex
+Partitions: 4
+Replication Factor: 3
+
+Kafka guarantees message ordering within a partition.
+
+
+3. KAFKA PRODUCERS AND CONSUMERS
+
+Producer:
+- Sends messages to Kafka topics.
+- Uses message keys for partition selection.
+- Supports acknowledgments and retries.
+
+Consumer:
+- Subscribes to Kafka topics.
+- Reads messages from assigned partitions.
+- Tracks processing progress using offsets.
+
+Consumer Groups:
+- Pathnex-Students
+- Pathnex-Devops
+- Pathnex-Batch
+
+Each group independently consumes the Pathnex topic.
+
+
+4. KAFKA REPLICATION AND FAULT TOLERANCE
+
+Studied:
+- Leader and follower replicas
+- Replication factor
+- In-Sync Replicas (ISR)
+- Broker failure recovery
+- min.insync.replicas
+
+Configuration:
+Replication Factor: 3
+Minimum ISR: 2
+
+
+5. KAFKA SECURITY
+
+Studied:
+- Authentication vs Authorization
+- SASL/PLAIN
+- SASL/SCRAM
+- TLS/SSL
+- Kafka ACLs
+- JAAS
+- Login Modules
+- LDAP and Active Directory integration
+
+Important:
+Authentication = Identity verification
+Authorization = Permission verification
+
+
+6. TERRAFORM AWS INFRASTRUCTURE
+
+Project: pathnex-kafka
+
+Terraform Files:
+- backend.tf
+- data.tf
+- main.tf
+- provider.tf
+- variables.tf
+- outputs.tf
+
+Terraform Commands:
+
+terraform init
+terraform fmt -check
+terraform validate
+terraform plan
+terraform apply
+
+Infrastructure:
+- 3 Amazon Linux 2023 EC2 instances
+- AWS VPC and subnet configuration
+- Security group configuration
+- SSH key pair
+- Kafka broker networking
+
+
+7. ANSIBLE KAFKA INSTALLATION
+
+Ansible Files:
+- hosts.ini
+- ansible.cfg
+- group_vars/all.yml
+- install_kafka.yml
+- create_topic.yml
+- deploy_pathnex_clients.yml
+
+Commands:
+
+ansible all -m ping
+
+ansible-playbook install_kafka.yml
+
+ansible-playbook create_topic.yml
+
+ansible-playbook deploy_pathnex_clients.yml
+
+Kafka Version: 3.9.1
+Kafka Mode: KRaft
+Kafka Brokers: 3
+
+
+8. KAFKA INSTALLATION DIRECTORIES
+
+Kafka Installation:
+/opt/kafka
+
+Kafka Data:
+/var/lib/kafka/data
+
+Kafka Logs:
+/var/log/kafka
+
+Linux Commands:
+
+ls -l /opt/kafka
+
+ls -l /opt/kafka/bin
+
+sudo ls -l /var/lib/kafka/data
+
+sudo systemctl status kafka
+
+
+9. KAFKA TOPIC VERIFICATION
+
+Commands:
+
+/opt/kafka/bin/kafka-topics.sh \
+--bootstrap-server localhost:9092 \
+--list
+
+/opt/kafka/bin/kafka-topics.sh \
+--bootstrap-server localhost:9092 \
+--describe \
+--topic Pathnex
+
+
+10. KAFKA KRAFT VERIFICATION
+
+Command:
+
+/opt/kafka/bin/kafka-metadata-quorum.sh \
+--bootstrap-server localhost:9092 \
+describe --status
+
+
+11. KAFKA PRODUCER AND CONSUMER DEPLOYMENT
+
+Pathnex Configuration:
+
+Topic: Pathnex
+Partitions: 4
+Replication Factor: 3
+
+Producers per node: 2
+Total producers: 6
+
+Consumer Groups: 3
+Consumers per group: 3
+Total consumers: 9
+
+Producer Log Command:
+
+ansible kafka-1 -b -a \
+'journalctl -u "pathnex-producer@*" -f'
+
+Consumer Log Command:
+
+ansible kafka-2 -b -a \
+'journalctl -u "pathnex-consumer@*" -f'
+
+
+12. KAFKA MONITORING
+
+Studied Kafbat Kafka UI.
+
+Monitoring:
+- Brokers
+- Topics
+- Partitions
+- Consumer groups
+- Consumer lag
+- Offsets
+- Message processing
+
+Kafka UI Port: 8080
+
+
+13. KAFKA TROUBLESHOOTING
+
+Issue:
+Ansible temporary directory permission warning.
+
+Error:
+Permission denied: /home/kafka/.ansible/tmp
+
+Cause:
+Kafka service account has no usable home directory.
+
+Troubleshooting:
+- Check remote temporary directory configuration.
+- Verify directory permissions.
+- Use an accessible Ansible temporary directory.
+
+Kafka Service Verification:
+
+sudo systemctl status kafka
+
+Observed:
+Kafka service active (running).
+Topic creation playbook completed without failures.
+
+
+14. KAFKA INTERVIEW PREPARATION
+
+Practiced Questions:
+
+1. What is Apache Kafka?
+2. Explain Kafka architecture.
+3. What is a Kafka broker?
+4. What is a Kafka topic?
+5. What is a partition?
+6. What is an offset?
+7. What is a consumer group?
+8. What is Kafka rebalancing?
+9. What is ISR?
+10. What is KRaft?
+11. ZooKeeper vs KRaft.
+12. Kafka Connect vs Kafka Streams.
+13. Authentication vs Authorization.
+14. What is JAAS?
+15. How does Kafka replication work?
+16. How do you troubleshoot consumer lag?
+17. What is MirrorMaker 2?
+18. How do you configure Kafka listeners?
+19. How do you deploy Kafka using Terraform and Ansible?
+20. How do you verify Kafka cluster health?
+
+========================================
+END OF CODING PRACTICE
+========================================
